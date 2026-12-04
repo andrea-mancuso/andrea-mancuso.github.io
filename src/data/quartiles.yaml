@@ -12,6 +12,9 @@ journals:
   - name: "Computers & Operations Research"
     quartile: Q1
     url: https://www.scimagojr.com/journalsearch.php?q=24355&tip=sid
+  - name: "Computers & Industrial Engineering"
+    quartile: Q1
+    url: https://www.scimagojr.com/journalsearch.php?q=18164&tip=sid
   - name: "Transportation Research Part C: Emerging Technologies"
     quartile: Q1
     url: https://www.scimagojr.com/journalsearch.php?q=20893&tip=sid

@@ -6,6 +6,10 @@
 # The home page shows the 5 most recent items; /news shows all of them.
 # ------------------------------------------------------------------
 
+- date: 2026-12-03
+  tag: paper
+  text: '*A classification-based matheuristic approach for the Covering Tour Problem with Path Upgrades*, with D. Amitrano, M. Baldomero-Naranjo, M. Boccia and A. M. Rodríguez-Chía, has been accepted in *Computers & Industrial Engineering*.'
+
 - date: 2026-09-07
   tag: talk
   text: Talk on a new MILP formulation for the Multimode Set Covering Problem at the International Conference on Optimization and Decision Science (ODS 2026), Galzignano Terme.

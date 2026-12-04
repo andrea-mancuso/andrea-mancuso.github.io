@@ -218,7 +218,7 @@ function toPublication(e: ReturnType<typeof parseBibtex>[number]): Publication {
     f.pages ? `pp. ${cleanLatex(f.pages)}` : '',
   ]
     .filter(Boolean)
-    .join(', ');
+    .join(', ') || (/^(in press|accepted|forthcoming)/i.test(f.note || '') ? cleanLatex(f.note).toLowerCase() : '');
 
   // Buttons under each paper: the article on the publisher's site (through its DOI), the PDF,
   // then any other page. The "Cite" button is added by PubItem.astro.
