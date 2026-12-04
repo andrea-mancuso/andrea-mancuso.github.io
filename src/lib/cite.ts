@@ -81,7 +81,8 @@ export function buildCitation(entry: BibEntry): Citation | null {
   const series = cleanLatex(f.series || '');
   const publisher = cleanLatex(f.publisher || '');
   const school = cleanLatex(f.school || '');
-  const year = f.year || 'n.d.';
+  // Accepted papers are not out yet: the styles write "forthcoming" in place of the year.
+  const year = f.pubtype === 'accepted' ? 'forthcoming' : f.year || 'n.d.';
   const volume = f.volume || '';
   const number = f.number || '';
   const pages = f.pages ? dash(f.pages) : '';
@@ -148,7 +149,7 @@ export function buildCitation(entry: BibEntry): Citation | null {
   let vancouver = `${esc(vanAuthors)}. ${esc(stop(title))} `;
   const vp = pages ? vancouverPages(f.pages) : '';
   if (kind === 'article')
-    vancouver += `${esc(container)}. ${year}${volume ? `;${esc(volume)}` : ''}${number ? `(${esc(number)})` : ''}${vp ? `:${esc(vp)}` : ''}.`;
+    vancouver += `${esc(container)}. ${year === 'forthcoming' ? 'Forthcoming' : year}${volume ? `;${esc(volume)}` : ''}${number ? `(${esc(number)})` : ''}${vp ? `:${esc(vp)}` : ''}.`;
   else if (kind === 'chapter')
     vancouver += `In: ${esc(container)}. ${publisher ? `${esc(publisher)}; ` : ''}${year}.${vp ? ` p. ${esc(vp)}.` : ''}`;
   else vancouver = `${esc(vanAuthors)}. ${esc(title)} [dissertation]. ${esc(school)}; ${year}.`;
@@ -163,7 +164,7 @@ export function buildCitation(entry: BibEntry): Citation | null {
     container && `T2  - ${container}`,
     ty === 'JOUR' && container && `JO  - ${container}`,
     series && `T3  - ${series}`,
-    `PY  - ${year}`,
+    `PY  - ${f.year || ''}`,
     volume && `VL  - ${volume}`,
     number && `IS  - ${number}`,
     sp && `SP  - ${sp}`,

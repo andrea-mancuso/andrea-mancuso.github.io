@@ -181,6 +181,7 @@ export const PUB_TYPES: Record<string, string> = {
   workshop: 'Workshop',
   chapter: 'Book chapter',
   submitted: 'Under review',
+  accepted: 'Accepted',
   preprint: 'Preprint',
   edited: 'Edited volume',
   thesis: 'Thesis',
@@ -218,7 +219,7 @@ function toPublication(e: ReturnType<typeof parseBibtex>[number]): Publication {
     f.pages ? `pp. ${cleanLatex(f.pages)}` : '',
   ]
     .filter(Boolean)
-    .join(', ') || (/^(in press|accepted|forthcoming)/i.test(f.note || '') ? cleanLatex(f.note).toLowerCase() : '');
+    .join(', ');
 
   // Buttons under each paper: the article on the publisher's site (through its DOI), the PDF,
   // then any other page. The "Cite" button is added by PubItem.astro.
@@ -246,7 +247,7 @@ function toPublication(e: ReturnType<typeof parseBibtex>[number]): Publication {
     year: parseInt(f.year, 10) || 0,
     selected: (f.selected || '').toLowerCase() === 'true',
     award: cleanLatex(f.award || ''),
-    quartile: f.pubtype === 'journal' ? quartileFor(cleanLatex(f.journal || '')) : null,
+    quartile: f.pubtype === 'journal' || f.pubtype === 'accepted' ? quartileFor(cleanLatex(f.journal || '')) : null,
     nonAlpha: (f.nonalpha || '').toLowerCase() === 'true',
     note: cleanLatex(f.note || ''),
     links,
@@ -256,14 +257,16 @@ function toPublication(e: ReturnType<typeof parseBibtex>[number]): Publication {
   };
 }
 
+// Under review first, then accepted, then the published items by year (newest first).
+const pendingRank = (t: string) => (t === 'submitted' ? 0 : t === 'accepted' ? 1 : 2);
 export const publications: Publication[] = parseBibtex(bibSrc)
   .map(toPublication)
-  .sort((a, b) => b.year - a.year);
+  .sort((a, b) => pendingRank(a.type) - pendingRank(b.type) || b.year - a.year);
 
 export const pubByKey = new Map(publications.map((p) => [p.key, p]));
 
-// Published papers only: no theses, edited volumes, papers under review or preprints.
-export const publishedPapers = publications.filter((p) => !['thesis', 'edited', 'submitted', 'preprint'].includes(p.type));
+// Published papers only: no theses, edited volumes, accepted papers not yet out, papers under review or preprints.
+export const publishedPapers = publications.filter((p) => !['thesis', 'edited', 'accepted', 'submitted', 'preprint'].includes(p.type));
 
 // ---------------------------------------------------------------- helpers
 

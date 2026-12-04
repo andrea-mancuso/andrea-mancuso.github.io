@@ -10,6 +10,8 @@ const typeLabel = PUB_TYPES[pub.type] || pub.type;
 const searchText = [pub.title, pub.venue, pub.abbr, ...pub.authors.map((a) => a.name)].join(' ').toLowerCase();
 // Papers under review show their status ("Under review (second round), ...") instead of the venue.
 const underReview = pub.type === 'submitted';
+// Accepted papers are not published yet: no year, volume or pages until they come out.
+const accepted = pub.type === 'accepted';
 const cite = showCite ? pub.cite : null;
 const citeId = `cite-${pub.key}`;
 const absId = `abstract-${pub.key}`;
@@ -47,6 +49,8 @@ const dataUri = (mime: string, text: string) => `data:${mime};charset=utf-8,${en
     <p class="pub-venue">
       {underReview ? (
         <em>{pub.note || `Under review, ${pub.venue}`}</em>
+      ) : accepted ? (
+        <>Accepted in <em>{pub.venue}</em></>
       ) : (
         <><em>{pub.venue}</em>{pub.details && `, ${pub.details}`}, {pub.year}</>
       )}

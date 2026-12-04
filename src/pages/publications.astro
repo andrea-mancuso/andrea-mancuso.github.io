@@ -5,16 +5,25 @@ import CiteDialog from '../components/CiteDialog.astro';
 import { quartileYear, publications, PUB_TYPES, profile } from '../lib/data';
 
 const years = [...new Set(publications.map((p) => p.year))].sort((a, b) => b - a);
+// Papers under review and accepted papers come first, in their own sections; the rest is grouped by year.
+const pending = [
+  { id: 'under-review', title: 'Under review', items: publications.filter((p) => p.type === 'submitted') },
+  { id: 'accepted', title: 'Accepted', items: publications.filter((p) => p.type === 'accepted') },
+].filter((g) => g.items.length > 0);
+const isPending = (t: string) => t === 'submitted' || t === 'accepted';
+const byYear = years
+  .map((y) => ({ y, items: publications.filter((p) => p.year === y && !isPending(p.type)) }))
+  .filter((g) => g.items.length > 0);
 const typeCounts = Object.keys(PUB_TYPES)
   .map((t) => ({ type: t, label: PUB_TYPES[t], n: publications.filter((p) => p.type === t).length }))
   .filter((t) => t.n > 0);
 ---
-<Base title="Publications" description={`Publications of ${profile.name}: journal articles, conference papers, book chapters and papers under review, with DOI and BibTeX.`}>
+<Base title="Publications" description={`Publications of ${profile.name}: journal articles, conference papers, book chapters, accepted papers and papers under review, with DOI and BibTeX.`}>
   <header class="page-head">
     <p class="eyebrow">Publications</p>
     <h1>Publications</h1>
     <p>
-      {publications.length} items, newest first. My name is in bold. Unless marked with †, authors are listed in alphabetical order, following the convention of the operations research community. Q1–Q4 next to a journal is its best quartile in the <a href="https://www.scimagojr.com" rel="noopener">SCImago Journal Rank</a> ({quartileYear}). Filter by type or year, or search by title, author or venue.
+      {publications.length} items: papers under review and accepted papers first, then the others by year, newest first. My name is in bold. Unless marked with †, authors are listed in alphabetical order, following the convention of the operations research community. Q1–Q4 next to a journal is its best quartile in the <a href="https://www.scimagojr.com" rel="noopener">SCImago Journal Rank</a> ({quartileYear}). Filter by type or year, or search by title, author or venue.
       {profile.links.scholar && <> See also <a href={profile.links.scholar} rel="noopener">Google Scholar</a>{profile.links.scopus && <> and <a href={profile.links.scopus} rel="noopener">Scopus</a></>}.</>}
     </p>
   </header>
@@ -39,11 +48,19 @@ const typeCounts = Object.keys(PUB_TYPES)
   </div>
   <p class="result-count" id="pub-count" aria-live="polite"></p>
 
-  {years.map((y) => (
+  {pending.map((g) => (
+    <section class="year-group" data-year-group={g.id} aria-labelledby={g.id}>
+      <h2 id={g.id}>{g.title}</h2>
+      <ul class="pub-list">
+        {g.items.map((p) => <PubItem pub={p} />)}
+      </ul>
+    </section>
+  ))}
+  {byYear.map(({ y, items }) => (
     <section class="year-group" data-year-group={y} aria-labelledby={`y${y}`}>
       <h2 id={`y${y}`}>{y}</h2>
       <ul class="pub-list">
-        {publications.filter((p) => p.year === y).map((p) => <PubItem pub={p} />)}
+        {items.map((p) => <PubItem pub={p} />)}
       </ul>
     </section>
   ))}
