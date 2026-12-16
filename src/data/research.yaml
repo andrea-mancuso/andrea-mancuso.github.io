@@ -45,7 +45,7 @@
     ideas guide the design of 15-minute cities, where essential services should be reachable
     on foot or by bike, a theme I explore with my thesis students.
   keywords: [covering tour problem, network upgrading, set covering location, facility location, 15-minute city]
-  papers: [baldomero2026covering, mancuso2026clustered, baldomero2025arc, amitrano2026classification]
+  papers: [amitrano2026classification, baldomero2026covering, mancuso2026clustered, baldomero2025arc]
 
 - id: methods
   title: Exact methods meet machine learning
@@ -55,8 +55,8 @@
     to proven optimality, or close to it, in reasonable time. I work on compact MILP
     formulations, families of valid inequalities and branch-and-cut schemes. I also use machine
     learning inside optimisation, for instance training classifiers that predict which
-    customers a drone should serve and using them to shrink the problem before it reaches the
-    solver, and interpretable machine learning (SHAP) to find behavioural patterns in data, such
+    customers a drone should serve, or which nodes a covering tour should visit, and using
+    them to shrink the problem before it reaches the solver, and interpretable machine learning (SHAP) to find behavioural patterns in data, such
     as vehicle emissions.
   keywords: [mixed-integer linear programming, valid inequalities, branch-and-cut, matheuristics, ML for combinatorial optimisation, interpretable ML]
-  papers: [boccia2024features, amitrano2025classification, boccia2021feature, iodicedenza2026shap]
+  papers: [amitrano2026classification, boccia2024features, amitrano2025classification, boccia2021feature, iodicedenza2026shap]
