@@ -6,6 +6,10 @@
 # The home page shows the 5 most recent items; /news shows all of them.
 # ------------------------------------------------------------------
 
+- date: 2026-12-10
+  tag: paper
+  text: '*A classification-based matheuristic approach for the Covering Tour Problem with Path Upgrades*, with D. Amitrano, M. Baldomero-Naranjo, M. Boccia and A. M. Rodríguez-Chía, is out open access in *Computers & Industrial Engineering* ([doi](https://doi.org/10.1016/j.cie.2026.112581)).'
+
 - date: 2026-12-03
   tag: paper
   text: '*A classification-based matheuristic approach for the Covering Tour Problem with Path Upgrades*, with D. Amitrano, M. Baldomero-Naranjo, M. Boccia and A. M. Rodríguez-Chía, has been accepted in *Computers & Industrial Engineering*.'
