@@ -42,6 +42,11 @@ supervision:
     and operating theatre management.
   # level: BSc | MSc | PhD (optional); role: supervisor | co-supervisor; grade: optional.
   theses:
+    - student: Alessandra Russo
+      title: "Urban Service Location and Clustering: optimization models for the 15-Minute City"
+      year: "2026"
+      role: supervisor
+      grade: 110/110 cum laude
     - student: Giuseppe Cioffo
       title: Designing Sustainable Mobility Networks for 15-Minute Cities – An Optimization Approach
       year: "2025"
@@ -52,10 +57,6 @@ supervision:
       year: "2025"
       role: supervisor
       grade: 110/110 cum laude
-    - student: Alessandra Russo
-      title: Alternative Optimization Approaches for Facility Location in 15-Minute City Design
-      year: ongoing
-      role: supervisor
     - student: Mariagrazia D'Anania
       title: Truck-and-Drone Optimization for Sustainable Last-Mile Logistics
       year: ongoing

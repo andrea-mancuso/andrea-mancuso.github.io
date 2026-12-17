@@ -6,6 +6,10 @@
 # The home page shows the 5 most recent items; /news shows all of them.
 # ------------------------------------------------------------------
 
+- date: 2026-12-16
+  tag: teaching
+  text: 'Alessandra Russo, a student I supervised, graduated 110/110 cum laude with the thesis *Urban Service Location and Clustering: optimization models for the 15-Minute City*.'
+
 - date: 2026-12-10
   tag: paper
   text: '*A classification-based matheuristic approach for the Covering Tour Problem with Path Upgrades*, with D. Amitrano, M. Baldomero-Naranjo, M. Boccia and A. M. Rodríguez-Chía, is out open access in *Computers & Industrial Engineering* ([doi](https://doi.org/10.1016/j.cie.2026.112581)).'
