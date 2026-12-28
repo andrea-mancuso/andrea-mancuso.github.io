@@ -106,7 +106,7 @@ stats:
 
 # Your Google Scholar numbers, copied by hand from the CV. The page shows the larger of these and the automatic ones
 # (OpenAlex), always with the source and the month.
-scholar: { citations: 236, h_index: 9, updated: "2026-12" }
+scholar: { citations: 238, h_index: 9, updated: "2026-12" }
 
 # Career and education, shown at the bottom of the home page as a route, from the first stop
 # to today. No dates: only what you did, in order.
