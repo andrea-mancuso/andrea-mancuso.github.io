@@ -68,7 +68,8 @@ La home mostra le 5 più recenti; c'è anche un feed RSS (`/feed.xml`).
 
 ### Percorso di carriera (home)
 In fondo alla home la carriera è un percorso, senza date, accanto alla mappa vera: un clic su una tappa porta la mappa in quel posto,
-lungo le strade di Napoli con il camion o in volo fino a Cadice con il drone (`src/components/Route.astro`, `src/scripts/map/route.js`).
+lungo le strade di Napoli con il camion o in volo fino a Cadice con il drone, e la linea si accende fin dove si è arrivati
+(`src/components/Route.astro`, `src/scripts/map/route.js`).
 Le tappe sono nella lista `career` di `profile.yaml`, in ordine dalla prima a oggi. Per ogni tappa:
 `kind` (`education`, `position` o `visiting`), `at` (uno dei posti di `career_places`), `what`, `where`, `detail` facoltativo e
 `current: true` per i ruoli in corso.
@@ -107,6 +108,9 @@ Rileggile e metti `draft: false` per pubblicarle.
 - **Mappa dei posti** (home, sotto Research): `src/components/Places.astro` e `src/scripts/map/places.js`. I posti sono in
   `src/data/places.yaml`, gli eventi in `src/data/events.yaml`, i talk si collegano dall'elenco di `src/data/service.yaml` con `event:`.
   Il giro più breve si ricalcola da solo a ogni pubblicazione.
+- **Collaborazioni** (pagina Contact): sono in `collaborations` dentro `profile.yaml`, con città e coordinate. Per aggiungerne una basta una
+  voce nuova: il drone ricalcola da solo il giro più breve da Napoli. Il globo è in `src/components/Together.astro` e
+  `src/scripts/map/together.js`; coste e luci delle città in `public/data/atlantic.json` (`scripts/build-globe.py`).
 - **Anteprima social** (`public/og.jpg`): se cambi nome o ruolo, rigenerala con `node scripts/make-og.cjs` (le istruzioni sono all'inizio del file).
 
 ## Aggiornamenti automatici (ogni lunedì)

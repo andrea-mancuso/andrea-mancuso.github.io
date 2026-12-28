@@ -42,6 +42,10 @@
   tag: teaching
   text: Erasmus+ teaching visit at the University of Cádiz (5 January – 6 March 2026), with 35 hours of teaching and an invited seminar on the Clustered Multimode Set Covering Location Problem for the Doctoral Programme in Mathematics.
 
+- date: 2025-12
+  tag: teaching
+  text: Two students I supervised, Giuseppe Cioffo and Erica Ferrone, graduated 110/110 cum laude with theses on optimisation for 15-minute city design.
+
 - date: 2025-10-15
   tag: event
   text: I chaired the 5th EUROYoung Workshop in Naples (15–17 October), including the panel *Challenges and Decisions that Shape Academic Careers in Operational Research* with M. Boccia, D. Romero Morales, M. Schmidt and M. G. Speranza.
@@ -61,10 +65,6 @@
 - date: 2025-02-26
   tag: talk
   text: Talk on the Covering Tour Problem with Path Upgrades at the 9th AIROYoung Workshop in Pavia, where I also served on the Scientific Committee.
-
-- date: "2025"
-  tag: teaching
-  text: Two students I supervised, Giuseppe Cioffo and Erica Ferrone, graduated 110/110 cum laude with theses on optimisation for 15-minute city design.
 
 - date: 2024-06
   tag: paper

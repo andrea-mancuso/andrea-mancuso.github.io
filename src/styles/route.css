@@ -34,6 +34,21 @@
 .route-atlas .stop.visiting .node { top: calc(50% - 0.5rem - 11px); width: 24px; height: 24px; background: var(--paper); }
 .route-atlas .stop.visiting .node { left: calc(var(--rail-x) + var(--loop) - 12px); }
 
+/* the line: faint where the route has still to go, lit where it has been (--f, set by map/route.js), with a light that runs along it */
+.route-atlas .route::before { background: color-mix(in srgb, var(--ink-3) 38%, var(--paper)); }
+.route .way { position: absolute; left: calc(var(--rail-x) - 1.5px); top: 10px; width: 3px; height: 100%; border-radius: 3px; background: linear-gradient(var(--c) 40%, var(--n)); box-shadow: 0 0 9px color-mix(in srgb, var(--c) 65%, transparent); clip-path: inset(0 -12px calc(100% - 100% * var(--f, 1)) -12px); }
+.route .before-visit .way { height: calc(100% - 10px - 0.5rem); }
+.route .visiting .way { top: -0.5rem; height: calc(100% + 0.5rem + 10px); }
+.route .stop.visiting:nth-last-child(2) .way { height: 100%; } .route .stop:not(.visiting):nth-last-child(2) .way { height: calc(100% - 10px - 0.5rem); }
+.route-atlas .stop.visiting::before { opacity: 0.32; }
+.route .loop { position: absolute; left: var(--rail-x); top: -0.5rem; bottom: 0.5rem; width: var(--loop); box-sizing: border-box; border: 2px dashed var(--drone); border-left: 0; border-radius: 0 2.4rem 2.4rem 0; filter: drop-shadow(0 0 5px color-mix(in srgb, var(--drone) 70%, transparent)); clip-path: inset(-12px -12px calc(100% - 100% * var(--f, 1)) 0); }
+.route .head { position: absolute; left: calc(var(--rail-x) - 5px); top: -5px; width: 10px; height: 10px; border-radius: 50%; background: color-mix(in srgb, var(--c) 45%, var(--ink)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 45%, transparent), 0 0 16px 5px color-mix(in srgb, var(--c) 60%, transparent); opacity: 0; transition: opacity 0.3s; pointer-events: none; }
+.route.moving .head { opacity: 1; }
+.route-atlas .node { z-index: 1; } .route-atlas .route .node { transition: transform 0.25s, background 0.4s, border-color 0.4s, color 0.4s; }
+.route-atlas .ahead .node { background: var(--paper); border-color: color-mix(in srgb, var(--ink-3) 60%, var(--paper)); &::after { display: none; } }
+.route-atlas .ahead.visiting .node { color: color-mix(in srgb, var(--ink-3) 70%, var(--paper)); & svg { fill: currentColor; } }
+.stop-kind, .stop-what { transition: color 0.4s; } .route-atlas .ahead:not(.open) :is(.stop-kind, .stop-what) { color: var(--ink-3); }
+
 /* the places */
 .spots { position: absolute; inset: 0; z-index: 3 !important; margin: 0; padding: 0; list-style: none; opacity: 0; }
 .drawn .spots { opacity: 1; transition: opacity 0.8s; }
@@ -41,7 +56,7 @@
 .spots li.out { visibility: hidden; }
 .spots i { position: absolute; width: 10px; height: 10px; margin: -5px 0 0 -5px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--paper) 85%, transparent); }
 .spots [data-at='cadiz'] i { background: var(--drone); }
-.spots .sel i { opacity: 0; }
+.spots .sel i { opacity: 0; } .spots [data-at='cadiz']:not(.far) span { top: -0.35rem; }
 .spots span { position: absolute; left: 24px; top: -1.45rem; white-space: nowrap; font: 600 0.98rem/1.25 var(--font-sans); color: var(--ink); text-shadow: 0 0 2px var(--halo), 0 0 4px var(--halo), 0 0 8px var(--halo), 0 0 12px var(--halo); }
 .spots em { display: none; font-style: normal; } .spots .far em { display: inline; } .spots .far b, .spots .far small { display: none; } .spots b { font-weight: 600; }
 .spots small { display: block; font-weight: 400; font-size: 0.8rem; color: var(--ink-2); }

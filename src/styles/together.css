@@ -1,0 +1,36 @@
+/* The collaborations on the Contact page: the words on the left, the globe behind them. The frame is in map.css, taken from here and not from
+   the component: as a file shared by two pages it would come after route.css on the home page and undo its rules. */
+@import './map.css';
+.together { height: auto; min-height: clamp(38rem, 88svh, 52rem); margin-top: 1.5rem; margin-bottom: 1.5rem; display: grid; align-items: center; }
+.together .view { pointer-events: none; }
+.together .atlas-over { height: auto; }
+.together .view::before { z-index: 1; background: linear-gradient(180deg, var(--paper), transparent 5rem, transparent calc(100% - 9rem), var(--paper)), linear-gradient(90deg, var(--paper), color-mix(in srgb, var(--paper) 90%, transparent) 28%, color-mix(in srgb, var(--paper) 45%, transparent) 40%, transparent 52%); }
+.together canvas { z-index: 0; }
+.together-words { width: 27rem; max-width: 42vw; padding: 3rem 0; pointer-events: auto; }
+.together-words .eyebrow { margin-bottom: 0.7rem; }
+.together-words h2 { font-size: clamp(1.9rem, 3.2vw, 2.6rem); line-height: 1.08; letter-spacing: -0.02em; margin: 0 0 0.8rem; }
+.together-intro { color: var(--ink-2); font-size: 0.98rem; margin: 0 0 1.5rem; }
+.partners { list-style: none; margin: 0; padding: 0; }
+.partners li { position: relative; padding: 0 0 1.25rem 1.6rem; }
+.partners li::before { content: ''; position: absolute; left: 0; top: 0.42rem; width: 11px; height: 11px; box-sizing: border-box; border: 2px solid var(--drone); border-radius: 50%; transition: background 0.4s, box-shadow 0.4s; }
+.partners li.here::before { background: var(--drone); box-shadow: 0 0 0 5px color-mix(in srgb, var(--drone) 24%, transparent), 0 0 18px 4px color-mix(in srgb, var(--drone) 40%, transparent); }
+.partners h3 { font-family: var(--font-serif); font-size: 1.16rem; font-weight: 500; line-height: 1.3; margin: 0; }
+.partners p { margin: 0.1rem 0 0; font-size: 0.92rem; color: var(--ink-2); }
+.partners .who { color: var(--ink); }
+.cities { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; opacity: 0; }
+.drawn .cities { opacity: 1; transition: opacity 0.8s; }
+.cities li { position: absolute; left: 0; top: 0; }
+.cities span { position: absolute; white-space: nowrap; font: 600 0.95rem/1.2 var(--font-sans); color: var(--ink); text-shadow: 0 0 2px var(--halo), 0 0 4px var(--halo), 0 0 8px var(--halo), 0 0 12px var(--halo); transform: translateX(-50%); }
+.cities .above span { bottom: 18px; } .cities .below span { top: 19px; }
+@media (max-width: 56rem) {
+  .together { min-height: 0; display: block; margin-top: 0.5rem; }
+  .together .atlas-over { display: block; }
+  .together .view { position: relative; height: 21rem; }
+  .together .view::before { background: linear-gradient(180deg, var(--paper), transparent 2.5rem, transparent calc(100% - 4rem), var(--paper)); }
+  .together-words { width: auto; max-width: none; padding: 0 0 1rem; }
+  .together .hold { top: 17.2rem; bottom: auto; }
+  .cities span { font-size: 0.86rem; }
+}
+.together.flat, html:not(.js) .together { min-height: 0; } .together.flat :is(.view, .hold), html:not(.js) .together :is(.view, .hold) { display: none; }
+.together.flat .together-words, html:not(.js) .together-words { width: auto; max-width: 46rem; }
+@media print { .together { min-height: 0; } .together :is(.view, .hold) { display: none; } .together-words { max-width: none; } }

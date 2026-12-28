@@ -23,14 +23,31 @@ address:
   - Via Leopoldo Rodinò 22
   - 80138 Naples, Italy
 
-# International collaborations (shown on the Contact page).
+# International collaborations (shown on the Contact page, over the globe with the drone). For each one:
+#   city, lat, lon: where it is; the drone flies the shortest round trip from Naples through all of them
+#   side (optional): where the name of the city goes, above (default) or below its dot
+#   people: Markdown-style links are supported: [Name](https://...)
 collaborations:
-  - name: University of Sheffield
-    unit: Sheffield University Management School, UK
-    people: Prof. Francisco Saldanha-da-Gama
   - name: University of Cádiz
     unit: Department of Statistics and Operations Research, Spain
-    people: Prof. Antonio Manuel Rodríguez-Chía, Prof. Marta Baldomero-Naranjo
+    people: Prof. [Antonio Manuel Rodríguez-Chía](https://produccioncientifica.uca.es/investigadores/113308/detalle), Prof. [Marta Baldomero-Naranjo](https://produccioncientifica.uca.es/investigadores/120216/detalle)
+    city: Cádiz
+    lat: 36.531
+    lon: -6.212
+    side: below
+  - name: University of Sheffield
+    unit: Sheffield University Management School, UK
+    people: Prof. [Francisco Saldanha-da-Gama](https://sheffield.ac.uk/management/people/academic-staff/francisco-saldanha-da-gama)
+    city: Sheffield
+    lat: 53.381
+    lon: -1.489
+  - name: North Carolina State University
+    unit: Edward P. Fitts Department of Industrial and Systems Engineering, USA
+    people: Prof. [Adolfo Escobedo](https://ise.ncsu.edu/people/arescobedo/)
+    city: Raleigh
+    lat: 35.771
+    lon: -78.674
+    side: below
 
 # One line shown under your name on the home page.
 tagline: Operations Research · Mixed-integer programming · Logistics · Healthcare

@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import QuickLinks from '../components/QuickLinks.astro';
+import Together from '../components/Together.astro';
 import { profile } from '../lib/data';
 ---
 <Base title="Contact" description={`How to contact ${profile.name}, ${profile.department}, ${profile.university}.`}>
@@ -29,27 +30,14 @@ import { profile } from '../lib/data';
         {profile.address.map((a) => <>{a}<br /></>)}
       </dd>
     </div>
-    {profile.collaborations && profile.collaborations.length > 0 && (
-      <div class="card">
-        <dt>International collaborations</dt>
-        <dd>
-          {profile.collaborations.map((c, i) => (
-            <>
-              {i > 0 && <><br /><br /></>}
-              {c.url ? <a href={c.url} rel="noopener">{c.name}</a> : <strong style="font-weight:500">{c.name}</strong>}
-              {c.unit && <><br /><span class="muted">{c.unit}</span></>}
-              {c.people && <><br /><span class="muted">{c.people}</span></>}
-            </>
-          ))}
-        </dd>
-      </div>
-    )}
   </dl>
 
   <section class="section" aria-labelledby="h-elsewhere">
     <div class="section-head"><h2 id="h-elsewhere">Elsewhere</h2></div>
     <QuickLinks />
   </section>
+
+  {profile.collaborations?.some((c) => c.lat !== undefined) && <Together />}
 
   {(profile.languages?.length || profile.skills?.length) && (
     <section class="section" aria-labelledby="h-skills">

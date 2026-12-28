@@ -62,7 +62,7 @@ export interface Profile {
   seo_description: string;
   bio_short: string;
   bio_long: string[];
-  collaborations?: { name: string; unit?: string; people?: string; url?: string }[];
+  collaborations?: { name: string; unit?: string; people?: string; url?: string; city?: string; lat?: number; lon?: number; side?: 'above' | 'below' }[];
   languages?: string[];
   skills?: string[];
   google_site_verification?: string;

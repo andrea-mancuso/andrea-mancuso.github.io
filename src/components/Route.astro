@@ -8,6 +8,8 @@ import '../styles/route.css';
 
 const KIND = { education: 'Education', position: 'Position', visiting: 'Visiting' } as const;
 const places = profile.career_places;
+/** The colour of the line at each step: during a visit it stays the colour of the job. */
+const tones = profile.career.map((_, i, all) => { const s = all.slice(0, i + 1).filter((q) => q.kind !== 'visiting').pop() ?? all[0]; return s.current ? 'var(--warm)' : s.kind === 'education' ? 'var(--drone)' : 'var(--accent)'; });
 for (const s of profile.career) if (!places[s.at]) throw new Error(`profile.yaml: the step "${s.what}" is at "${s.at}", which is not in career_places`);
 ---
 <section class="atlas route-atlas" data-panel="route" aria-labelledby="h-career" data-flight={url('data/flight.json')}
@@ -26,7 +28,8 @@ for (const s of profile.career) if (!places[s.at]) throw new Error(`profile.yaml
       <p class="route-intro">From Management Engineering to Operations Research, between Naples and Cádiz. The solid line is my studies and positions; the dashed loops are visits abroad, like a drone that leaves the truck and comes back.</p>
       <ol class="route">
         {profile.career.map((s, i) => (
-          <li class={`stop ${s.kind}${s.current ? ' current' : ''}`} data-i={i} style={`--i:${i}`}>
+          <li class={`stop ${s.kind}${s.current ? ' current' : ''}${profile.career[i + 1]?.kind === 'visiting' ? ' before-visit' : ''}`} data-i={i} style={`--c:${tones[i]};--n:${tones[i + 1] ?? tones[i]}`}>
+            <i class="way" aria-hidden="true"></i>{s.kind === 'visiting' && <i class="loop" aria-hidden="true"></i>}
             <span class="node" aria-hidden="true">
               {s.kind === 'visiting' && (
                 <svg viewBox="0 0 20 20" width="20" height="20"><path d="M5 5 L15 15 M15 5 L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" /><circle cx="5" cy="5" r="2.6" /><circle cx="15" cy="15" r="2.6" /><circle cx="15" cy="5" r="2.6" /><circle cx="5" cy="15" r="2.6" /></svg>
@@ -40,6 +43,7 @@ for (const s of profile.career) if (!places[s.at]) throw new Error(`profile.yaml
             </div></div>
           </li>
         ))}
+        <li class="head" aria-hidden="true"></li>
       </ol>
       <button type="button" class="atlas-btn needs-js" data-do="play"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor" /></svg><span>Play the route</span></button>
     </div>
