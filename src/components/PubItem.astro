@@ -1,11 +1,13 @@
 ---
-import { PUB_TYPES, type Publication } from '../lib/data';
+import { PUB_TYPES, slug, type Publication } from '../lib/data';
 
 interface Props {
   pub: Publication;
   showCite?: boolean;
+  /** In the page Publications: the keywords under the paper, and what the filters read. */
+  filters?: boolean;
 }
-const { pub, showCite = true } = Astro.props;
+const { pub, showCite = true, filters } = Astro.props;
 const typeLabel = PUB_TYPES[pub.type] || pub.type;
 const searchText = [pub.title, pub.venue, pub.abbr, ...pub.authors.map((a) => a.name)].join(' ').toLowerCase();
 // Papers under review have only the label "Under review": no journal. A different note, for instance "Under review (second round)", is shown.
@@ -18,9 +20,16 @@ const absId = `abstract-${pub.key}`;
 const hasAbstract = showCite && pub.abstract.length > 0;
 const article = pub.links.find((l) => l.label === 'Article');
 const pdf = pub.links.find((l) => l.label === 'PDF');
+const list = (l: string[]) => l.map(slug).join(' ');
+// A paper that is not published yet has no year.
+const facets = filters && {
+  'data-topic': list(pub.topics), 'data-method': list(pub.methods), 'data-type': pub.type, 'data-year': pub.type === 'submitted' || pub.type === 'accepted' ? '' : pub.year,
+  'data-venue': slug(pub.outlet), 'data-author': list(pub.authors.filter((a) => !a.me).map((a) => a.name)), 'data-only': [pub.quartile?.q === 'Q1' && 'q1', pub.links.some((l) => l.label === 'PDF') && 'pdf'].filter(Boolean).join(' '),
+  'data-search': [searchText, pub.outlet, ...pub.topics, ...pub.methods, typeLabel].join(' ').toLowerCase(),
+};
 const dataUri = (mime: string, text: string) => `data:${mime};charset=utf-8,${encodeURIComponent(text)}`;
 ---
-<li class="pub" id={pub.key} data-type={pub.type} data-year={pub.year} data-search={searchText}>
+<li class="pub" id={pub.key} {...facets}>
   <div class="pub-meta">
     {pub.abbr && <span class="badge">{pub.abbr}</span>}
     {pub.quartile && (
@@ -52,6 +61,11 @@ const dataUri = (mime: string, text: string) => `data:${mime};charset=utf-8,${en
       </p>
     )}
     {pub.award && <p class="pub-award"><span class="badge warm">★ {pub.award}</span></p>}
+    {filters && pub.topics.length + pub.methods.length > 0 && (
+      <ul class="pub-tags" aria-label="Keywords">
+        {[['topic', pub.topics], ['method', pub.methods]].flatMap(([k, l]) => (l as string[]).map((t) => <li><a class={k as string} href={`?${k}=${slug(t)}`} data-facet={k as string} data-value={slug(t)}>{t}</a></li>))}
+      </ul>
+    )}
     <div class="pub-links">
       {pub.links.map((l) => (
         <a href={l.url} rel="noopener" aria-label={`${l.label}: ${pub.title}`}>{l.label}</a>

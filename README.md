@@ -30,6 +30,8 @@ Apri `publications.bib`, copia una voce esistente e modificala. Oltre ai campi B
   I lavori `submitted` compaiono nella pagina Publications con l'etichetta "Under review" ma non vengono contati in home.
   Non scrivere la rivista: basta `note = {Under review}`.
 - `abbr` – sigla della rivista o della conferenza mostrata come etichetta (es. `TR-C`, `EJOR`)
+- `topics`, `methods` – parole chiave separate da `;` (es. `topics = {Truck and drone; Freight transport}`, `methods = {Integer programming}`):
+  compaiono sotto il lavoro e diventano pulsanti dei filtri. Una parola nuova aggiunge da sola il suo pulsante; scrivila sempre allo stesso modo
 - `selected = {true}` – compare tra le "Selected publications" in home
 - `award = {...}` – etichetta evidenziata sotto il paper (es. `Top 10 most-cited of 2023`)
 - `nonalpha = {true}` – autori non in ordine alfabetico: compare la † come nel CV

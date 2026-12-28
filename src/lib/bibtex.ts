@@ -9,7 +9,7 @@ export interface BibEntry {
 }
 
 // Fields used only by the website, stripped from the BibTeX shown to visitors.
-export const SITE_FIELDS = ['pubtype', 'abbr', 'selected', 'pdf', 'code', 'arxiv', 'award', 'nonalpha', 'data', 'why'];
+export const SITE_FIELDS = ['pubtype', 'abbr', 'selected', 'pdf', 'code', 'arxiv', 'award', 'nonalpha', 'data', 'why', 'topics', 'methods'];
 
 export function parseBibtex(src: string): BibEntry[] {
   const entries: BibEntry[] = [];

@@ -158,6 +158,11 @@ export interface Publication {
   links: Link[];
   bibtex: string;
   cite: Citation | null;
+  /** Keywords for the filters: the problem and the method. */
+  topics: string[];
+  methods: string[];
+  /** The journal, or the series of the proceedings or book: what the filter by journal lists. */
+  outlet: string;
   /** Paragraphs of the abstract (empty when the entry has none). */
   abstract: string[];
 }
@@ -210,6 +215,10 @@ function initials(first: string): string {
     .join(' ');
 }
 
+const keywords = (s = '') => s.split(';').map((k) => cleanLatex(k)).filter(Boolean);
+/** "Truck and drone" -> "truck-and-drone", for the address of a filtered list. */
+export const slug = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-|-$/g, '');
+
 function toPublication(e: ReturnType<typeof parseBibtex>[number]): Publication {
   const f = e.fields;
   const people = f.author || f.editor || '';
@@ -260,6 +269,9 @@ function toPublication(e: ReturnType<typeof parseBibtex>[number]): Publication {
     links,
     bibtex: publicBibtex(e),
     cite: buildCitation(e),
+    topics: keywords(f.topics),
+    methods: keywords(f.methods),
+    outlet: f.pubtype === 'thesis' || f.pubtype === 'submitted' ? '' : cleanLatex(f.journal || f.series || f.booktitle || ''),
     abstract: f.abstract ? f.abstract.split(/\s*\\par\s*/).map((p) => cleanLatex(p)).filter(Boolean) : [],
   };
 }
@@ -276,6 +288,7 @@ const bibEntries = parseBibtex(bibSrc);
     throw new Error(`publications.bib: ${declared} papers in the file but only ${bibEntries.length} can be read. Check the curly braces of "${broken?.key}".`);
   }
   const keys = new Set<string>();
+  const spelled = new Map<string, string>(); // a keyword written in two ways would make two buttons
   for (const { key, fields: f } of bibEntries) {
     if (!/^[\w:.-]+$/.test(key)) errors.push(/^\S+$/.test(key) ? `the key "${key}" may only have letters, numbers and - _ . :` : `the comma after the key is missing near "${key.slice(0, 40).replace(/\s+/g, ' ')}"`);
     if (keys.has(key)) errors.push(`the key "${key}" is used twice`);
@@ -283,6 +296,7 @@ const bibEntries = parseBibtex(bibSrc);
     if (!f.title || !(f.author || f.editor)) errors.push(`"${key}" has no title or no author`);
     if (cleanLatex(`${f.title} ${f.author} ${f.editor} ${f.journal} ${f.booktitle}`).includes('\\')) errors.push(`"${key}" has a LaTeX command that the site cannot read: write the letter itself, for instance é, ñ, ø`);
     if (f.pubtype !== 'submitted' && /^(submitted|under review)/i.test(f.note || '')) errors.push(`"${key}" is no longer under review: remove its note "${f.note}", which visitors would copy with the BibTeX, and check the year`);
+    for (const k of [...keywords(f.topics), ...keywords(f.methods)]) { const s = slug(k); if (spelled.has(s) && spelled.get(s) !== k) errors.push(`"${key}": the keyword "${k}" is written "${spelled.get(s)}" in another paper: write it in the same way`); spelled.set(s, k); }
     if (!/^\d{4}$/.test(f.year || '')) errors.push(`"${key}" has no year`);
     if (!PUB_TYPES[f.pubtype]) errors.push(`"${key}": pubtype "${f.pubtype ?? ''}" is not one of ${Object.keys(PUB_TYPES).join(', ')}`);
   }
