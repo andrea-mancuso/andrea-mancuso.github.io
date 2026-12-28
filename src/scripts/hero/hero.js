@@ -84,7 +84,8 @@ new MutationObserver(() => { repen(); if (!v) return; ground(); scenes.forEach((
 /* ---------------------------------------------------------------- the beginning: after the words and the photo */
 async function begin() {
   try { const r = window.naples || (await fetch(root.dataset.streets).then((q) => { if (!q.ok) throw new Error(q.status); return q.json(); })); g = loadGraph(r); } catch (e) { console.warn('The streets are not available:', e); ui.hidden = true; return; }
-  await new Promise((r) => setTimeout(r)); repen(); scenes = [truckScene(g, calm), coverScene(g, calm)]; layout(); if (!v) return; traffic(); if (calm) setStill(true); scenes[0].start(calm || paused()); picture(); root.classList.add('ready'); root.hero = { scenes, go, picture, get now() { return now; }, get v() { return v; } }; sync();
+  await new Promise((r) => setTimeout(r)); const paper = matchMedia('print'); if (paper.matches) await new Promise((r) => paper.addEventListener('change', r, { once: true })); // a page that is being printed has no room for the rounds
+  repen(); scenes = [truckScene(g, calm), coverScene(g, calm)]; layout(); if (!v) return; traffic(); if (calm) setStill(true); scenes[0].start(calm || paused()); picture(); root.classList.add('ready'); root.hero = { scenes, go, picture, get now() { return now; }, get v() { return v; } }; sync();
   let w = W, h = H, t; new ResizeObserver(() => { clearTimeout(t); t = setTimeout(() => { const o = root.getBoundingClientRect(); if (Math.abs(o.width - w) < 1 && Math.abs(o.height - h) < 2) return; w = o.width; h = o.height; layout(); traffic(); if (!raf) picture(); }, 140); }).observe(root);
 }
 const soon = window.requestIdleCallback || ((f) => setTimeout(f, 60)); if (document.readyState === 'complete') soon(begin); else addEventListener('load', () => soon(begin), { once: true });

@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import Together from '../components/Together.astro';
+import PubItem from '../components/PubItem.astro';
+import CiteDialog from '../components/CiteDialog.astro';
+import { profile, publications, url } from '../lib/data';
+
+const partners = profile.collaborations ?? [];
+const surnames = partners.flatMap((c) => (c.people ?? '').replace(/\]\([^)]*\)|\[/g, '').split(',')).map((n) => n.trim().split(' ').pop() ?? '').filter(Boolean);
+/** Papers with one of the partners among the authors. */
+const together = publications.filter((p) => p.authors.some((a) => surnames.some((s) => a.name.includes(s))));
+---
+<Base title="International collaborations" description={`Research that ${profile.name} carries out with colleagues abroad: ${partners.map((c) => c.name).join(', ')}.`}>
+  <Together />
+  {together.length > 0 && (
+    <section class="section" aria-labelledby="h-papers">
+      <div class="section-head">
+        <h2 id="h-papers">Papers written together</h2>
+        <a class="more" href={url('publications/')}>All publications →</a>
+      </div>
+      <ul class="pub-list">
+        {together.map((p) => <PubItem pub={p} />)}
+      </ul>
+    </section>
+  )}
+  <CiteDialog />
+</Base>

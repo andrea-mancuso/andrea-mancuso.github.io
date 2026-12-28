@@ -320,7 +320,7 @@ main {
   display: block;
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1010px) {
   .js .menu-btn {
     display: inline-flex;
   }

@@ -23,8 +23,9 @@ address:
   - Via Leopoldo Rodinò 22
   - 80138 Naples, Italy
 
-# International collaborations (shown on the Contact page, over the globe with the drone). For each one:
-#   city, lat, lon: where it is; the drone flies the shortest round trip from Naples through all of them
+# International collaborations (shown on the Collaborations page, over the globe with the drone). The papers written together
+# appear under the globe by themselves: they are those of publications.bib with one of the people below among the authors. For each one:
+#   city, lat, lon: where it is; the drone flies there from Naples and back, in the order of this list
 #   side (optional): where the name of the city goes, above (default) or below its dot
 #   people: Markdown-style links are supported: [Name](https://...)
 collaborations:
@@ -132,10 +133,11 @@ scholar: { citations: 238, h_index: 9, updated: "2026-12" }
 #   current: true  -> highlighted in amber as an ongoing role
 #   detail: optional; *text* becomes italic
 # Where each step took place, for the map of "The route so far": at: campus | porto | cadiz.
+# university and url: the link in the card of the step (the name must be written as in "where" below).
 career_places:
-  campus: { city: Naples, name: Engineering campus, area: Fuorigrotta, lat: 40.8241, lon: 14.1936 }
-  porto: { city: Naples, name: Department of Political Science, area: Via Rodinò, lat: 40.8463, lon: 14.2581 }
-  cadiz: { city: Cádiz, name: University of Cádiz, area: Río San Pedro campus, lat: 36.5313, lon: -6.2117 }
+  campus: { city: Naples, name: Engineering campus, area: Fuorigrotta, lat: 40.8241, lon: 14.1936, university: University of Naples Federico II, url: "https://www.unina.it/" }
+  porto: { city: Naples, name: Department of Political Science, area: Via Rodinò, lat: 40.8463, lon: 14.2581, university: University of Naples Federico II, url: "https://www.unina.it/" }
+  cadiz: { city: Cádiz, name: University of Cádiz, area: Río San Pedro campus, lat: 36.5313, lon: -6.2117, university: University of Cádiz, url: "https://www.uca.es/?lang=en" }
 career:
   - kind: education
     at: campus

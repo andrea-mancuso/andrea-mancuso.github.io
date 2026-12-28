@@ -69,7 +69,7 @@ export interface Profile {
   umami_website_id?: string;
   stats?: { value: string; label: string; note?: string }[];
   career: CareerStop[];
-  career_places: Record<string, { city: string; name: string; area: string; lat: number; lon: number }>;
+  career_places: Record<string, { city: string; name: string; area: string; lat: number; lon: number; university: string; url: string }>;
   /** Google Scholar numbers, copied by hand. */
   scholar?: { citations: number; h_index: number; updated: string };
   links: Record<string, string>;

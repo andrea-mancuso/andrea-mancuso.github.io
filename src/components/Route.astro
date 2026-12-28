@@ -1,6 +1,7 @@
 ---
 // "The route so far", the last part of the home page: studies, positions and visits as stops of a route, next to the real places on the map.
-// A step takes the map there: along the streets of Naples like a truck, or over the sea to Cádiz and back like a drone.
+// The route plays by itself: along the streets of Naples like a truck, over the sea to Cádiz and back like a drone. A click on a step, in the list
+// or on the map, goes there and opens its card, with a link to the university.
 // Steps and places are in src/data/profile.yaml (career, career_places); the map is in src/scripts/map/route.js.
 import { profile, url, inlineMd } from '../lib/data';
 import '../styles/map.css';
@@ -10,6 +11,8 @@ const KIND = { education: 'Education', position: 'Position', visiting: 'Visiting
 const places = profile.career_places;
 /** The colour of the line at each step: during a visit it stays the colour of the job. */
 const tones = profile.career.map((_, i, all) => { const s = all.slice(0, i + 1).filter((q) => q.kind !== 'visiting').pop() ?? all[0]; return s.current ? 'var(--warm)' : s.kind === 'education' ? 'var(--drone)' : 'var(--accent)'; });
+/** Where a step took place, with the name of the university as a link. */
+const linked = (s: (typeof profile.career)[number]) => { const { university: u, url } = places[s.at], text = s.where.replace(/ (II)\b/, '\u00a0$1'), name = u.replace(/ (II)\b/, '\u00a0$1'), i = text.indexOf(name); return i < 0 ? { before: `${text}, `, name, after: '', url } : { before: text.slice(0, i), name, after: text.slice(i + name.length), url }; };
 for (const s of profile.career) if (!places[s.at]) throw new Error(`profile.yaml: the step "${s.what}" is at "${s.at}", which is not in career_places`);
 ---
 <section class="atlas route-atlas" data-panel="route" aria-labelledby="h-career" data-flight={url('data/flight.json')}
@@ -18,14 +21,14 @@ for (const s of profile.career) if (!places[s.at]) throw new Error(`profile.yaml
     <canvas class="ground"></canvas>
     <canvas class="lines"></canvas>
     <ul class="spots">
-      {Object.entries(places).map(([id, p]) => <li data-at={id}><i></i><span><b>{p.name}</b><em>{p.city}</em><small>{p.area}</small></span></li>)}
+      {Object.entries(places).map(([id, p]) => <li data-at={id}><button type="button" tabindex="-1"><i></i><span><b>{p.name}<small>{p.area}</small></b><em>{p.city}</em></span></button></li>)}
     </ul>
   </div>
   <div class="wrap atlas-over">
     <div class="route-words">
       <p class="eyebrow">Career &amp; education</p>
       <h2 id="h-career">The route so far</h2>
-      <p class="route-intro">From Management Engineering to Operations Research, between Naples and Cádiz. The solid line is my studies and positions; the dashed loops are visits abroad, like a drone that leaves the truck and comes back.</p>
+      <p class="route-intro">From Management Engineering to Operations Research, between Naples and Cádiz. The solid line is my studies and positions; the dashed loops are visits abroad, like a drone that leaves the truck and comes back. <span class="needs-js">Choose a stop, here or on the map, to see more.</span></p>
       <ol class="route">
         {profile.career.map((s, i) => (
           <li class={`stop ${s.kind}${s.current ? ' current' : ''}${profile.career[i + 1]?.kind === 'visiting' ? ' before-visit' : ''}`} data-i={i} style={`--c:${tones[i]};--n:${tones[i + 1] ?? tones[i]}`}>
@@ -36,17 +39,28 @@ for (const s of profile.career) if (!places[s.at]) throw new Error(`profile.yaml
               )}
             </span>
             <p class="stop-kind">{KIND[s.kind]}{s.current && <span class="stop-now">current</span>}</p>
-            <h3 class="stop-what"><button type="button" aria-current="false">{s.what}</button></h3>
-            <div class="stop-more"><div>
+            <h3 class="stop-what"><button type="button" aria-current="false" aria-expanded="false" aria-controls={`route-card-${i}`}>{s.what}</button></h3>
+            <div class="stop-more">
               <p class="stop-where">{s.where.replace(/ (II)\b/, '\u00a0$1')}</p>
               {s.detail && <p class="stop-detail" set:html={inlineMd(s.detail)} />}
-            </div></div>
+            </div>
           </li>
         ))}
         <li class="head" aria-hidden="true"></li>
       </ol>
       <button type="button" class="atlas-btn needs-js" data-do="play"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor" /></svg><span>Play the route</span></button>
     </div>
+  </div>
+  <div class="route-cards needs-js">
+    {profile.career.map((s, i) => { const w = linked(s); return (
+      <div class={`route-card ${s.kind}`} id={`route-card-${i}`} role="dialog" aria-labelledby={`route-card-h-${i}`} tabindex="-1" style={`--c:${tones[i]}`}>
+        <button type="button" class="x" aria-label="Close"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" /></svg></button>
+        <p class="stop-kind">{KIND[s.kind]}{s.current && <span class="stop-now">current</span>}</p>
+        <h4 id={`route-card-h-${i}`}>{s.what}</h4>
+        <p class="stop-where">{w.before}<a href={w.url} target="_blank" rel="noopener">{w.name}<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" /></svg><span class="sr-only"> (opens in a new tab)</span></a>{w.after}</p>
+        {s.detail && <p class="stop-detail" set:html={inlineMd(s.detail)} />}
+      </div>
+    ); })}
   </div>
   <button type="button" class="hold" data-do="hold" aria-label="Pause the animations"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path class="p1" d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="2.5" /><path class="p2" d="M8 5v14l11-7z" fill="currentColor" /></svg></button>
 </section>

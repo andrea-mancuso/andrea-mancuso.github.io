@@ -1,7 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
 import QuickLinks from '../components/QuickLinks.astro';
-import Together from '../components/Together.astro';
 import { profile } from '../lib/data';
 ---
 <Base title="Contact" description={`How to contact ${profile.name}, ${profile.department}, ${profile.university}.`}>
@@ -36,8 +35,6 @@ import { profile } from '../lib/data';
     <div class="section-head"><h2 id="h-elsewhere">Elsewhere</h2></div>
     <QuickLinks />
   </section>
-
-  {profile.collaborations?.some((c) => c.lat !== undefined) && <Together />}
 
   {(profile.languages?.length || profile.skills?.length) && (
     <section class="section" aria-labelledby="h-skills">

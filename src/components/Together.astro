@@ -1,31 +1,27 @@
 ---
-// The international collaborations, on the Contact page: who they are, and behind them the Atlantic with a drone that flies the shortest round trip
-// from home through all their cities. The data are in src/data/profile.yaml (collaborations); the globe is in src/scripts/map/together.js.
+// The top of the Collaborations page: who they are, and behind them the Atlantic with a drone that flies from
+// Naples to each of their cities and back, one collaboration at a time. The data are in src/data/profile.yaml (collaborations); the globe is in src/scripts/map/together.js.
 import { profile, url, inlineMd } from '../lib/data';
-import { kmBetween } from '../scripts/map/scene.js';
-import { shortestTour } from '../lib/exact-tour';
 import '../styles/together.css';
 
 const list = (profile.collaborations ?? []).filter((c) => c.lat !== undefined && c.lon !== undefined);
 const stops = [{ city: 'Naples', lat: 40.85, lon: 14.27, side: 'below' }, ...list.map(({ city, lat, lon, side }) => ({ city, lat, lon, side: side ?? 'above' }))];
-const d = stops.map((a) => stops.map((b) => kmBetween([a.lat, a.lon], [b.lat, b.lon]))), { tour, len } = shortestTour(d, stops.map((_, i) => i));
-const from = tour.indexOf(0), order = tour.map((_, i) => tour[(from + i) % tour.length]), km = Math.round(len / 100) * 100;
-const words = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'], cities = new Intl.ListFormat('en-GB').format(list.map((c) => c.city!));
+const cities = new Intl.ListFormat('en-GB').format(list.map((c) => c.city!));
 ---
-<section class="atlas together" data-panel="together" aria-labelledby="h-together" data-src={url('data/atlantic.json')} data-tour={JSON.stringify(order.map((i) => stops[i]))}>
+<section class="atlas together" data-panel="together" aria-labelledby="h-together" data-src={url('data/atlantic.json')} data-stops={JSON.stringify(stops)}>
   <div class="view" aria-hidden="true">
     <canvas></canvas>
-    <ul class="cities">{order.map((i) => <li class={stops[i].side}><span>{stops[i].city}</span></li>)}</ul>
+    <ul class="cities">{stops.map((s) => <li class={s.side}><span>{s.city}</span></li>)}</ul>
   </div>
   <div class="wrap atlas-over">
     <div class="together-words">
       <p class="eyebrow">Working together</p>
-      <h2 id="h-together">International collaborations</h2>
-      <p class="together-intro">Joint research with colleagues in {cities}. The drone flies the shortest round trip from Naples through the {words[list.length] ?? list.length} cities, about <span class="nb">{km.toLocaleString('en-GB')} km</span>.</p>
+      <h1 id="h-together">International collaborations</h1>
+      <p class="together-intro">Joint research with colleagues in {cities}. Each collaboration starts from Naples: the drone flies out to one city, comes back and leaves for the next.</p>
       <ul class="partners">
         {list.map((c) => (
           <li data-city={c.city}>
-            <h3>{c.url ? <a href={c.url} rel="noopener">{c.name}</a> : c.name}</h3>
+            <h2>{c.url ? <a href={c.url} rel="noopener">{c.name}</a> : c.name}</h2>
             {c.unit && <p>{c.unit}</p>}
             {c.people && <p class="who">{c.people.split(', ').map((p, i, all) => <><span class="nb" set:html={inlineMd(p) + (i < all.length - 1 ? ',' : '')} />{' '}</>)}</p>}
           </li>
