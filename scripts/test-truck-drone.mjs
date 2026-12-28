@@ -1,0 +1,18 @@
+// Checks the truck and drone pictures, on the chosen rounds and on 150 random ones: node scripts/test-truck-drone.mjs
+// - every parcel is delivered once, by the truck or by the drone, and whoever delivers it is there at that moment
+// - the drone leaves from the truck and lands on the truck, both standing at a stop, and neither ever jumps
+// - one parcel for each flight, no flight longer than the battery, and the minutes are those of the exact plan
+import fs from 'fs'; import { loadGraph, solveTruckDrone } from '../src/scripts/city/engine.js'; import { camera } from '../src/scripts/hero/map.js';
+import { makePlan, choose, wings, truckAt, droneAt, trail, tables, TRUCK, FLY, BATTERY, STOP } from '../src/scripts/problems/deliver.js'; import { ROUNDS } from '../src/scripts/problems/rounds.js';
+const g = loadGraph(JSON.parse(fs.readFileSync(new URL('../public/data/naples.json', import.meta.url)))), cam = camera({ cx: 1050, cy: 430, tx: 620, ty: 330, scale: 0.29, bearing: -16, pitch: 47 }), extra = [];
+for (let s = 1; extra.length < 150; s++) { const P = choose(g, cam, 5 + (s % 5), 60, (x, y) => x > 700 && x < 1400 && y > 30 && y < 690, s); if (P) extra.push(P); }
+const bad = []; let flights = 0, early = 0, worst = 0; const far = (a, x, y) => Math.hypot(a.x - x, a.y - y);
+for (const [r, P] of [...ROUNDS, ...extra].entries()) {
+  const roof = 50, p = wings(g, makePlan(g, P), { roof, back: 4 }), fail = (t) => bad.push(`round ${r}: ${t}`), eps = 1e-6; flights += p.drone.length;
+  const { D, F } = tables(g, P), best = solveTruckDrone(D, F, FLY, BATTERY * TRUCK).time / TRUCK; if (Math.abs(best - p.end) > 1e-6 || p.total > p.alone + 1e-9) fail(`minutes ${p.end} and ${best}`);
+  P.forEach((u, i) => { if (!i) return; const n = p.drone.filter((d) => d.to === u).length, m = p.truck.filter((l) => l.to === i).length; if (n + m !== 1 || (n === 1) !== (p.by[i] === 'drone')) fail(`parcel ${i} delivered ${n + m} times`); const at = n ? droneAt(p, p.when[i]) : truckAt(p.truck, p.when[i]); if (far(at, g.X[u], g.Y[u]) > 1) fail(`nobody at parcel ${i}`); });
+  p.drone.forEach((d, i) => { const a = truckAt(p.truck, d.a), z = truckAt(p.truck, d.b - eps); if (far(a, g.X[d.from], g.Y[d.from]) > 0.5) fail(`flight ${i} leaves without the truck`); if (far(z, g.X[d.home], g.Y[d.home]) > 0.5) fail(`flight ${i} lands without the truck`); if (d.b - d.a > BATTERY + eps) fail('battery'); if (i && d.a < p.drone[i - 1].b - eps) fail('two flights at once');
+    const l = p.truck.find((q) => P[q.to] === d.home && q.b > d.a); if (d.b <= l.b + eps) early++; if (trail(d, d.m + eps).length !== 2 || trail(d, d.a).length) fail('trail'); });
+  const N = 6000, step = p.end / N; let q = truckAt(p.truck, 0), o = droneAt(p, 0); for (let i = 1; i <= N; i++) { const t = i * step, a = truckAt(p.truck, t), b = droneAt(p, t), v = far(a, q.x, q.y) / step, w = Math.hypot(b.x - o.x, b.y - o.y, b.z - o.z); if (v > TRUCK * 1.02) fail(`the truck jumps at ${t.toFixed(2)}: ${v.toFixed(0)} m/min`); const lim = 16 + step * TRUCK * FLY * 3; if (w > lim) fail(`the drone jumps ${w.toFixed(0)} m at ${t.toFixed(2)}`); worst = Math.max(worst, w); if (b.aboard && far(b, a.x, a.y) > 4.01) fail('aboard but away'); if (!isFinite(a.x + a.y + a.dir + b.x + b.y + b.z)) fail('not a number'); q = a; o = b; }
+}
+console.log(ROUNDS.length, 'chosen and', extra.length, 'random rounds,', flights, 'flights,', early, 'land when the truck arrives; largest step of the drone', worst.toFixed(1), 'm'); console.log(bad.length ? `${bad.length} problems\n` + bad.slice(0, 12).join('\n') : 'all right'); process.exit(bad.length ? 1 : 0);

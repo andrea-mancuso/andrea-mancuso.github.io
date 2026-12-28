@@ -1,0 +1,165 @@
+/* The two maps of the home page: the places of my work (Places.astro) and the route so far (Route.astro).
+   They are as wide as the window and have no border: the sea is the page, and the land fades into it above and below. */
+main { overflow-x: clip; }
+.atlas { --beside: 1; position: relative; isolation: isolate; width: 100vw; margin-left: calc(50% - 50vw); height: clamp(38rem, 100svh - 3.75rem, 62rem); overflow: hidden; --halo: var(--paper); }
+@supports (overflow: clip) { .atlas { overflow: clip; } }
+.atlas .view { position: absolute; inset: 0; z-index: 0; user-select: none; -webkit-user-select: none; }
+.atlas canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+.atlas.drawn canvas { opacity: 1; transition: opacity 0.9s; }
+/* the page over the edges of the picture */
+.atlas .view::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background:
+    linear-gradient(180deg, var(--paper), color-mix(in srgb, var(--paper) 55%, transparent) 4.5rem, transparent 10rem, transparent calc(100% - 9rem), color-mix(in srgb, var(--paper) 60%, transparent) calc(100% - 3.5rem), var(--paper)),
+    linear-gradient(90deg, var(--paper), color-mix(in srgb, var(--paper) 82%, transparent) 24%, transparent 46%); }
+.atlas .view > :not(canvas) { z-index: 2; }
+
+.atlas-over { position: relative; z-index: 3; height: 100%; pointer-events: none; }
+.atlas-words { display: flex; flex-direction: column; width: 23.5rem; max-width: 38vw; height: 100%; padding: clamp(2.2rem, 7svh, 4.5rem) 0 2rem; }
+.atlas-words :is(p, a, button, ul, article, h2, .cards) { pointer-events: auto; }
+.atlas-words h2 { font-size: clamp(2rem, 3.5vw, 2.9rem); line-height: 1.06; letter-spacing: -0.02em; margin: 0 0 1rem; }
+.atlas-words .eyebrow { margin-bottom: 0.7rem; }
+.atlas-intro > p { color: var(--ink-2); margin-bottom: 1.1rem; }
+.atlas-intro strong { color: var(--ink); font-weight: 600; }
+.nb { white-space: nowrap; }
+
+/* the legend: each kind of place is a button that shows it alone */
+.kinds { display: flex; flex-direction: column; align-items: flex-start; gap: 0.15rem; list-style: none; margin: 0 0 0.6rem -0.65rem; padding: 0; }
+.kinds button { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 2.1rem; padding: 0 0.75rem 0 0.65rem; border: 1px solid transparent; border-radius: 999px; background: none; color: var(--ink); font: 0.94rem/1 var(--font-sans); cursor: pointer; transition: background-color 0.2s, border-color 0.2s; }
+.kinds button:hover { background: color-mix(in srgb, var(--k) 10%, transparent); }
+.kinds button[aria-pressed='true'] { background: color-mix(in srgb, var(--k) 14%, transparent); border-color: color-mix(in srgb, var(--k) 55%, transparent); }
+.kinds i, .atlas-key i { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--k); }
+.conference { --k: var(--warm); }
+.school { --k: var(--drone); }
+.visit { --k: var(--accent); }
+.atlas-key { display: flex; gap: 1.2rem; font-size: 0.85rem; color: var(--ink-3) !important; }
+.atlas-key span { display: inline-flex; align-items: center; gap: 0.5rem; }
+.atlas-key i { background: var(--paper); border: 2px solid var(--ink-3); }
+.atlas-key i.online { border: 1.5px dashed var(--ink-3); }
+.atlas-btn { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 2.6rem; padding: 0 1.15rem 0 1rem; border: 1px solid var(--accent); border-radius: 999px; background: var(--accent); color: var(--paper); font: 500 0.95rem/1 var(--font-sans); cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; }
+.atlas-btn:hover { transform: translateY(-1px); box-shadow: 0 10px 24px -12px var(--accent); }
+
+/* the places over the map */
+.stops { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; opacity: 0; }
+.drawn .stops { opacity: 1; transition: opacity 0.8s; }
+.stops li { position: absolute; left: 0; top: 0; }
+.stops li.out { visibility: hidden; }
+.stops li button { opacity: 0; transform: scale(0.4); transition: opacity 0.45s, transform 0.45s cubic-bezier(0.2, 1.6, 0.4, 1); }
+.stops li.on button { opacity: 1; transform: none; }
+.stops li.dim button { opacity: 0.16; pointer-events: none; }
+.stops button { position: absolute; width: 24px; height: 24px; margin: -12px 0 0 -12px; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; }
+.stops i { position: absolute; left: 50%; top: 50%; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; border-radius: 50%; background: var(--k); box-shadow: 0 0 0 3px color-mix(in srgb, var(--paper) 85%, transparent); transition: transform 0.3s; }
+.stops .soon i { background: var(--paper); border: 2.5px solid var(--k); }
+.stops .online i { background: var(--paper); border: 1.5px dashed var(--k); width: 12px; height: 12px; margin: -6px 0 0 -6px; }
+.stops .sel i::after { content: ''; position: absolute; inset: 0; border-radius: 50%; box-shadow: 0 0 0 2px var(--k); animation: atlas-ring 2.2s ease-out infinite; }
+@keyframes atlas-ring { from { transform: scale(1); opacity: 0.9; } to { transform: scale(3.6); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .stops .sel i::after { animation: none; transform: scale(1.9); } }
+.stops span { position: absolute; white-space: nowrap; font: 500 0.88rem/1.25 var(--font-sans); padding: 0.1rem 0.25rem; text-shadow: 0 0 2px var(--halo), 0 0 3px var(--halo), 0 0 6px var(--halo), 0 0 9px var(--halo); left: calc(50% + 8px); top: 50%; transform: translateY(-50%); transition: opacity 0.3s; text-align: left; }
+.stops u { text-decoration: none; }
+.stops small { display: none; font: 400 0.76rem/1.35 var(--font-sans); color: var(--ink-2); }
+.stops .left span { left: auto; right: calc(50% + 8px); text-align: right; }
+.stops .above span { left: 50%; top: auto; bottom: calc(50% + 7px); transform: translateX(-50%); }
+.stops .below span { left: 50%; top: calc(50% + 7px); transform: translateX(-50%); }
+.stops .above-right span { top: auto; bottom: calc(50% + 1px); left: calc(50% + 5px); transform: none; }
+.stops .above-left span { top: auto; bottom: calc(50% + 1px); left: auto; right: calc(50% + 5px); transform: none; }
+.stops .below-right span { top: calc(50% + 1px); left: calc(50% + 5px); transform: none; }
+.stops .below-left span { top: calc(50% + 1px); left: auto; right: calc(50% + 8px); transform: none; }
+.stops .minor span { opacity: 0; }
+.view.near .minor span, .stops .minor:is(.near, .sel) span, .stops .minor button:focus-visible span { opacity: 1; }
+.stops li.cut:not(.near, .sel, :focus-within) span { opacity: 0; }
+.stops li.cut.sel span { inset: auto auto calc(50% + 9px) 50%; transform: translateX(-50%); }
+.stops li:is(.near, .sel) { z-index: 3; }
+.stops li:is(.near, .sel) i { transform: scale(1.35); }
+.stops li.near:not(.sel) span { z-index: 2; padding: 0.4rem 0.7rem; border-radius: 9px; background: var(--surface); color: var(--ink); box-shadow: 0 0 0 1px var(--rule), 0 12px 28px -14px rgb(7 11 24 / 0.5); text-shadow: none; }
+.stops li.near:not(.sel) small { display: block; }
+.stops li.sel span { font-weight: 600; font-size: 0.98rem; }
+
+/* the drone that flies along the tour */
+.flyer { position: absolute; left: 0; top: 0; width: 0; height: 0; pointer-events: none; opacity: 0; transition: opacity 0.5s; color: var(--ink); }
+.drawn .flyer { opacity: 1; }
+.flyer.off, .drawn .flyer.off { opacity: 0; }
+.flyer svg { position: absolute; left: -15px; top: -15px; width: 30px; height: 30px; max-width: none; transform: rotate(var(--dir, 0deg)); overflow: visible; }
+.flyer path { stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; }
+.flyer rect { fill: currentColor; }
+.flyer circle { fill: color-mix(in srgb, var(--drone) 22%, transparent); stroke: var(--drone); stroke-width: 2; }
+.flyer b { position: absolute; width: 12px; height: 5px; margin: -2.5px 0 0 -6px; border-radius: 50%; background: var(--ink); opacity: 0.28; filter: blur(1.5px); }
+
+/* the card of the chosen place */
+.cards { display: flex; flex-direction: column; min-height: 0; }
+.js .place, .card-nav { display: none; }
+.js .place.open { display: block; }
+.chosen .atlas-intro { display: none; }
+.chosen .card-nav { display: flex; align-items: center; gap: 0.35rem; margin: 0 0 0.9rem; }
+.card-nav button { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; padding: 0; border: 1px solid var(--rule-strong); border-radius: 50%; background: var(--surface); color: var(--ink); cursor: pointer; }
+.card-nav button:hover { border-color: var(--accent); color: var(--accent); }
+.card-nav path { fill: none; stroke: currentColor; stroke-width: 2; }
+.card-nav .x { width: auto; margin-left: auto; padding: 0 1rem; border-radius: 999px; font: 500 0.88rem/1 var(--font-sans); }
+.card-nav .count { min-width: 3.9rem; text-align: center; font: 0.8rem/1 var(--font-mono); color: var(--ink-3); }
+.place { padding: 1.1rem 1.25rem 1.2rem; border: 1px solid var(--rule); border-radius: 14px; background: color-mix(in srgb, var(--surface) 94%, transparent); box-shadow: 0 24px 50px -30px rgb(15 25 70 / 0.5); }
+.js .place.open { animation: card-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
+@keyframes card-in { from { opacity: 0; transform: translateY(12px); } }
+@media (prefers-reduced-motion: reduce) { .js .place.open { animation: none; } }
+.place h3 { margin: 0 0 0.35rem; font-size: 1.45rem; outline: none; }
+.place h3 span { color: var(--ink-3); font-weight: 420; }
+.place ul { margin: 0; padding: 0; list-style: none; }
+.place li { position: relative; padding: 0.75rem 0 0.75rem 1.15rem; border-top: 1px solid var(--rule); }
+.place li::before { content: ''; position: absolute; left: 0; top: 1.15rem; width: 8px; height: 8px; border-radius: 50%; background: var(--k); }
+.place p { margin: 0; line-height: 1.45; }
+.place .when { font: 0.76rem/1.6 var(--font-mono); color: var(--k); }
+.place .nm { font-weight: 600; font-size: 1.02rem; color: var(--ink); }
+.place .nm a { color: inherit; text-decoration-color: var(--rule-strong); }
+.place .nm a:hover { color: var(--accent); }
+.place .nm svg { display: inline-block; margin-left: 0.3em; }
+.place .nm svg path { fill: none; stroke: currentColor; stroke-width: 1.7; }
+.place .full { font-size: 0.88rem; color: var(--ink-3); }
+.place .did { margin-top: 0.4rem; font-size: 0.95rem; color: var(--ink); }
+.place .did b { display: block; font: 500 0.7rem/1.7 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+.place .did q { font-family: var(--font-serif); font-style: italic; font-size: 1.06rem; line-height: 1.35; quotes: '“' '”'; }
+.place.open { overflow-y: auto; scrollbar-width: thin; }
+.place.longer { mask-image: linear-gradient(#000 calc(100% - 3rem), transparent); }
+
+/* the pause button. It stops every animation of the page */
+.hold { display: none; place-items: center; width: 2.6rem; height: 2.6rem; padding: 0; border: 1px solid var(--rule-strong); border-radius: 50%; background: color-mix(in srgb, var(--surface) 80%, transparent); color: var(--ink-2); cursor: pointer; }
+.hold:hover { border-color: var(--accent); color: var(--accent); }
+.atlas .hold { position: absolute; z-index: 6; right: max(0.75rem, var(--gutter) - 0.7rem); bottom: 1.4rem; }
+.ready .hold { display: grid; }
+.hold .p2, .held .hold .p1 { display: none; }
+.held .hold .p2 { display: block; }
+
+html:not(.js) .needs-js, .flat .needs-js { display: none !important; }
+
+/* fewer names on a small map: the others appear with a tap, or closer */
+.view.small .tight span, .view.small u { opacity: 0; }
+.view.small u { display: none; }
+.view.small .stops span { font-size: 0.8rem; }
+.view.near .tight span, .stops .tight:is(.near, .sel) span, .stops .tight button:focus-visible span { opacity: 1; }
+
+/* ---------------------------------------------------------------- on a phone: words, map, card, one under the other */
+@media (max-width: 56rem) {
+  .kinds { flex-flow: row wrap; gap: 0.1rem 0.2rem; }
+  .atlas { --beside: 0; height: auto; display: grid; grid-template-columns: minmax(0, 1fr); }
+  .atlas > *, .atlas-words > * { grid-column: 1; }
+  .atlas .view { position: relative; inset: auto; grid-row: 2; height: clamp(19rem, min(112vw, 76svh), 36rem); }
+  .atlas .view::before { background: linear-gradient(180deg, var(--paper), transparent 3rem, transparent calc(100% - 3rem), var(--paper)); }
+  .atlas-over, .atlas-words { display: contents; }
+  .atlas-words > .eyebrow { margin: 0 var(--gutter); }
+  .atlas-words > h2 { margin: 0 var(--gutter) 0.8rem; }
+  .atlas-words { width: auto; }
+  .atlas-words > .eyebrow { grid-row: 1; } .atlas-words > h2 { grid-row: 2; margin-top: 0.5rem; }
+  .atlas .view { grid-row: 3; }
+  .atlas-intro, .cards { grid-row: 4; margin: 0.6rem var(--gutter) 0; }
+  .atlas .hold { bottom: auto; top: 0.4rem; right: 0.6rem; display: none; }
+  .ready.atlas .hold { display: grid; position: relative; grid-row: 3; justify-self: end; align-self: end; margin: 0 0.8rem 0.6rem; inset: auto; }
+  .place.open { overflow: visible; } .place.longer { mask-image: none; }
+}
+/* a phone on its side: the card beside the map */
+@media (max-width: 56rem) and (max-height: 30rem) and (orientation: landscape) { .atlas .view { height: 82svh; } }
+
+/* without WebGL or JavaScript: no map, all the places in columns */
+:is(.atlas.flat, html:not(.js) .atlas) { height: auto; }
+:is(.places.flat, html:not(.js) .places) {
+  & :is(.view, .hold, .card-nav) { display: none; }
+  & .atlas-words { display: block; width: auto; max-width: none; }
+  & .cards { display: block; margin-top: 1.6rem; columns: 19rem auto; column-gap: 1rem; }
+  & .place { display: block; break-inside: avoid; margin-bottom: 1rem; box-shadow: none; }
+}
+@media print { .atlas { height: auto; } .atlas :is(.view, .hold, .needs-js) { display: none !important; } .atlas-words { width: auto; max-width: none; } }

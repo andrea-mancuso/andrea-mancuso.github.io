@@ -104,42 +104,59 @@ stats:
   - value: "21"
     label: conference talks
 
+# Your Google Scholar numbers, copied by hand from the CV. The page shows the larger of these and the automatic ones
+# (OpenAlex), always with the source and the month.
+scholar: { citations: 236, h_index: 9, updated: "2026-12" }
+
 # Career and education, shown at the bottom of the home page as a route, from the first stop
 # to today. No dates: only what you did, in order.
 #   kind: education | position | visiting
 #         (visiting periods are drawn as dashed "drone sorties" that leave the route and come back)
 #   current: true  -> highlighted in amber as an ongoing role
 #   detail: optional; *text* becomes italic
+# Where each step took place, for the map of "The route so far": at: campus | porto | cadiz.
+career_places:
+  campus: { city: Naples, name: Engineering campus, area: Fuorigrotta, lat: 40.8241, lon: 14.1936 }
+  porto: { city: Naples, name: Department of Political Science, area: Via Rodinò, lat: 40.8463, lon: 14.2581 }
+  cadiz: { city: Cádiz, name: University of Cádiz, area: Río San Pedro campus, lat: 36.5313, lon: -6.2117 }
 career:
   - kind: education
+    at: campus
     what: BSc in Management Engineering
     where: University of Naples Federico II
   - kind: education
+    at: campus
     what: MSc in Management Engineering, 110/110 cum laude
     where: University of Naples Federico II
     detail: Thesis on optimisation models and methods for blood supply chain management
   - kind: education
+    at: campus
     what: PhD in Information and Communication Technology for Health
     where: University of Naples Federico II
     detail: "Thesis: *Optimizing Healthcare Logistics: Innovative Models, Methods, and Applications for Location, Scheduling, and Routing*"
   - kind: position
+    at: campus
     what: Researcher
     where: University of Naples Federico II
     detail: PRIN 2022 project *ACHILLES* on eco-sustainable, technology-driven last-mile logistics
   - kind: visiting
+    at: cadiz
     what: Visiting Researcher
     where: University of Cádiz, Spain
   - kind: position
+    at: porto
     current: true
     what: Researcher
     where: Department of Political Science, University of Naples Federico II
     detail: PNRR MUR project *Insurtech – Ecoscoring*
   - kind: position
+    at: porto
     current: true
     what: Adjunct Professor
     where: University of Naples Federico II
     detail: Instructor of record for *Optimization and Decision Making for Management*, MSc in Statistics for Decision Sciences
   - kind: visiting
+    at: cadiz
     what: Visiting Professor, Erasmus+ teaching mobility
     where: University of Cádiz, Spain
 
@@ -161,5 +178,5 @@ links:
   github: https://github.com/andrea-mancuso
   linkedin: ""       # e.g. https://www.linkedin.com/in/your-handle
   dblp: ""
-  university_page: https://www.docenti.unina.it/teacher/aZ0KMN5e9VU1CwEdRtdj2CljnjozxVQ6DO8wye2rvXo/profile/references
+  university_page: https://www.docenti.unina.it/andrea.mancuso
   cv_pdf: ""   # e.g. cv/Andrea_Mancuso_CV.pdf (a file inside /public) to show a "CV (PDF)" button

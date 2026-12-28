@@ -1,6 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
-import { research, pubByKey, url, profile } from '../lib/data';
+import Problems from '../components/Problems.astro';
+import '../styles/problems.css';
+import { research, pubByKey, shortRef, url, profile } from '../lib/data';
 ---
 <Base title="Research" description={`Research lines of ${profile.name}: truck-and-drone routing, healthcare optimisation, covering and location problems, and exact methods combined with machine learning.`}>
   <header class="page-head">
@@ -22,6 +24,7 @@ import { research, pubByKey, url, profile } from '../lib/data';
         <ul class="keywords" aria-label="Keywords">
           {r.keywords.map((k) => <li class="badge neutral">{k}</li>)}
         </ul>
+        <Problems line={r.id} />
         <div class="related">
           {r.papers?.length > 0 && (
             <>
@@ -30,7 +33,7 @@ import { research, pubByKey, url, profile } from '../lib/data';
                 {r.papers.map((k) => pubByKey.get(k)).filter(Boolean).map((p) => (
                   <li>
                     <a href={url(`publications/#${p!.key}`)}>{p!.title}</a>
-                    <span class="muted"> · {p!.abbr || p!.venue} {p!.year}</span>
+                    <span class="muted"> · {shortRef(p!)}</span>
                   </li>
                 ))}
               </ul>
@@ -48,4 +51,8 @@ import { research, pubByKey, url, profile } from '../lib/data';
       </div>
     </section>
   ))}
+  <div class="pbs" data-base={url('')} hidden></div>
+  <script>
+    import '../scripts/problems/windows.js';
+  </script>
 </Base>

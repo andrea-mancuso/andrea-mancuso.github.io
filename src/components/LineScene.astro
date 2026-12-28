@@ -1,0 +1,8 @@
+---
+// The moving picture on the card of a research line (home page): a small version of a scene of the Research page. src/scripts/problems/cards.js draws it.
+// Before it is ready, without JavaScript or without the data, the still picture of the same problem is there.
+import { url } from '../lib/data';
+const { id } = Astro.props as { id: string };
+const still = { 'last-mile': 'truck-and-drone', healthcare: 'operating-rooms', covering: 'fifteen-minute-city', methods: 'cutting-planes' }[id];
+---
+<span class="live" data-scene={id} data-base={url('')} aria-hidden="true">{still && <img src={url(`images/problems/${still}.webp`)} alt="" width="960" height="540" loading="lazy" decoding="async" />}<canvas></canvas></span>

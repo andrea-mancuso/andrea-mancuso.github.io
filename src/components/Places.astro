@@ -1,0 +1,74 @@
+---
+// "Where research has taken me", on the home page: the map of Europe, as wide as the window and without a border, with the places of
+// src/data/places.yaml and the shortest tour through them. A click on a place opens what happened there, with the title of the talk.
+// Code: src/scripts/map/places.js. Without WebGL or JavaScript: the same places as a list.
+import { url, inlineMd } from '../lib/data';
+import { stops, online, length, proven } from '../lib/tour';
+import '../styles/map.css';
+
+const all = [...stops, ...online];
+const site = (u: string) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/.*$/, '');
+const KINDS = [['conference', 'Conferences'], ['school', 'PhD schools'], ['visit', 'Seminars, teaching, visits']] as const;
+const names = (s: (typeof all)[number]) => s.events.map((e) => e.short).filter((n) => n !== 'Visit').slice(0, 3).join(' · ');
+---
+<section class="atlas places" id="places" data-panel="places" aria-labelledby="h-places" data-flight={url('data/flight.json')}
+  data-stops={JSON.stringify(all.map((s) => ({ name: s.name, lat: s.lat, lon: s.lon, kinds: s.kinds, ...(s.online && { online: true }), ...(s.beyond && { beyond: true }) })))}>
+  <div class="view">
+    <canvas aria-hidden="true"></canvas>
+    <ol class="stops" aria-label="Places, in the order of the shortest tour">
+      {all.map((s, i) => (
+        <li class:list={[s.side, s.kinds[0], { soon: s.soon, home: s.home, online: s.online, beyond: s.beyond, minor: s.small === true, tight: s.small === 'phone' }]}>
+          <button type="button" data-i={i} aria-expanded="false" aria-controls={`place-${i}`}>
+            <i></i><span>{s.short ? <>{s.short}<u>{s.name.slice(s.short.length)}</u></> : s.name}{s.beyond && ' →'}{names(s) && <small aria-hidden="true">{names(s)}</small>}</span><em class="sr-only">, {s.country}: {s.events.map((e) => e.event).join(', ')}</em>
+          </button>
+        </li>
+      ))}
+    </ol>
+    <div class="flyer" aria-hidden="true"><b></b><svg viewBox="-20 -20 40 40" width="40" height="40"><path d="M-9-9 9 9M9-9-9 9" /><g class="rotors"><circle cx="-10" cy="-10" r="6" /><circle cx="10" cy="-10" r="6" /><circle cx="-10" cy="10" r="6" /><circle cx="10" cy="10" r="6" /></g><rect x="-4" y="-4" width="8" height="8" rx="2" /></svg></div>
+  </div>
+  <div class="wrap atlas-over">
+    <div class="atlas-words">
+      <p class="eyebrow">Conferences, schools and visits</p>
+      <h2 id="h-places">Where research has taken me</h2>
+      <div class="atlas-intro">
+        <p>
+          Choose a place to see the conference and the talk I gave there. The line is the {proven ? 'shortest' : 'best'} tour through all {stops.length} places:{' '}
+          <strong class="nb">{length.toLocaleString('en-GB')}&nbsp;km</strong> as the crow flies{proven ? ', proven optimal' : ''}.
+        </p>
+        <ul class="kinds needs-js" aria-label="Show on the map">
+          {KINDS.map(([k, label]) => <li><button type="button" class={k} data-kind={k} aria-pressed="false"><i></i>{label}</button></li>)}
+        </ul>
+        <p class="atlas-key needs-js"><span><i class="soon"></i>still to come</span><span><i class="online"></i>held online</span></p>
+        <button type="button" class="atlas-btn needs-js" data-do="tour"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" fill="currentColor" /></svg>Play the tour</button>
+      </div>
+      <div class="cards">
+        <div class="card-nav">
+          <button type="button" data-do="prev" aria-label="Previous place"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg></button>
+          <span class="count" aria-hidden="true"></span><span class="sr-only" role="status"></span>
+          <button type="button" data-do="next" aria-label="Next place"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg></button>
+          <button type="button" data-do="close" class="x">Whole map</button>
+        </div>
+        {all.map((s, i) => (
+          <article class="place" id={`place-${i}`} data-i={i} aria-labelledby={`place-h-${i}`}>
+            <h3 id={`place-h-${i}`} tabindex="-1">{s.name}<span>, {s.country}</span></h3>
+            <ul>
+              {s.events.map((e) => (
+                <li class={e.kinds[0]}>
+                  {e.when && <p class="when">{e.when}</p>}
+                  <p class="nm">{e.url ? <a href={e.url} target="_blank" rel="noopener">{e.event}<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="M4 12 12 4M5.5 4H12v6.5" /></svg><span class="sr-only"> ({e.link || 'conference site'}, {site(e.url)}, opens in a new tab)</span></a> : e.event}</p>
+                  {(e.full || e.venue) && <p class="full" set:html={inlineMd([e.full, e.venue].filter(Boolean).join('. '))} />}
+                  {e.did.map((d) => { const m = d.match(/^([^:*]+): \*(.+?)\*(.*)$/); return m ? <p class="did"><b>{m[1]}</b><q>{m[2]}</q>{m[3]}</p> : <p class="did" set:html={inlineMd(d)} />; })}
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+  <button type="button" class="hold" data-do="hold" aria-label="Pause the animations"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path class="p1" d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="2.5" /><path class="p2" d="M8 5v14l11-7z" fill="currentColor" /></svg></button>
+</section>
+
+<script>
+  import '../scripts/map/places.js';
+</script>

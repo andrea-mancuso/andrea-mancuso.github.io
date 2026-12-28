@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import yaml from 'js-yaml';
 import { parseBibtex, cleanLatex, splitAuthors, publicBibtex } from './bibtex';
-import { buildCitation, type Citation } from './cite';
+import { buildCitation, isRange, type Citation } from './cite';
 import profileSrc from '../data/profile.yaml?raw';
 import researchSrc from '../data/research.yaml?raw';
 import projectsSrc from '../data/projects.yaml?raw';
@@ -14,6 +14,7 @@ import newsSrc from '../data/news.yaml?raw';
 import bibSrc from '../data/publications.bib?raw';
 import metricsData from '../data/metrics.json';
 import quartilesSrc from '../data/quartiles.yaml?raw';
+import problemsSrc from '../data/problems.yaml?raw';
 
 function readYaml<T>(src: string): T {
   return yaml.load(src) as T;
@@ -68,10 +69,15 @@ export interface Profile {
   umami_website_id?: string;
   stats?: { value: string; label: string; note?: string }[];
   career: CareerStop[];
+  career_places: Record<string, { city: string; name: string; area: string; lat: number; lon: number }>;
+  /** Google Scholar numbers, copied by hand. */
+  scholar?: { citations: number; h_index: number; updated: string };
   links: Record<string, string>;
 }
 
 export interface CareerStop {
+  /** a place of career_places */
+  at: string;
   kind: 'education' | 'position' | 'visiting';
   current?: boolean;
   what: string;
@@ -107,7 +113,7 @@ export interface Project {
 
 export interface ServiceGroup {
   group: string;
-  items: { what: string; when?: string; detail?: string }[];
+  items: { what: string; when?: string; detail?: string; /** id of a conference in events.yaml */ event?: string }[];
 }
 
 export interface Course {
@@ -216,7 +222,7 @@ function toPublication(e: ReturnType<typeof parseBibtex>[number]): Publication {
   const details = [
     f.volume ? `vol. ${f.volume}` : '',
     f.number ? `no. ${f.number}` : '',
-    f.pages ? `pp. ${cleanLatex(f.pages)}` : '',
+    f.pages ? `${isRange(f.pages) ? 'pp.' : 'art.'} ${cleanLatex(f.pages)}` : '',
   ]
     .filter(Boolean)
     .join(', ');
@@ -230,6 +236,7 @@ function toPublication(e: ReturnType<typeof parseBibtex>[number]): Publication {
   else if (arxiv) links.push({ label: 'PDF', url: `https://arxiv.org/pdf/${arxiv}` });
   if (arxiv) links.push({ label: 'arXiv', url: `https://arxiv.org/abs/${arxiv}` });
   if (f.code) links.push({ label: 'Code', url: f.code });
+  if (f.data) links.push({ label: 'Data', url: f.data });
   if (f.url) {
     const label = /ssrn\.com/.test(f.url) ? 'SSRN' : /fedoa\./.test(f.url) ? 'fedOA' : 'Web';
     links.push({ label, url: f.url });
@@ -259,6 +266,34 @@ function toPublication(e: ReturnType<typeof parseBibtex>[number]): Publication {
 
 // Under review first, then accepted, then the published items by year (newest first).
 const pendingRank = (t: string) => (t === 'submitted' ? 0 : t === 'accepted' ? 1 : 2);
+// Stop the build when publications.bib has a mistake, so that the site online stays as it was.
+const bibEntries = parseBibtex(bibSrc);
+{
+  const errors: string[] = [];
+  const declared = (bibSrc.match(/^@(?!comment|preamble|string)\w+\s*\{/gim) || []).length;
+  if (declared !== bibEntries.length) {
+    const broken = bibEntries.find((e) => /\n@\w+\s*\{/.test(e.raw));
+    throw new Error(`publications.bib: ${declared} papers in the file but only ${bibEntries.length} can be read. Check the curly braces of "${broken?.key}".`);
+  }
+  const keys = new Set<string>();
+  for (const { key, fields: f } of bibEntries) {
+    if (!/^[\w:.-]+$/.test(key)) errors.push(/^\S+$/.test(key) ? `the key "${key}" may only have letters, numbers and - _ . :` : `the comma after the key is missing near "${key.slice(0, 40).replace(/\s+/g, ' ')}"`);
+    if (keys.has(key)) errors.push(`the key "${key}" is used twice`);
+    keys.add(key);
+    if (!f.title || !(f.author || f.editor)) errors.push(`"${key}" has no title or no author`);
+    if (cleanLatex(`${f.title} ${f.author} ${f.editor} ${f.journal} ${f.booktitle}`).includes('\\')) errors.push(`"${key}" has a LaTeX command that the site cannot read: write the letter itself, for instance é, ñ, ø`);
+    if (f.pubtype !== 'submitted' && /^(submitted|under review)/i.test(f.note || '')) errors.push(`"${key}" is no longer under review: remove its note "${f.note}", which visitors would copy with the BibTeX, and check the year`);
+    if (!/^\d{4}$/.test(f.year || '')) errors.push(`"${key}" has no year`);
+    if (!PUB_TYPES[f.pubtype]) errors.push(`"${key}": pubtype "${f.pubtype ?? ''}" is not one of ${Object.keys(PUB_TYPES).join(', ')}`);
+  }
+  for (const k of [...research, ...projects].flatMap((r) => r.papers ?? [])) if (!keys.has(k)) errors.push(`research.yaml or projects.yaml cites "${k}", which is not in the file`);
+  if (errors.length) throw new Error(`publications.bib has ${errors.length} problem(s):\n - ${errors.join('\n - ')}`);
+}
+
+// Under review first, then accepted, then the published items by year (newest first).
+/** "TR-C 2024" for a published paper, "under review" or "accepted, C&IE" for the others. */
+export const shortRef = (p: Publication) =>
+  p.type === 'submitted' ? 'under review' : p.type === 'accepted' ? `accepted, ${p.abbr || p.venue}` : `${p.abbr || p.venue} ${p.year}`;
 export const publications: Publication[] = parseBibtex(bibSrc)
   .map(toPublication)
   .sort((a, b) => pendingRank(a.type) - pendingRank(b.type) || b.year - a.year);
@@ -285,7 +320,8 @@ export function inlineMd(s: string = ''): string {
       const ext = /^https?:/.test(href);
       return `<a href="${url(href)}"${ext ? ' rel="noopener"' : ''}>${label}</a>`;
     })
-    .replace(/\*([^*]+)\*/g, '<em>$1</em>');
+    .replace(/\*([^*]+)\*/g, '<em>$1</em>')
+    .replace(/\b([A-Z]\.) (?=[A-Z])/g, '$1\u00a0'); // initials stay with the surname
 }
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -300,3 +336,9 @@ export function formatDate(d: string): string {
 export function photoExists(): boolean {
   return fs.existsSync(path.resolve(process.cwd(), 'public', profile.photo));
 }
+
+// ------------------------------------------------------------------ the problems of the Research page (pop-up windows)
+export interface Problem {
+  id: string; line: string; name: string; question: string; example: string; goal: string; objective: string; formula: string; decide: string; rules: string[]; known: string; note: string; paper: string;
+}
+export const problems = readYaml<Problem[]>(problemsSrc);

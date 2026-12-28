@@ -66,11 +66,15 @@ In `news.yaml` aggiungi in qualunque punto:
 La home mostra le 5 più recenti; c'è anche un feed RSS (`/feed.xml`).
 
 ### Percorso di carriera (home)
-In fondo alla home la carriera è disegnata come un percorso, senza date: la linea continua passa per studi e
-posizioni, i periodi all'estero sono "sortite del drone" tratteggiate che escono dalla linea e ci rientrano.
+In fondo alla home la carriera è un percorso, senza date, accanto alla mappa vera: un clic su una tappa porta la mappa in quel posto,
+lungo le strade di Napoli con il camion o in volo fino a Cadice con il drone (`src/components/Route.astro`, `src/scripts/map/route.js`).
 Le tappe sono nella lista `career` di `profile.yaml`, in ordine dalla prima a oggi. Per ogni tappa:
-`kind` (`education`, `position` o `visiting`), `what`, `where`, `detail` facoltativo e `current: true`
-per i ruoli in corso, che vengono evidenziati in arancione.
+`kind` (`education`, `position` o `visiting`), `at` (uno dei posti di `career_places`), `what`, `where`, `detail` facoltativo e
+`current: true` per i ruoli in corso.
+
+### Citazioni e h-index
+In home compare il numero più alto tra quello automatico di OpenAlex e quello di Google Scholar, che si copia a mano in `scholar` dentro
+`profile.yaml`, con la fonte e il mese.
 
 ### Proposte di tesi
 In `teaching.yaml` ci sono quattro proposte già scritte, in inglese come il resto del sito (città dei 15 minuti,
@@ -82,15 +86,23 @@ Rileggile e metti `draft: false` per pubblicarle.
 - **Foto**: `public/images/profile.jpg` (quadrata, circa 600×600 px). Se manca, compaiono le iniziali.
 - **CV in PDF**: al momento il sito non lo mostra. Per rimettere il pulsante "CV (PDF)" copia il file in
   `public/cv/` e scrivi il percorso in `cv_pdf` dentro `profile.yaml` (es. `cv/Andrea_Mancuso_CV.pdf`).
-- **Animazione in home**: è in `src/components/HeroCanvas.astro`. Il camion fa un tour a destra del testo
-  (nearest neighbour + 2-opt) e il drone serve i clienti esterni al tour: parte dal camion in una fermata,
-  serve il cliente e riatterra su una fermata successiva, scelta tra le tre seguenti per ridurre l'attesa.
-  Camion e drone hanno velocità diverse (`DRONE_SPEED`, rapporto drone/camion, in cima al file, insieme
-  all'autonomia `ENDURANCE`): chi arriva prima all'appuntamento aspetta l'altro. Una facility segue il mouse
-  e copre la domanda nel suo raggio. Con "riduci movimento" attivo nel sistema operativo viene mostrato un
-  solo fotogramma fisso.
-- **Anteprima social** (`public/og.png`): se cambi nome o ruolo, rigenerala con `python scripts/make-og.py`
-  (serve Pillow: `pip install pillow`).
+- **Animazioni in apertura** (dietro la foto): `src/components/Hero.astro` e `src/scripts/hero/`. Si alternano due problemi sulle strade
+  vere di Napoli: `truck.js` (camion e drone, piano esatto; un clic aggiunge un pacco) e `cover.js` (localizzazione: il minor numero di
+  servizi che copre tutti entro 15 minuti a piedi). I dati delle strade sono in `public/data/naples.json`.
+- **Esempi animati dei problemi** (pagina Research): ogni scheda apre una finestra con la scena, l'obiettivo e le regole. I testi sono in
+  `src/data/problems.yaml` (il nome dell'esempio, la domanda, l'obiettivo, il paper collegato); le scene in `src/scripts/problems/`,
+  una per file. Per togliere un esempio basta cancellare la sua voce nel file YAML. Ogni finestra ha un indirizzo proprio, per esempio
+  `/research/#operating-rooms`. Sulle schede della home girano quattro versioni piccole delle stesse scene (`src/scripts/problems/cards.js`).
+- **Camion e drone**: il piano e i movimenti stanno in `src/scripts/problems/deliver.js`, usato dall'apertura, dalla scheda e dalla finestra.
+  I giri mostrati sono scelti prima (`node scripts/pick-rounds.mjs`), e `node scripts/test-truck-drone.mjs` controlla che il drone parta sempre
+  dal camion, consegni e ci torni.
+- **Dati e immagini degli esempi**: gli edifici di Napoli (`scripts/build-buildings.py`), i rilievi e le strade di Campania e Sierra de
+  Grazalema (`scripts/build-reliefs.py`, poi `node scripts/solve-tour.mjs`), il piccolo classificatore (`scripts/train-drone.mjs`) e le
+  immagini ferme delle schede (`scripts/make-stills.cjs`). Servono solo se vuoi rifarli: le istruzioni sono all'inizio di ogni file.
+- **Mappa dei posti** (home, sotto Research): `src/components/Places.astro` e `src/scripts/map/places.js`. I posti sono in
+  `src/data/places.yaml`, gli eventi in `src/data/events.yaml`, i talk si collegano dall'elenco di `src/data/service.yaml` con `event:`.
+  Il giro più breve si ricalcola da solo a ogni pubblicazione.
+- **Anteprima social** (`public/og.jpg`): se cambi nome o ruolo, rigenerala con `node scripts/make-og.cjs` (le istruzioni sono all'inizio del file).
 
 ## Aggiornamenti automatici (ogni lunedì)
 
@@ -165,7 +177,7 @@ src/
   components/  pezzi riutilizzabili (pubblicazione, news, icone, animazione)
   layouts/     struttura comune delle pagine (header, footer, SEO)
   pages/       una pagina per sezione
-  styles/      colori, caratteri e layout (palette blu notte / ambra / verde acqua, tema chiaro e scuro)
+  styles/      colori, caratteri e layout (palette blu notte / ambra / verde acqua, il tema blu è quello predefinito, il pulsante in alto a destra passa a quello chiaro)
 public/        file copiati così come sono (favicon, og.png, foto)
 scripts/       aggiornamento dati da OpenAlex, generazione dell'anteprima social
 ```

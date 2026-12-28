@@ -1,0 +1,62 @@
+---
+// The problems of one research line: a card for each one, and the window that it opens. The words are in src/data/problems.yaml, the scenes in src/scripts/problems/.
+import { problems, pubByKey, shortRef, url, research } from '../lib/data';
+const { line } = Astro.props as { line: string };
+const mine = problems.filter((p) => p.line === line), title = research.find((r) => r.id === line)!.title;
+---
+<h3 class="pb-head">See the {mine.length === 1 ? 'problem' : 'problems'}</h3>
+<ul class="pb-cards">
+  {mine.map((p) => (
+    <li>
+      <a class="pb-card" href={`#${p.id}`} data-problem={p.id} aria-haspopup="dialog">
+        <img src={url(`images/problems/${p.id}.webp`)} alt="" width="640" height="360" loading="lazy" decoding="async" />
+        <span class="pb-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M8 5.5v13l11-6.5z" /></svg></span>
+        <span class="pb-name">{p.name}</span>
+        <span class="pb-q">{p.question}</span>
+      </a>
+    </li>
+  ))}
+</ul>
+
+{mine.map((p) => {
+  const n = problems.indexOf(p), prev = problems[(n + problems.length - 1) % problems.length], next = problems[(n + 1) % problems.length], paper = pubByKey.get(p.paper);
+  return (
+    <dialog class="pb" id={p.id} data-problem={p.id} aria-labelledby={`${p.id}-t`}>
+      <div class="pb-in">
+        <button class="pb-x" type="button" data-do="close" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
+        <div class="pb-stage">
+          <img class="pb-still" src={url(`images/problems/${p.id}.webp`)} alt="" loading="lazy" decoding="async" />
+          <canvas aria-hidden="true"></canvas>
+          <div class="pb-extra"></div>
+          <div class="pb-board"></div>
+          <div class="pb-bar">
+            <div class="pb-lanes" aria-hidden="true"></div>
+            <div class="pb-words"><p class="pb-say"></p><p class="pb-hint"></p></div>
+            <div class="pb-tools"><div class="pb-acts"></div>
+            <button class="pb-hold" type="button" data-do="hold" aria-label="Pause the animation"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path class="i-pause" d="M8 5v14M16 5v14" /><path class="i-play" d="M8 5l11 7-11 7z" /></svg></button></div>
+          </div>
+        </div>
+        <div class="pb-text">
+          <p class="eyebrow">{title}</p>
+          <h2 id={`${p.id}-t`}>{p.question}</h2>
+          <p>{p.example}</p>
+          <div class="pb-goal">
+            <p><span class="pb-label">Objective</span> <strong>{p.goal}</strong> {p.objective}</p>
+            <p class="pb-formula" set:html={p.formula} />
+          </div>
+          <dl>
+            <dt>Decide</dt><dd>{p.decide}</dd>
+            <dt>Respect</dt><dd><ul>{p.rules.map((r) => <li>{r}</li>)}</ul></dd>
+            <dt>Known as</dt><dd>{p.known}</dd>
+          </dl>
+          {paper && <p class="pb-paper"><span class="pb-label">Read the paper</span><a href={url(`publications/#${paper.key}`)}>{paper.title}</a> <span class="muted">{shortRef(paper)}</span></p>}
+          <p class="pb-note">{p.note}</p>
+          <nav class="pb-nav" aria-label="Problems">
+            <a href={`#${prev.id}`} data-go={prev.id}><span>Previous</span>{prev.name}</a>
+            <a href={`#${next.id}`} data-go={next.id}><span>Next</span>{next.name}</a>
+          </nav>
+        </div>
+      </div>
+    </dialog>
+  );
+})}

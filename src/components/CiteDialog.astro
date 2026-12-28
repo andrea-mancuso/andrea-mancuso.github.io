@@ -2,6 +2,9 @@
   // "Abstract" and "Cite" dialogs on publication lists: open and close them, and copy a citation,
   // the BibTeX or the DOI. Citations are copied with their italics (for Word or Google Docs) and
   // as plain text.
+  // Remember where the press started: selecting text and letting go outside must not close the window.
+  let pressed: EventTarget | null = null;
+  document.addEventListener('pointerdown', (e) => (pressed = e.target));
   document.addEventListener('click', async (e) => {
     const target = e.target as HTMLElement;
 
@@ -15,7 +18,7 @@
     }
 
     // Close with the × button or by clicking outside the box (the backdrop belongs to the dialog).
-    if (target.closest('[data-cite-close]') || (target instanceof HTMLDialogElement && target.classList.contains('cite-dialog'))) {
+    if (target.closest('[data-cite-close]') || (target === pressed && target instanceof HTMLDialogElement && target.classList.contains('cite-dialog'))) {
       target.closest('dialog')?.close();
       return;
     }
@@ -25,7 +28,6 @@
     const src = btn.closest('[data-copy-box]')?.querySelector<HTMLElement>('[data-copy-src]');
     if (!src) return;
     const text = (src.textContent || '').trim();
-    const label = btn.textContent;
     try {
       if (src.hasAttribute('data-copy-html') && 'ClipboardItem' in window) {
         await navigator.clipboard.write([
@@ -47,6 +49,6 @@
       sel?.addRange(range);
       btn.textContent = 'Selected';
     }
-    setTimeout(() => (btn.textContent = label), 1600);
+    setTimeout(() => (btn.textContent = 'Copy'), 1600);
   });
 </script>

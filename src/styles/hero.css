@@ -1,0 +1,46 @@
+/* The opening of the home page. It is dark in both themes; the words are in global.css (.hero-x-...), the scenes and their buttons here. */
+.hero-x { --phone: 0; min-height: clamp(40rem, 100svh - 8.2rem, 55rem); align-items: stretch; }
+.hero-x canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity 1.4s; }
+.hero-x.ready canvas { transition: none; }
+.hero-streets { z-index: -3; }
+.hero-live { z-index: -1; }
+.hero-x.ready .hero-live { opacity: 1; animation: hero-in 1.4s; }
+@keyframes hero-in { from { opacity: 0; } }
+/* the words stay easy to read over the streets */
+.hero-x::before { z-index: -2; background: linear-gradient(90deg, rgb(7 11 24 / 0.95) 0%, rgb(7 11 24 / 0.86) 36%, rgb(7 11 24 / 0.45) 53%, rgb(7 11 24 / 0) 68%), linear-gradient(0deg, rgb(7 11 24 / 0.9) 0%, rgb(7 11 24 / 0) 24%); }
+.hero-x-inner { width: 100%; grid-template-columns: minmax(0, 38rem) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: clamp(1.5rem, 3vw, 3rem); row-gap: 1rem; padding-top: clamp(1.6rem, 4.6vh, 3.4rem); padding-bottom: 4.7rem; }
+.hero-x-text { grid-row: 1 / 3; align-self: center; }
+.hero-x h1 { font-size: clamp(3rem, 7.4vw, 6rem); }
+.hero-x .quick-links { gap: 0.45rem; }
+.hero-x-photo { grid-column: 2; justify-self: end; z-index: 2; width: clamp(205px, 21.6vw, 330px); }
+.hero-switch { grid-column: 2; grid-row: 2; align-self: end; justify-self: end; z-index: 3; width: 100%; max-width: 26rem; text-shadow: 0 0 8px #070b18, 0 0 3px #070b18; }
+.hero-switch p { margin: 0; }
+.hero-cap { min-height: 1.45em; display: flex; align-items: flex-end; font-size: 1.02rem; line-height: 1.42; font-weight: 500; color: #f2f4fa; text-wrap: balance; }
+.hero-hint { min-height: 1.45em; font-size: 0.86rem; color: #aeb8d6; }
+.hero-tabs { display: flex; align-items: flex-end; gap: 0.9rem; margin-top: 0.5rem; }
+.hero-tabs [data-scene] { position: relative; flex: 1 1 auto; padding: 0.35rem 0 0.6rem; border: 0; background: none; color: #aeb8d6; font: 500 0.88rem/1.3 var(--font-sans); text-align: left; white-space: nowrap; cursor: pointer; transition: color 0.2s; }
+.hero-tabs [data-scene]:hover, .hero-tabs [aria-pressed='true'] { color: #fff; }
+.hero-tabs [data-scene][hidden] { display: none; }
+.hero-tabs i { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 2px; background: rgb(159 178 255 / 0.28); overflow: hidden; }
+.hero-tabs i::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #9fb2ff, #63d6ca, #ffb36f); transform: scaleX(var(--p, 0)); transform-origin: left; }
+.held .hero-tabs [aria-pressed='true'] i::after { transform: none; }
+.hero-x .hold { flex: none; display: grid; width: 2.1rem; height: 2.1rem; border-color: rgb(159 178 255 / 0.4); background: rgb(13 19 40 / 0.75); color: #dfe5f8; }
+.hero-x .hold:hover { border-color: #fff; color: #fff; }
+.hero-x :is(button, a):focus-visible { outline: 2px solid #ffb36f; outline-offset: 3px; }
+
+@media (max-width: 1240px) { .hero-cap { min-height: 2.9em; } }
+
+@media (prefers-reduced-motion: reduce) { .hero-x.ready .hero-live { animation: none; } }
+
+/* ---------------------------------------------------------------- on a phone: photo and scene first, then the words */
+@media (max-width: 860px) {
+  .hero-x { --phone: 1; min-height: 0; }
+  .hero-x::before { background: linear-gradient(180deg, rgb(7 11 24 / 0) 0%, rgb(7 11 24 / 0) 18rem, rgb(7 11 24 / 0.93) 27rem, rgb(7 11 24 / 0.95) 100%); }
+  .hero-x-inner { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto; gap: 0; padding-top: 1.6rem; padding-bottom: 4rem; }
+  .hero-x-photo { order: 0; grid-column: 1; grid-row: 1; justify-self: center; width: 158px; margin-bottom: 11.4rem; }
+  .hero-switch { grid-column: 1; grid-row: 2; justify-self: stretch; max-width: none; }
+  .hero-x-text { grid-row: 3; margin-top: 1.9rem; }
+  .hero-cap { font-size: 0.95rem; min-height: 2.84em; }
+  .hero-tabs { gap: 0.7rem; } .hero-tabs [data-scene] { font-size: 0.82rem; padding-top: 0.6rem; } .hero-x .hold { width: 2.6rem; height: 2.6rem; }
+}
+@media print { .hero-x canvas, .hero-switch { display: none; } .hero-x { min-height: 0; } }

@@ -14,9 +14,13 @@
   tag: paper
   text: '*A classification-based matheuristic approach for the Covering Tour Problem with Path Upgrades*, with D. Amitrano, M. Baldomero-Naranjo, M. Boccia and A. M. Rodríguez-Chía, is out open access in *Computers & Industrial Engineering* ([doi](https://doi.org/10.1016/j.cie.2026.112581)).'
 
-- date: 2026-12-03
-  tag: paper
-  text: '*A classification-based matheuristic approach for the Covering Tour Problem with Path Upgrades*, with D. Amitrano, M. Baldomero-Naranjo, M. Boccia and A. M. Rodríguez-Chía, has been accepted in *Computers & Industrial Engineering*.'
+- date: 2026-11-09
+  tag: event
+  text: The [11th AIROYoung Workshop](https://airoyoungworkshop2027.github.io/ayw27/) will be in Salerno on 22–24 February 2027.
+
+- date: 2026-10-14
+  tag: event
+  text: The [6th EUROYoung Workshop](https://euroyoung.eu/workshops/lugano-2026/), whose scientific committee I co-chaired, brought early-career researchers to Lugano (14–16 October). The next one is in Munich on 6–8 October 2027.
 
 - date: 2026-09-07
   tag: talk

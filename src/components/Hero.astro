@@ -1,0 +1,53 @@
+---
+// The opening of the home page: name, short bio, links and photo, with two problems from the research taking turns behind the photo,
+// on the real streets of Naples: a truck and its drone, and where to open services.
+// The words come first in the page and need no JavaScript; the scenes are in src/scripts/hero/.
+import QuickLinks from './QuickLinks.astro';
+import { profile, url, photoExists } from '../lib/data';
+import '../styles/hero.css';
+
+const nameParts = profile.name.split(' ');
+const last = nameParts.pop();
+const first = nameParts.join(' ');
+const initials = profile.name.split(' ').map((p) => p[0]).join('');
+const SCENES = [['truck', 'Truck and drone'], ['cover', 'Location']];
+---
+<section class="hero-x" aria-labelledby="hero-name" data-streets={url('data/naples.json')}>
+  <canvas class="hero-streets" aria-hidden="true"></canvas>
+  <canvas class="hero-live" aria-hidden="true"></canvas>
+  <div class="wrap hero-x-inner">
+    <div class="hero-x-text">
+      <p class="hero-x-eyebrow">{profile.department_short} · {profile.university}</p>
+      <h1 id="hero-name">
+        <span>{first}</span> <em>{last}</em>
+      </h1>
+      <p class="hero-x-role">
+        {profile.role}
+        {profile.secondary_role && <> · {profile.secondary_role}</>}
+        {profile.lab && <> · <a href={profile.lab_url} rel="noopener">{profile.lab}</a></>}
+      </p>
+      <p class="hero-x-tagline">{profile.tagline}</p>
+      <p class="hero-x-bio">{profile.bio_short}</p>
+      <QuickLinks />
+    </div>
+    <div class="hero-x-photo">
+      {photoExists() ? (
+        <img src={url(profile.photo)} alt={profile.photo_alt} width="540" height="540" fetchpriority="high" />
+      ) : (
+        <div class="portrait-fallback" role="img" aria-label={`${profile.name} (photo coming soon)`}>{initials}</div>
+      )}
+    </div>
+    <div class="hero-switch needs-js">
+      <p class="hero-cap"><span>Two problems from my research, on the streets of Naples</span></p>
+      <p class="hero-hint"></p>
+      <div class="hero-tabs" role="group" aria-label="Animation behind the photo">
+        {SCENES.map(([id, label], i) => <button type="button" data-scene={id} aria-pressed={i === 0 ? 'true' : 'false'}><span>{label}</span><i></i></button>)}
+        <button type="button" class="hold" data-do="hold" aria-label="Pause the animations"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path class="p1" d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="2.5" /><path class="p2" d="M8 5v14l11-7z" fill="currentColor" /></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../scripts/hero/hero.js';
+</script>

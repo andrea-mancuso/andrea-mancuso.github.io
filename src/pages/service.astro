@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
-import { service, inlineMd, profile } from '../lib/data';
+import { service, inlineMd, profile, url } from '../lib/data';
+import { eventById } from '../lib/tour';
 
 const groups = service.filter((g) => g.items && g.items.length > 0);
 ---
@@ -8,7 +9,7 @@ const groups = service.filter((g) => g.items && g.items.length > 0);
   <header class="page-head">
     <p class="eyebrow">Service</p>
     <h1>Service and activities</h1>
-    <p>Community leadership, conference organisation and panels, editorial work and peer review, awards, invited seminars and conference talks.</p>
+    <p>Community leadership, conference organisation and panels, editorial work and peer review, awards, invited seminars and conference talks. <a href={`${url('')}#places`}>See the places on the map</a>.</p>
   </header>
 
   {groups.map((g, i) => (
@@ -17,7 +18,7 @@ const groups = service.filter((g) => g.items && g.items.length > 0);
       <ul class="item-list">
         {g.items.map((it) => (
           <li>
-            <span set:html={inlineMd(it.what)} />
+            <span><span set:html={inlineMd(it.what)} />{it.event && eventById.get(it.event)?.url && !/\]\(/.test(it.what) && <>{' '}<a class="out" href={eventById.get(it.event)!.url} rel="noopener" aria-label={`Site of ${eventById.get(it.event)!.name}`}>site ↗</a></>}</span>
             <span class="when">{it.when}</span>
             {it.detail && <span class="detail" set:html={inlineMd(it.detail)} />}
           </li>

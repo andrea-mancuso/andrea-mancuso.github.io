@@ -48,7 +48,7 @@ function joinList(items: string[], last: string): string {
 // End a sentence with exactly one full stop ("Title?" stays as it is).
 const stop = (s: string) => (/[.?!]$/.test(s) ? s : `${s}.`);
 
-const isRange = (pages: string) => /[–-]/.test(pages);
+export const isRange = (pages: string) => /[–-]/.test(pages);
 // "254--276" -> "254–276"
 const dash = (pages: string) => cleanLatex(pages).replace(/\s*[–-]+\s*/, '–');
 // Vancouver: "254-76"
@@ -97,7 +97,7 @@ export function buildCitation(entry: BibEntry): Citation | null {
       : authors.length === 2
         ? `${lastFirst(authors[0])}, and ${firstLast(authors[1])}`
         : `${lastFirst(authors[0])}, et al`;
-  const mlaPages = pages ? (isRange(pages) ? `pp. ${pages}` : `p. ${pages}`) : '';
+  const mlaPages = pages && isRange(pages) ? `pp. ${pages}` : ''; // MLA leaves article numbers out
   let mla = `${esc(stop(mlaAuthors))} “${esc(stop(title))}” `;
   if (kind === 'article')
     mla += [it(container), volume && `vol. ${volume}`, number && `no. ${number}`, year, mlaPages].filter(Boolean).join(', ') + '.';
@@ -138,7 +138,7 @@ export function buildCitation(entry: BibEntry): Citation | null {
   const harvAuthors = joinList(authors.map(lastFirst), ' and ');
   let harvard = `${esc(harvAuthors)}, ${year}. `;
   if (kind === 'article')
-    harvard += `${esc(stop(title))} ${it(container)}${volume ? `, ${esc(volume)}` : ''}${number ? `(${esc(number)})` : ''}${pages ? `, ${isRange(pages) ? 'pp.' : 'p.'}${esc(pages)}` : ''}.`;
+    harvard += `${esc(stop(title))} ${it(container)}${volume ? `, ${esc(volume)}` : ''}${number ? `(${esc(number)})` : ''}${pages ? `, ${isRange(pages) ? 'pp.' : ''}${esc(pages)}` : ''}.`;
   else if (kind === 'chapter')
     harvard += `${esc(stop(title))} In ${it(container)}${pages ? ` (pp. ${esc(pages)})` : ''}.${publisher ? ` ${esc(publisher)}.` : ''}`;
   else harvard += `${it(stop(title))} Doctoral dissertation, ${esc(school)}.`;

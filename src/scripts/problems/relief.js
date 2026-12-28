@@ -1,0 +1,14 @@
+// A region seen from above, as a picture made by scripts/build-reliefs.py, and the rule that puts things on it. Points are [x east, y north, z height], in km.
+import { sheet, vignette, clamp } from './kit.js';
+const picture = (src) => new Promise((ok, no) => { const i = new Image(); i.src = src; i.decode().then(() => ok(i), () => no(new Error('picture'))); });
+export async function loadRelief(base, name) { const [img, d] = await Promise.all([picture(`${base}images/problems/${name}.webp`), fetch(`${base}data/${name}.json`).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })]); return { img, d }; }
+/** Points of a road, from the flat list of the file. */
+export const points = (l) => { const p = []; for (let i = 0; i < l.length; i += 3) p.push([l[i], l[i + 1], l[i + 2]]); return p; };
+/** Places the picture so that the points `see` are in the free part of the view, and it covers everything. */
+export function frame({ img, d }, see, v, W, H, dpr, pad = [0.05, 0.1, 0.05, 0.06]) {
+  const q = d.view, px = (x, y, z = 0) => [x * q.k, q.py - (y * q.sin + z * q.cos) * q.k], P = see.map((p) => px(...p)), X = P.map((p) => p[0]), Y = P.map((p) => p[1]), x0 = Math.min(...X), x1 = Math.max(...X), y0 = Math.min(...Y), y1 = Math.max(...Y), w = v.r - v.l, h = v.b - v.t;
+  const s = Math.max(Math.min(w * (1 - pad[0] - pad[2]) / (x1 - x0), h * (1 - pad[1] - pad[3]) / (y1 - y0)), W / q.w, v.small ? 0 : H / q.h), ox = clamp(v.l + w * (pad[0] + (1 - pad[0] - pad[2]) / 2) - (x0 + x1) / 2 * s, W - q.w * s, 0), mid = v.t + h * (pad[1] + (1 - pad[1] - pad[3]) / 2) - (y0 + y1) / 2 * s, low = Math.min(H, v.b + 24) - q.h * s, oy = low > 0 ? mid : clamp(mid, low, v.small ? v.t : 0);
+  const make = (up) => ({ scale: q.k * s, flat: q.sin, at: (x, y, z = 0) => { const p = px(x, y, z + up); return [ox + p[0] * s, oy + p[1] * s, q.k * s]; }, lift: (z) => make(up + z) }), cam = make(0), g = sheet(W, H, dpr); g.x.fillStyle = '#0a1024'; g.x.fillRect(0, 0, W, H); g.x.imageSmoothingQuality = 'high'; g.x.drawImage(img, ox, oy, q.w * s, q.h * s); const end = oy + q.h * s; if (oy > 0) { const f = g.x.createLinearGradient(0, oy, 0, oy + 60); f.addColorStop(0, '#0a1024'); f.addColorStop(1, 'rgba(10,16,36,0)'); g.x.fillStyle = f; g.x.fillRect(0, oy - 1, W, 62); } if (end < H + 1) { const f = g.x.createLinearGradient(0, end - 90, 0, end - 2); f.addColorStop(0, 'rgba(10,16,36,0)'); f.addColorStop(1, '#0a1024'); g.x.fillStyle = f; g.x.fillRect(0, end - 90, W, 92); } vignette(g.x, W, H, 0.5); return { cam, ground: g };
+}
+/** The point at s along a line in space, and its direction. */
+export function on(pts, cum, s) { let i = 1; while (i < pts.length - 1 && cum[i] < s) i++; const t = clamp((s - cum[i - 1]) / (cum[i] - cum[i - 1] || 1)), a = pts[i - 1], b = pts[i]; return { p: a.map((c, k) => c + (b[k] - c) * t), dir: Math.atan2(b[1] - a[1], b[0] - a[0]), i }; }

@@ -1,0 +1,43 @@
+# ------------------------------------------------------------------
+# The places on the map of Europe (home page). What happened in each of them is in events.yaml and service.yaml.
+# The shortest tour through all of them is recomputed, and proven optimal, when the site is built.
+#   name, country, lat, lon: numbers with a point (38.72); a text with a comma goes between quotes
+#   side:  where the name is written: right (default), left, above, below, above-left, above-right, below-left, below-right
+#   small: true -> the name appears only from close by, or when you point at the dot; phone -> the same, only on a small map
+#   short: the beginning of a long name, all that is written on a small map
+#   online: true -> I took part from home: a dashed ring, outside the tour; beyond: true -> not in Europe: at the edge of the map
+# A place where everything is still to come has a hollow dot: this follows from the dates in events.yaml.
+# ------------------------------------------------------------------
+- { name: Naples, country: Italy, lat: 40.852, lon: 14.268, side: above-right, home: true }
+- { name: Athens, country: Greece, lat: 37.984, lon: 23.728, side: below-left }
+- { name: Baden-Baden, country: Germany, lat: 48.761, lon: 8.240, side: above-right }
+- { name: Badesi, country: "Sardinia, Italy", lat: 40.965, lon: 8.879, side: below, small: phone }
+- { name: Berlin, country: Germany, lat: 52.512, lon: 13.327, online: true }
+- { name: Bergamo, country: Italy, lat: 45.698, lon: 9.677, side: above-right, small: true }
+- { name: Bergen, country: Norway, lat: 60.391, lon: 5.322 }
+- { name: Cádiz, country: Spain, lat: 36.527, lon: -6.288, side: below-right }
+- { name: Celje, country: Slovenia, lat: 46.236, lon: 15.268, small: phone }
+- { name: Copenhagen, country: Denmark, lat: 55.676, lon: 12.568 }
+- { name: Edinburgh, country: United Kingdom, lat: 55.953, lon: -3.188 }
+- { name: Florence, country: Italy, lat: 43.770, lon: 11.256, side: left, small: phone }
+- { name: Galzignano Terme, country: Italy, lat: 45.309, lon: 11.731, side: left, small: true }
+- { name: Granada, country: Spain, lat: 37.177, lon: -3.599, side: right }
+- { name: Graz, country: Austria, lat: 47.071, lon: 15.438 }
+- { name: Ischia, country: Italy, lat: 40.737, lon: 13.949, side: below-left, small: true }
+- { name: Kaiserslautern, country: Germany, lat: 49.444, lon: 7.769, side: above-left, small: phone }
+- { name: Leeds, country: United Kingdom, lat: 53.801, lon: -1.549 }
+- { name: Lugano, country: Switzerland, lat: 46.004, lon: 8.951, side: above-left, small: phone }
+- { name: Madrid, country: Spain, lat: 40.417, lon: -3.703, side: left }
+- { name: Milan, country: Italy, lat: 45.464, lon: 9.190, side: below-left }
+- { name: Munich, country: Germany, lat: 48.137, lon: 11.575, small: phone }
+- { name: Padua, country: Italy, lat: 45.407, lon: 11.877, side: below-right, small: phone }
+- { name: Paris, country: France, lat: 48.857, lon: 2.352, side: left }
+- { name: Pavia, country: Italy, lat: 45.186, lon: 9.155, side: below-left, small: true }
+- { name: Rende, country: Italy, lat: 39.332, lon: 16.184, side: below-left }
+- { name: Rome, country: Italy, lat: 41.903, lon: 12.496, side: above-right, small: phone }
+- { name: Salerno, country: Italy, lat: 40.681, lon: 14.768, side: below-right, small: phone }
+- { name: Santiago de Compostela, short: Santiago, country: Spain, lat: 42.880, lon: -8.545 }
+- { name: Seville, country: Spain, lat: 37.389, lon: -5.984, side: above-left }
+- { name: Seoul, country: South Korea, lat: 37.566, lon: 126.978, online: true, beyond: true }
+- { name: Southampton, country: United Kingdom, lat: 50.909, lon: -1.404, side: left, online: true, small: phone }
+- { name: Valencia, country: Spain, lat: 39.470, lon: -0.376, side: below }

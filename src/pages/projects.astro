@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { projects, pubByKey, url, profile, inlineMd } from '../lib/data';
+import { projects, pubByKey, url, profile, inlineMd, shortRef } from '../lib/data';
 
 const STATUS: Record<string, string> = {
   active: 'Active',
@@ -40,7 +40,7 @@ const groups = [
                 <span class="muted">Related papers: </span>
                 {p.papers.map((k) => pubByKey.get(k)).filter(Boolean).map((pub, i, arr) => (
                   <>
-                    <a href={url(`publications/#${pub!.key}`)}>{pub!.abbr || pub!.venue} {pub!.year}</a>
+                    <a href={url(`publications/#${pub!.key}`)}>{pub!.type === 'submitted' ? pub!.title : shortRef(pub!)}</a>
                     {i < arr.length - 1 ? ', ' : ''}
                   </>
                 ))}

@@ -31,26 +31,7 @@
   color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    --paper: #0c1121;
-    --surface: #121a2e;
-    --surface-2: #19223a;
-    --ink: #e8ecf6;
-    --ink-2: #bdc5d9;
-    --ink-3: #98a1b8;
-    --rule: #242d47;
-    --rule-strong: #333d5c;
-    --accent: #9fb2ff;
-    --accent-soft: #1b2447;
-    --warm: #ffb36f;
-    --warm-soft: #33241a;
-    --drone: #63d6ca;
-    --drone-soft: #11302f;
-    --focus: #9fb2ff;
-    color-scheme: dark;
-  }
-}
+/* The blue theme is the default (data-theme is written on <html> in Base.astro); the button in the header changes it. */
 :root[data-theme='dark'] {
   --paper: #0c1121;
   --surface: #121a2e;
@@ -70,6 +51,27 @@
   color-scheme: dark;
 }
 
+@media print {
+  :root[data-theme='dark'] { /* on paper, always the light colours */
+    --paper: #f7f8fb;
+    --surface: #ffffff;
+    --surface-2: #eef1f7;
+    --ink: #141a2e;
+    --ink-2: #434a60;
+    --ink-3: #626a80;
+    --rule: #e0e5ee;
+    --rule-strong: #c6cddc;
+    --accent: #1f2c86;
+    --accent-soft: #e7eaf8;
+    --warm: #b0500d;
+    --warm-soft: #fbede1;
+    --drone: #0b7774;
+    --drone-soft: #def2f0;
+    --focus: #1f2c86;
+    color-scheme: light;
+  }
+}
+
 /* ------------------------------------------------------------------ base */
 *,
 *::before,
@@ -79,6 +81,10 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-padding-top: 5rem;
+}
+/* A paper that a filter hides stays hidden, whatever its layout. */
+[hidden] {
+  display: none !important;
 }
 body {
   margin: 0;
@@ -448,13 +454,6 @@ main:has(> .hero-x) {
   color: #f2f4fa;
   margin-bottom: 0;
 }
-.hero-canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: -2;
-}
 /* Darken behind the text for legibility; the route stays bright on the right. */
 .hero-x::before {
   content: '';
@@ -574,38 +573,6 @@ main:has(> .hero-x) {
   font-size: 3.5rem;
   color: #a9b8ff;
 }
-.hero-x-hint {
-  position: absolute;
-  right: var(--gutter);
-  top: 1.1rem;
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: rgba(255, 255, 255, 0.55);
-}
-@media (max-width: 800px) {
-  .hero-x {
-    min-height: 0;
-  }
-  .hero-x::before {
-    background: linear-gradient(180deg, rgba(7, 11, 24, 0.55) 0%, rgba(7, 11, 24, 0.88) 45%, rgba(7, 11, 24, 0.92) 100%);
-  }
-  .hero-x-inner {
-    grid-template-columns: 1fr;
-    gap: 1.75rem;
-    padding-top: 2.5rem;
-    padding-bottom: 3.5rem;
-  }
-  .hero-x-photo {
-    order: -1;
-    width: 150px;
-    padding: 4px;
-  }
-  .hero-x-hint {
-    display: none;
-  }
-}
-
 /* ------------------------------------------------------------------ key numbers */
 .stats {
   display: grid;
@@ -1210,7 +1177,7 @@ html:has(.cite-dialog[open]) {
 /* ------------------------------------------------------------------ research */
 .research-line {
   display: grid;
-  grid-template-columns: minmax(0, 52rem);
+  grid-template-columns: minmax(0, 1fr);
   gap: clamp(1.5rem, 4vw, 3rem);
   align-items: start;
   padding: clamp(2rem, 5vw, 3rem) 0;
@@ -1272,6 +1239,7 @@ html:has(.cite-dialog[open]) {
   white-space: nowrap;
   padding-top: 0.15rem;
 }
+.item-list .out { font: 0.76rem/1 var(--font-mono); white-space: nowrap; }
 .item-list .detail {
   grid-column: 1 / -1;
   font-size: 0.9rem;
@@ -1348,91 +1316,6 @@ html:has(.cite-dialog[open]) {
 /* ------------------------------------------------------------------ career route (home)
    The career is drawn as a vehicle route: the solid line goes through studies and positions,
    visiting periods are dashed "drone sorties" that leave the line and come back. No dates. */
-.career-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.6fr);
-  gap: clamp(2rem, 5vw, 4.5rem);
-  align-items: start;
-}
-.career-head {
-  position: sticky;
-  top: 6rem;
-}
-.career-head h2 {
-  font-size: clamp(1.9rem, 3.4vw, 2.7rem);
-  line-height: 1.08;
-  margin: 0 0 0.9rem;
-}
-.career-head p.muted {
-  max-width: 34ch;
-}
-.route-legend {
-  list-style: none;
-  margin: 1.5rem 0 0;
-  padding: 0;
-  display: grid;
-  gap: 0.6rem;
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
-  color: var(--ink-2);
-}
-.route-legend li {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-.lg {
-  position: relative;
-  width: 30px;
-  height: 16px;
-  flex: none;
-}
-.lg::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 7px;
-  height: 2px;
-  background: var(--accent);
-  opacity: 0.35;
-}
-.lg::after {
-  content: '';
-  position: absolute;
-  left: 8px;
-  top: 1px;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  box-sizing: border-box;
-}
-.lg-edu::after {
-  background: var(--surface);
-  border: 2px solid var(--drone);
-}
-.lg-pos::after {
-  background: var(--accent);
-}
-.lg-now::after {
-  background: var(--warm);
-  box-shadow: 0 0 0 4px var(--warm-soft);
-}
-.lg-visit::before {
-  background: none;
-  border-top: 2px dashed var(--drone);
-  opacity: 1;
-}
-.lg-visit::after {
-  border-radius: 2px;
-  width: 10px;
-  height: 10px;
-  left: 10px;
-  top: 3px;
-  background: var(--drone);
-  transform: rotate(45deg);
-}
-
 .route {
   --rail-x: 12px;
   position: relative;
@@ -1465,39 +1348,6 @@ html:has(.cite-dialog[open]) {
   box-shadow: 0 0 0 5px var(--paper);
   transition: transform 0.25s ease;
 }
-.route-start,
-.route-end {
-  position: relative;
-  padding-left: 2.75rem;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-.route-start {
-  padding-bottom: 1.6rem;
-  color: var(--ink-3);
-}
-.route-start .node {
-  border-radius: 3px;
-  background: var(--warm);
-  border-color: var(--warm);
-  width: 14px;
-  height: 14px;
-  left: calc(var(--rail-x) - 7px);
-}
-.route-end {
-  color: var(--warm);
-}
-.route-end .node {
-  width: 12px;
-  height: 12px;
-  left: calc(var(--rail-x) - 6px);
-  top: 0.2rem;
-  border: 0;
-  background: var(--warm);
-}
-
 .stop {
   position: relative;
   padding: 0 0 2.1rem 2.75rem;
@@ -1590,8 +1440,7 @@ html:has(.cite-dialog[open]) {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .stop.current .node::after,
-  .route-end .node::after {
+  .stop.current .node::after {
     content: '';
     position: absolute;
     inset: -2px;
@@ -1601,27 +1450,6 @@ html:has(.cite-dialog[open]) {
   }
   .stop.visiting:hover .node svg {
     animation: route-spin 1.2s linear infinite;
-  }
-  /* The route is drawn and the stops appear one after the other when the section scrolls in. */
-  .js .career.reveal .route::before {
-    transform: scaleY(0);
-    transition: transform 1.8s cubic-bezier(0.25, 0.7, 0.2, 1) 0.15s;
-  }
-  .js .career.reveal.is-in .route::before {
-    transform: none;
-  }
-  .js .career.reveal .route > li {
-    opacity: 0;
-    transform: translateX(-10px);
-    transition: opacity 0.6s ease, transform 0.6s ease;
-    transition-delay: calc(0.25s + var(--i, 0) * 0.16s);
-  }
-  .js .career.reveal .route-end {
-    --i: 9;
-  }
-  .js .career.reveal.is-in .route > li {
-    opacity: 1;
-    transform: none;
   }
 }
 @keyframes route-pulse {
@@ -1640,22 +1468,6 @@ html:has(.cite-dialog[open]) {
   }
 }
 
-@media (max-width: 800px) {
-  .career-grid {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-  }
-  .career-head {
-    position: static;
-  }
-  .route-legend {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .stop.visiting {
-    --loop: 2.6rem;
-  }
-}
-
 /* ------------------------------------------------------------------ journal quartile badge (SCImago) */
 .badge.quartile {
   text-decoration: none;
@@ -1667,7 +1479,6 @@ html:has(.cite-dialog[open]) {
   margin-left: 0.4em;
   font-weight: 400;
   font-size: 0.85em;
-  opacity: 0.75;
 }
 .badge.quartile.q1 {
   background: var(--drone-soft);

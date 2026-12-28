@@ -1,0 +1,138 @@
+# ------------------------------------------------------------------
+# The problems of the Research page: each one opens a window with a moving example (src/components/Problems.astro).
+#   id: the address of the window (research/#id), and the name of its scene in src/scripts/problems/windows.js
+#   line: the research line (research.yaml) where its card is; name: the title of the card; question: the title of the window
+#   example: what happens in the scene, in two or three plain sentences
+#   goal + objective: "Minimise" + "the time until ...", shown in large type; formula: the same in symbols (HTML)
+#   decide, rules: the decisions, and the list of the constraints; known: the name of the problem in the literature
+#   note: what is real and what is made up in the example
+#   paper: the key in publications.bib of the paper to read
+# ------------------------------------------------------------------
+
+- id: truck-and-drone
+  line: last-mile
+  name: Truck and drone
+  question: Who delivers each parcel, the truck or the drone?
+  example: >-
+    A truck leaves with its parcels and a drone on the roof. The drone can take off, deliver one parcel and land on the truck
+    again at a later stop, while the truck keeps driving.
+  goal: Minimise
+  objective: the time until truck and drone are both back
+  formula: 'min <i>T</i><sub>back</sub>'
+  decide: which parcels fly, the order of the stops, and where the drone leaves and meets the truck
+  rules: [One parcel for each flight, The drone leaves and lands only where the truck stops, No flight is longer than 25 minutes]
+  known: Flying sidekick travelling salesman problem
+  note: Real streets and buildings of Naples, made-up parcels. Both plans are solved to proven optimality in your browser.
+  paper: boccia2023fstsp
+
+- id: driverless-vehicles
+  line: last-mile
+  name: Driverless vehicles in a factory
+  question: Which vehicle moves which pallet, and when does it recharge?
+  example: >-
+    Driverless vehicles carry pallets between the stations of a factory. Every trip uses the battery, so from time to time a
+    vehicle has to stop at a charger, and the emptier the battery, the longer the stop.
+  goal: Minimise
+  objective: the number of vehicles, and the time when the last pallet arrives
+  formula: 'min ( <i>vehicles</i>, <i>C</i><sub>max</sub> )'
+  decide: who does each trip, in which order, and when each vehicle recharges
+  rules: [Every pallet is moved once, A battery never goes below 20%, 'The emptier the battery, the longer the stop at the charger']
+  known: Multi-objective AGV scheduling with battery constraints
+  note: A made-up factory with twelve trips. The best plan for each number of vehicles is found in your browser, and proven optimal.
+  paper: boccia2024agv
+
+- id: operating-rooms
+  line: healthcare
+  name: Operating rooms
+  question: An emergency arrives. Which surgeries have to move?
+  example: >-
+    Five operating rooms are planned for the day, each specialty with its colour. Then a surgery runs late, or an emergency
+    comes in, and the rest of the day is planned again in a moment.
+  goal: Minimise
+  objective: overtime, and changes to the plan
+  formula: 'min <i>α</i> · <i>overtime</i> + <i>β</i> · <i>surgeries moved</i>'
+  decide: the room and the starting time of every surgery still to come
+  rules: [One surgery at a time in each room, An emergency starts within 20 minutes, Surgeries already started are not touched]
+  known: Operating room scheduling and re-scheduling
+  note: A simulated day, with made-up patients and durations. The plans come from a quick search in your browser.
+  paper: boccia2026online
+
+- id: blood-supply-chain
+  line: healthcare
+  name: Blood supply chain
+  question: Which blood centres should a region keep open?
+  example: >-
+    Blood collected in the towns goes to a few centres that test it and prepare it, and from there to the hospitals. With many
+    centres the trips are short but the fixed costs are high, with few it is the opposite.
+  goal: Minimise
+  objective: the cost of the centres plus the cost of the trips
+  formula: 'min ∑<sub>j</sub> <i>f</i><sub>j</sub> <i>y</i><sub>j</sub> + ∑<sub>ij</sub> <i>c</i><sub>ij</sub> <i>x</i><sub>ij</sub>'
+  decide: which centres stay open, and which towns each one serves
+  rules: [Every town is served by one open centre, No trip is longer than two hours]
+  known: Multi-echelon facility location
+  note: Real towns, roads and mountains of Campania. The costs are made up, so this is not the plan of the paper.
+  paper: diglio2024blood
+
+- id: fifteen-minute-city
+  line: covering
+  name: The 15-minute city
+  question: How many services does a city need, if everybody must have one near home?
+  example: >-
+    A pharmacy, a school or a clinic is useful when people can walk there. Each colour shows the buildings from which one
+    service is within the walking time you choose.
+  goal: Minimise
+  objective: the number of services to open
+  formula: 'min ∑<sub>j</sub> <i>y</i><sub>j</sub>'
+  decide: at which street corners the services open
+  rules: [Every building has a service within the walking time, People walk along the real streets]
+  known: Set covering location problem
+  note: Real streets and buildings of Naples, at 4.5 km/h and without slopes. The places are chosen in your browser.
+  paper: mancuso2026clustered
+
+- id: covering-tour
+  line: covering
+  name: Covering tour with better roads
+  question: Can a mobile clinic help every village without visiting them all?
+  example: >-
+    A mobile clinic drives through some villages of the Sierra de Grazalema, near Cádiz. The others must be close enough to
+    its route. With some money for the roads, a slow road becomes fast, and the tour can be shorter.
+  goal: Minimise
+  objective: the length of the tour
+  formula: 'min ∑<sub>a</sub> <i>c</i><sub>a</sub> <i>x</i><sub>a</sub>'
+  decide: which villages the clinic visits, in which order, and which roads to improve
+  rules: [Every village is on the tour or near enough to it, The improved roads fit the budget, One closed tour from the hospital]
+  known: Covering tour problem with path upgrades
+  note: Real villages, roads and mountains. The hospital's needs and the budget are made up. Each plan is proven optimal.
+  paper: baldomero2026covering
+
+- id: cutting-planes
+  line: methods
+  name: Cutting planes
+  question: How do you prove that a plan is the best one?
+  example: >-
+    All the plans that respect the rules form a solid, and the best corner is easy to find. But it often asks for half a truck.
+    So a plane cuts that corner off without touching any plan in whole numbers, again and again, until the best corner is one of them.
+  goal: Maximise
+  objective: the value of the plan, which is its height in the picture
+  formula: 'max { <b>c</b><sup>⊤</sup><b>x</b> : A<b>x</b> ≤ <b>b</b>, <b>x</b> ∈ ℤ<sup>3</sup> }'
+  decide: three whole numbers, for example how many trucks of each size
+  rules: [Each face of the solid is a rule, Only the dots are plans in whole numbers, A cut never removes a dot]
+  known: Integer programming with Chvátal–Gomory cuts
+  note: A small problem solved step by step in your browser. In real problems there are thousands of dimensions.
+  paper: boccia2023fstsp
+
+- id: learning-to-solve
+  line: methods
+  name: Machine learning inside the solver
+  question: Can a computer learn which decisions are easy?
+  example: >-
+    Six thousand small problems, solved exactly, show which parcels usually go to the drone. For a new problem, the sure ones
+    are decided at once and the solver looks only at the others.
+  goal: Minimise
+  objective: the delivery time, with fewer plans to examine
+  formula: 'min <i>T</i><sub>back</sub>, with <i>x</i><sub>i</sub> fixed when <i>p</i><sub>i</sub> is sure'
+  decide: who delivers the parcels that are still in doubt, and in which order
+  rules: [Only sure predictions are fixed, The solver decides the others, 'The more is fixed, the faster the search and the higher the risk']
+  known: Classification-based matheuristic
+  note: A small classifier trained for this page on made-up deliveries in Naples. It is not the one of the papers.
+  paper: boccia2024features

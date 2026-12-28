@@ -9,7 +9,7 @@ export interface BibEntry {
 }
 
 // Fields used only by the website, stripped from the BibTeX shown to visitors.
-export const SITE_FIELDS = ['pubtype', 'abbr', 'selected', 'pdf', 'code', 'arxiv', 'award', 'nonalpha'];
+export const SITE_FIELDS = ['pubtype', 'abbr', 'selected', 'pdf', 'code', 'arxiv', 'award', 'nonalpha', 'data', 'why'];
 
 export function parseBibtex(src: string): BibEntry[] {
   const entries: BibEntry[] = [];
@@ -44,6 +44,7 @@ export function parseBibtex(src: string): BibEntry[] {
     const comma = body.indexOf(',');
     const key = body.slice(0, comma).trim();
     const fields = parseFields(body.slice(comma + 1));
+    if (fields.doi) fields.doi = fields.doi.replace(/^(https?:\/\/(dx\.)?doi\.org\/|doi:\s*)/i, ''); // ScienceDirect exports the whole address
     entries.push({ type, key, fields, raw: src.slice(at, end + 1) });
   }
   return entries;
@@ -86,8 +87,10 @@ function parseFields(s: string): Record<string, string> {
 }
 
 // Convert common LaTeX escapes to plain text for display.
+const ACCENTS: Record<string, string> = { "'": '\u0301', '`': '\u0300', '^': '\u0302', '"': '\u0308', '~': '\u0303', c: '\u0327', v: '\u030C' };
 export function cleanLatex(s: string = ''): string {
   return s
+    .replace(/\\(['`^"~]|[cv](?=[\s{]))\s*\{?\\?([A-Za-z])\}?/g, (_, a, letter) => (letter + ACCENTS[a]).normalize('NFC')) // {\'i}, \'{\i}, \c{c}
     .replace(/\\&/g, '&')
     .replace(/\\%/g, '%')
     .replace(/\\_/g, '_')

@@ -5,16 +5,20 @@
 %  Standard BibTeX fields are shown in the "BibTeX" box on the website.
 %  The extra fields below are used only by the website and are removed
 %  from the BibTeX shown to visitors:
-%    pubtype  = journal | conference | chapter | submitted | accepted |
-%               preprint | edited | thesis          (used by the filters)
+%    pubtype  = journal | review | conference | workshop | chapter |
+%               submitted | accepted | preprint | edited | thesis
+%               (used by the filters)
 %               "submitted" = under review, "accepted" = accepted but not
 %               published yet: both are listed first on the website and
 %               not counted among the publications on the home page.
 %               When an accepted paper comes out, change it to "journal"
 %               and add volume, pages and DOI.
-%    abbr     = short venue label shown as a badge
-%    selected = {true}  -> shown in "Selected publications" on the home page
-%    award    = short text shown as a highlighted badge
+%    abbr     = short name of the venue, shown in Research and found by the
+%               search in Publications
+%    selected = {true}  -> shown in "Selected publications" on the home page, with
+%    why      = one sentence in plain words
+%    award    = short text shown in orange under the paper
+%    data     = link to a dataset (adds the "Data" button)
 %    pdf      = link to an open PDF (or a file in /public/papers/...)
 %    code     = link to the code repository
 %    arxiv    = arXiv identifier, e.g. {2408.01797}
@@ -41,7 +45,7 @@
 
 @unpublished{iodicedenza2026shap,
   author   = {Iodice D'Enza, A. and Mancuso, A. and Simone, R. and Palumbo, F.},
-  title    = {Discovering behavioural archetypes of vehicle emissions from SHAP explanations},
+  title    = {Discovering behavioural archetypes of vehicle emissions from {SHAP} explanations},
   note     = {Submitted to Applied Soft Computing},
   journal  = {Applied Soft Computing},
   year     = {2026},
@@ -60,6 +64,7 @@
   pages    = {112581},
   year     = {2027},
   doi      = {10.1016/j.cie.2026.112581},
+  why      = {A classifier learns from small solved cases which places a tour should visit. Its predictions fix part of the model for larger cases, so there is less left to solve.},
   pdf      = {https://www.sciencedirect.com/science/article/pii/S0360835226007825/pdfft},
   abstract = {This work addresses the Covering Tour Problem with Path Upgrades (CTP-PU), a routing problem where a tour must be designed to cover all nodes in a given graph, while selected arcs can be upgraded within a budget to extend coverage through shortest paths. The problem generalizes classical covering-tour variants introducing operational upgrades decisions, making it computationally challenging. To solve the CTP-PU, we propose a novel matheuristic approach that integrates data science and machine learning techniques with combinatorial optimization methods. First, node-level features are extracted to describe structural and operational properties. Then, a classifier predicts whether each node belongs to the tour or is covered. These predictions are used to fix variables in a reduced MILP model, which is solved iteratively to guarantee feasibility and improve the solution. Random Forest and Naive Bayes classifiers are trained on optimal solutions of small instances and tested on medium- and large-scale cases. Computational experiments on three different sets of instances with up to 101 nodes show that the proposed method achieves solution quality very close to the model, while drastically reducing the computation running time. The approach proves robust across different instance types and parameter settings, confirming its ability to generalize to new and larger instances.},
   pubtype  = {journal},
@@ -75,6 +80,8 @@
   pages    = {107479},
   year     = {2026},
   doi      = {10.1016/j.cor.2026.107479},
+  data     = {https://doi.org/10.5281/zenodo.18480396},
+  why      = {Plan a tour so that everyone is close enough to it, with a budget to improve some of the roads. Several models, and exact methods to solve them.},
   pdf      = {https://www.sciencedirect.com/science/article/pii/S0305054826000973/pdfft},
   abstract = {This work introduces the Covering Tour Problem with Path Upgrades (CTP-PU) where for a given graph and a cost associated with each arc, the objective is to find a minimum-cost tour that ensures coverage of all non-tour nodes. Unlike the classical Covering Tour Problem, the CTP-PU enables the upgrading of arcs within a budget. These upgraded arcs can be shared by multiple paths from non-tour nodes to the tour. As a result, more than one of these nodes can benefit from each upgrade, thereby extending coverage to previously unreachable nodes. This approach provides a more practical and cost-effective solution, particularly beneficial in scenarios like humanitarian aid and medical supply distribution where optimizing shared infrastructure enhances overall efficiency. To address the CTP-PU, we propose several Mixed-Integer Linear Programming formulations based on a different rationale for preventing subtours. We also introduce different families of valid inequalities to tighten these formulations and improve computational efficiency. In the case of formulations with an exponential number of constraints, we develop alternative variants of a Branch-and-Cut (B&C) procedure specifically designed for this type of problem. We perform extensive computational experiments using benchmark instances from the literature to evaluate the effectiveness of the proposed method. Our results demonstrate their efficiency and highlight the significant impact of the valid inequalities and B&C procedure on solution quality and computational time.},
   pubtype  = {journal},
@@ -84,9 +91,10 @@
 
 @article{boccia2026online,
   author   = {Boccia, M. and Mancuso, A. and Masone, A. and Sterle, C.},
-  title    = {An online ILP-based tool for surgery scheduling and re-scheduling},
+  title    = {An online {ILP}-based tool for surgery scheduling and re-scheduling},
   journal  = {Soft Computing},
   volume   = {30},
+  number   = {3},
   pages    = {2153--2174},
   year     = {2026},
   doi      = {10.1007/s00500-025-10845-z},
@@ -98,9 +106,10 @@
 
 @article{boccia2024integrated,
   author   = {Boccia, M. and Mancuso, A. and Masone, A. and Sterle, C.},
-  title    = {Integrated operating room planning and scheduling: an ILP-based off-line approach for emergency responsiveness at a local hospital in Naples},
+  title    = {Integrated operating room planning and scheduling: an {ILP}-based off-line approach for emergency responsiveness at a local hospital in {Naples}},
   journal  = {Soft Computing},
   volume   = {28},
+  number   = {20},
   pages    = {11987--12003},
   year     = {2024},
   doi      = {10.1007/s00500-024-09945-z},
@@ -118,6 +127,7 @@
   pages    = {104691},
   year     = {2024},
   doi      = {10.1016/j.trc.2024.104691},
+  why      = {The drone serves several customers in one flight: an exact method, and a heuristic built on it for larger cases.},
   pdf      = {https://www.sciencedirect.com/science/article/pii/S0968090X24002122/pdfft},
   abstract = {Truck-and-drone routing problems are a topic of increasing interest due to advancements in drone technology. Initially, drones were thought to serve only one customer per flight; however, recent improvements in drone technology have led to the definition of multi-visit truck-and-drone routing problems, where a drone can serve multiple customers in each flight. These routing problems, which require a careful synchronization between the truck and the drone, are challenging to solve, even with a small number of customers. In this work, we address a multi-visit, single-truck, single-drone routing problem also known in the literature as the Truck–Drone Team Logistics Problem (TDTLP). In particular, we study two versions of the TDTLP arising from the possibility for the drone to land or hover at the recollection points. Our study proposes a novel mixed-integer linear programming formulation for the TDTLP, solved by a Branch-and-Cut (B&C) algorithm. Then, we introduce a matheuristic approach that incorporates our B&C algorithm to solve medium- and large-size instances. Computational results on benchmark instances demonstrate the robustness and efficacy of the proposed methods.},
   pubtype  = {journal},
@@ -127,7 +137,7 @@
 
 @article{simonelli2024freight,
   author   = {Simonelli, F. and Sterle, C. and Masone, A. and Tocchi, D. and Tinessa, F. and Mancuso, A. and Papola, A. and Marzano, V.},
-  title    = {New freight transport incentive to achieve modal shift targets: Methodology and application to Italy},
+  title    = {New freight transport incentive to achieve modal shift targets: Methodology and application to {Italy}},
   journal  = {Transportation Research Interdisciplinary Perspectives},
   volume   = {26},
   pages    = {101166},
@@ -148,6 +158,7 @@
   pages    = {103438},
   year     = {2024},
   doi      = {10.1016/j.tre.2024.103438},
+  why      = {Where a region should place its blood facilities to balance cost, access and self-sufficiency, tested on real data.},
   pdf      = {https://www.sciencedirect.com/science/article/pii/S1366554524000280/pdfft},
   abstract = {Blood and blood products are crucial resources requiring effective management strategies and policies due to the potential severe consequences that could arise from their lack. Over the past two decades, the global healthcare community has recognized the significance of managing the Blood Supply Chain (BSC) efficiently and effectively. This includes policy-making, system design and organization. In this context, the Italian Healthcare Ministry issued a decree aimed at improving the BSC efficiency at regional level while reducing costs by providing several indications and restrictions to be accounted for. To address the need for improved BSC system management and design, we propose a mathematical modeling framework that builds upon and extends multi-echelon facility location and scenario-based mathematical models coming from literature, integrating soft constraints to achieve system aims with a multi-objective viewpoint. The proposed modeling framework has been implemented in two different perspectives: case-based and scenario-based. These two perspectives approaches are conceived to provide a comprehensive solution to the issue at hand, performing sensitivity analysis, and enabling the design of an efficient and effective BSC at the regional level, capable of handling inherent system uncertainty. To this aim, the proposed modeling framework comprises several objectives, including minimizing transportation costs, rationalizing the number and type of facilities, ensuring self-sufficiency, guaranteeing an average accessibility threshold, satisfying imposed restrictions and system constraints, and designing a system robust to varying exogenous and endogenous conditions. Real-world data sets were utilized to test and validate the proposed formulations. The obtained results demonstrate that they can be a valuable decision support tool for decision-makers, providing managerial insights and enabling the simulation of different system configurations.},
   pubtype  = {journal},
@@ -171,13 +182,14 @@
 
 @article{boccia2023fstsp,
   author   = {Boccia, M. and Mancuso, A. and Masone, A. and Sterle, C.},
-  title    = {A new MILP formulation for the flying sidekick traveling salesman problem},
+  title    = {A new {MILP} formulation for the flying sidekick traveling salesman problem},
   journal  = {Networks},
   volume   = {82},
   number   = {3},
   pages    = {254--276},
   year     = {2023},
   doi      = {10.1002/net.22172},
+  why      = {One truck and one drone: a new model and an exact method that solved many standard test cases for the first time.},
   pdf      = {https://onlinelibrary.wiley.com/doi/pdfdirect/10.1002/net.22172},
   abstract = {Nowadays, truck‐and‐drone problems represent one of the most studied classes of vehicle routing problems. The Flying Sidekick Traveling Salesman Problem (FS‐TSP) is the first optimization problem defined in this class. Since its definition, several variants have been proposed differing for the side constraints related to the operating conditions and for the structure of the hybrid truck‐and‐drone delivery system. However, regardless the specific problem under investigation, determining the optimal solution of most of these routing problems is a very challenging task, due to the vehicle synchronization issue. On this basis, this work provides a new arc‐based integer linear programming formulation for the FS‐TSP. The solution of such formulation required the development of a branch‐and‐cut solution approach based on new families of valid inequalities and variable fixing strategies. We tested the proposed approach on different sets of benchmark instances. The experimentation shows that the proposed method is competitive or outperforms the state‐of‐the‐art approaches, providing either the optimal solution or improved bounds for several instances unsolved before.},
   pubtype  = {journal},
@@ -221,7 +233,7 @@
 @inproceedings{baldomero2025arc,
   author    = {Baldomero-Naranjo, M. and Boccia, M. and Mancuso, A. and Masone, A. and Rodríguez-Chía, A. M. and Sterle, C.},
   title     = {The Covering Tour Problem with Arc Upgrades},
-  booktitle = {Decision Sciences},
+  booktitle = {Decision Sciences: Second Decision Science Alliance International Summer Conference, DSA ISC 2024, Proceedings, Part II},
   series    = {Lecture Notes in Computer Science},
   volume    = {14779},
   pages     = {143--151},
@@ -235,7 +247,7 @@
 
 @inproceedings{boccia2024agv,
   author    = {Boccia, M. and Mancuso, A. and Masone, A. and Murino, T. and Sterle, C.},
-  title     = {Exact and heuristic solution approaches for the multi-objective AGV scheduling problem with battery constraints},
+  title     = {Exact and heuristic solution approaches for the multi-objective {AGV} scheduling problem with battery constraints},
   booktitle = {Transportation Research Procedia},
   volume    = {78},
   pages     = {369--376},
@@ -279,7 +291,7 @@
 
 @incollection{boccia2023surgery,
   author    = {Boccia, M. and Mancuso, A. and Masone, A. and Messina, F. and Sforza, A. and Sterle, C.},
-  title     = {Optimization for surgery department management: An application to a hospital in Naples},
+  title     = {Optimization for surgery department management: An application to a hospital in {Naples}},
   booktitle = {Optimization and Decision Science: Operations Research, Inclusion and Equity},
   pages     = {291--301},
   series    = {AIRO Springer Series},
@@ -322,7 +334,7 @@
 
 @incollection{diglio2021blood,
   author    = {Diglio, A. and Mancuso, A. and Masone, A. and Piccolo, C. and Sterle, C.},
-  title     = {A MILP formulation for the reorganization of the Blood Supply Chain in Italian regions},
+  title     = {A {MILP} formulation for the reorganization of the Blood Supply Chain in {Italian} regions},
   booktitle = {Optimization and Data Science: Trends and Applications},
   pages     = {51--66},
   series    = {AIRO Springer Series},

@@ -1,0 +1,67 @@
+# ------------------------------------------------------------------
+# Conferences, workshops, seminars and courses: what opens when you click a place on the map of Europe (home page).
+# To add one: write it here, then add "event: <id>" to your talk in service.yaml. If the city is new, add it to places.yaml.
+# A text with a comma goes between quotes: "..."
+#   id:     short name used in service.yaml
+#   name:   as people call it
+#   full:   the full name (optional)
+#   place:  a city of places.yaml ("" = not on the map: online, or outside Europe)
+#   start, end: YYYY-MM-DD; or  when: free text
+#   venue:  optional
+#   url:    the official page (all checked in December 2026); link: text of the link, if it is not a conference site
+#           Keep the final slash of the ODS addresses, and link the page of each edition, not the home page of airoconference.it.
+#   kind:   conference (when nothing is written), school or visit (a seminar, a course, a period abroad): the colour of the dot
+#   did:    what I did there, when it is not already in service.yaml
+# A place without dates yet: only id, name and place, for instance  { id: madrid, kind: visit, name: Visit, place: Madrid }
+# ------------------------------------------------------------------
+
+# ---- AIRO: Optimization and Decision Science (ODS)
+- { id: ods-2026, name: ODS 2026, full: International Conference on Optimization and Decision Science, place: Galzignano Terme, start: 2026-09-07, end: 2026-09-10, venue: Galzignano Resort Terme, url: "https://www.airoconference.it/ods2026/" }
+- { id: ods-2025, name: ODS 2025, full: International Conference on Optimization and Decision Science, place: Milan, start: 2025-09-01, end: 2025-09-04, venue: Casa Schuster, url: "https://www.airoconference.it/ods2025/" }
+- { id: ods-2024, name: ODS 2024, full: International Conference on Optimization and Decision Science, place: Badesi, start: 2024-09-08, end: 2024-09-12, venue: "Resort & Spa Le Dune", url: "https://www.airoconference.it/ods2024/" }
+- { id: ods-2023, name: ODS 2023, full: International Conference on Optimization and Decision Science, place: Ischia, start: 2023-09-04, end: 2023-09-07, venue: Hotel Continental Terme, url: "https://www.airoconference.it/ods2023/" }
+- { id: ods-2022, name: ODS 2022, full: International Conference on Optimization and Decision Science, place: Florence, start: 2022-08-30, end: 2022-09-02, venue: "Centro Didattico Morgagni, University of Florence", url: "https://www.airoconference.it/ods2022/" }
+- { id: ods-2021, name: ODS 2021, full: International Conference on Optimization and Decision Science, place: Rome, start: 2021-09-14, end: 2021-09-17, venue: Sapienza University of Rome, url: "https://www.airoconference.it/ods2021/" }
+
+# ---- EURO, IFORS and working groups
+- { id: euro-2025, name: EURO 2025, full: 34th European Conference on Operational Research, place: Leeds, start: 2025-06-22, end: 2025-06-25, venue: University of Leeds, url: "https://euro2025.euro-online.org/" }
+- { id: euro-2021, name: EURO 2021, full: 31st European Conference on Operational Research, place: Athens, start: 2021-07-11, end: 2021-07-14, venue: University of West Attica, url: "https://euro2021.euro-online.org/" }
+- { id: ifors-2021, name: IFORS 2021, full: 22nd Conference of the International Federation of Operational Research Societies, place: Seoul, start: 2021-08-23, end: 2021-08-27, venue: Held online, url: "https://www.ifors.org/ifors-triennial-conferences/" }
+- { id: orahs-2023, name: ORAHS 2023, full: 49th Meeting of the EURO Working Group on Operational Research Applied to Health Services, place: Graz, start: 2023-07-16, end: 2023-07-21, venue: Graz University of Technology, url: "https://www.tugraz.at/events/orahs2023/home" }
+- { id: orahs-2021, name: ORAHS 2021, full: 47th Meeting of the EURO Working Group on Operational Research Applied to Health Services, place: Southampton, start: 2021-07-05, end: 2021-07-09, venue: "University of Southampton, held online", url: "https://orahs.di.unito.it/orahs2021.html", did: [Participant] }
+- { id: orahs-2022, name: ORAHS 2022, full: 48th Meeting of the EURO Working Group on Operational Research Applied to Health Services, place: Bergamo, start: 2022-07-17, end: 2022-07-22, venue: University of Bergamo, url: "https://www.mi.imati.cnr.it/ettore/ORAHS/" }
+- { id: esi-2022, kind: [conference, school], name: ESI 2022, full: EURO Summer Institute on Location Science, place: Edinburgh, start: 2022-06-11, end: 2022-06-24, venue: "International Centre for Mathematical Sciences", url: "https://webhomes.maths.ed.ac.uk/ESI2022/" }
+- { id: isolde-2023, name: ISOLDE XVI, full: International Symposium on Locational Decisions, place: Baden-Baden, start: 2023-06-29, end: 2023-06-30, venue: Maison Messmer, url: "https://math.rptu.de/en/wgs/opt/isolde2023" }
+- { id: isolde-2023-kl, name: ISOLDE XVI, full: International Symposium on Locational Decisions, place: Kaiserslautern, start: 2023-06-26, end: 2023-06-27, venue: Fraunhofer ITWM, url: "https://math.rptu.de/en/wgs/opt/isolde2023", did: ["The first two days of the symposium, which then moved to Baden-Baden"] }
+
+# ---- EUROYoung and AIROYoung
+- { id: ey-2027, name: 7th EUROYoung Workshop, place: Munich, start: 2027-10-06, end: 2027-10-08, venue: Technical University of Munich, url: "https://euroyoung.eu/workshops/munich-2027/" }
+- { id: ey-2026, name: 6th EUROYoung Workshop, place: Lugano, start: 2026-10-14, end: 2026-10-16, venue: USI and SUPSI East Campus, url: "https://euroyoung.eu/workshops/lugano-2026/" }
+- { id: ey-2025, name: 5th EUROYoung Workshop, place: Naples, start: 2025-10-15, end: 2025-10-17, venue: University of Naples Federico II, url: "https://euroyoung.eu/workshops/naples-2025/" }
+- { id: ey-2023, name: 3rd EUROYoung Workshop, place: Paris, start: 2023-06-05, end: 2023-06-06, venue: "ESSEC Business School, Cergy", url: "https://euroyoung.eu/workshops/cergy-2023/" }
+- { id: ay-2027, name: 11th AIROYoung Workshop, place: Salerno, start: 2027-02-22, end: 2027-02-24, venue: "Salone dei Marmi, Palazzo di Città", url: "https://airoyoungworkshop2027.github.io/ayw27/" }
+- { id: ay-2026, name: 10th AIROYoung Workshop, full: Workshop and PhD School, place: Padua, start: 2026-02-09, end: 2026-02-13, venue: University of Padua, url: "https://ayw2026.github.io/" }
+- { id: ay-2025, name: 9th AIROYoung Workshop, place: Pavia, start: 2025-02-26, end: 2025-02-28, venue: "University of Pavia, Aula Scarpa", url: "https://mate.unipv.it/ayw2025/" }
+- { id: ay-2024, name: 8th AIROYoung Workshop, place: Rende, start: 2024-02-14, end: 2024-02-16, venue: University of Calabria, url: "https://www.unical.it/ayw2024/" }
+- { id: ay-2023, name: 7th AIROYoung Workshop, place: Milan, start: 2023-02-15, end: 2023-02-17, venue: University of Milan, url: "https://ayw2023.di.unimi.it/" }
+- { id: ay-2022, name: 6th AIROYoung Workshop, place: Rome, start: 2022-02-23, end: 2022-02-25, venue: "Roma Tre University, hybrid", url: "https://scienzeformazione.uniroma3.it/articoli/workshop-airoyoung-213504/", link: "Open the page of the workshop, in Italian" }
+- { id: ay-2021, name: 5th AIROYoung Workshop, full: Workshop and PhD School, place: Naples, start: 2021-02-08, end: 2021-02-12, venue: "University of Naples Federico II, online", url: "https://opslab.dieti.unina.it/index.php/en/airo-phds-2021-5ayw/5th-airo-young-workshop" }
+
+# ---- Other conferences
+- { id: seio-2026, name: SEIO 2026, full: "XLII National Conference on Statistics, Operations Research and Data Science", place: Santiago de Compostela, start: 2026-09-02, end: 2026-09-05, venue: University of Santiago de Compostela, url: "https://seio2026.com/en/" }
+- { id: iwoloca-2024, name: IWOLOCA 2024, full: XIII International Workshop on Locational Analysis and Related Problems, place: Granada, start: 2024-09-04, end: 2024-09-06, venue: University of Granada, url: "https://arxiv.org/abs/2409.06397", link: Open the proceedings, did: [Participant] }
+- { id: isc-2024, name: International Summer Conference 2024, full: Decision Science Alliance, place: Valencia, start: 2024-06-06, end: 2024-06-07, venue: Universitat Politècnica de València, url: "https://dsa.webs.upv.es/" }
+
+# ---- PhD schools and courses attended
+- { id: bergen-2022, kind: school, name: Modelling with Stochastic Programming, full: "PhD course, Prof. S. W. Wallace", place: Bergen, start: 2022-10-24, end: 2022-10-28, venue: NHH Norwegian School of Economics, url: "https://www.nors-online.no/2022/08/23/nordic-courses-in-stochastic-programming/", link: Open the page of the course }
+- { id: coatwork-2020, kind: school, name: CO@Work 2020, full: "Combinatorial Optimization at Work, PhD school", place: Berlin, start: 2020-09-14, end: 2020-09-25, venue: "Technische Universität Berlin, held online", url: "https://co-at-work.zib.de/berlin2020/", link: Open the page of the school }
+- { id: cssp-2022, kind: school, name: Copenhagen School of Stochastic Programming, full: International PhD School, place: Copenhagen, start: 2022-04-04, end: 2022-04-08, venue: University of Copenhagen, url: "https://math.ku.dk/english/calendar/events/cssp", link: Open the page of the school }
+
+# ---- Seminars, visits and courses
+- { id: cadiz-2026, kind: visit, name: "Seminar, Doctoral Programme in Mathematics", place: Cádiz, when: "2026", venue: University of Cádiz, url: "https://escueladoctoral.uca.es/doctorado/oferta-doctorado/programa-de-doctorado-en-matematicas-8214/", link: Open the page of the programme }
+- { id: erasmus-2026, kind: visit, name: Erasmus+ visiting professor, place: Cádiz, when: 5 January – 6 March 2026, venue: University of Cádiz, year: 2026, url: "https://internacional.uca.es/visiting-teaching-and-training-staff-programme-academic-year-25-26/", link: Open the page of the visiting programme, did: ["35 hours of teaching, Staff Mobility for Teaching"] }
+- { id: cadiz-2024, kind: visit, name: Visiting researcher, place: Cádiz, when: April – June 2024, venue: University of Cádiz, year: 2024, url: "https://d146.uca.es/", link: Open the department's site }
+- { id: celje-2025, kind: visit, name: Short course, full: International School for Social and Business Studies, place: Celje, when: October 2025, year: 2025, url: "https://mfdps.si/en/", link: Open the site of the school, did: ["Course: *Mathematical Modeling for Decision Support*, 1.5 ECTS"] }
+- { id: cardarelli-2025, kind: visit, name: Seminar at the Cardarelli hospital, full: "Workshop *Innovazione tecnologica e Intelligenza Artificiale*", place: Naples, when: "2025", venue: "A.O.R.N. “A. Cardarelli”" }
+- { id: seville, kind: visit, name: Visit, place: Seville }
+- { id: madrid, kind: visit, name: Visit, place: Madrid }

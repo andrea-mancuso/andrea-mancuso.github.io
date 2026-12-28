@@ -1,0 +1,4 @@
+// node scripts/solve-tour.mjs : adds to public/data/sierra.json the best tours for a budget of 0, 1, 2 and 3 improved roads (all proven optimal: every choice is tried).
+import fs from 'node:fs'; import { ways, tours, best } from '../src/scripts/problems/tour-solve.js';
+const file = new URL('../public/data/sierra.json', import.meta.url), D = JSON.parse(fs.readFileSync(file)), n = D.names.length, t0 = performance.now(), T = tours(n, ways(n, D.roads, (r) => r[2]).d); console.log('all tours', Math.round(performance.now() - t0), 'ms');
+D.best = [0, 1, 2, 3].map((k) => { const t = performance.now(), b = best(n, D.roads, T, k); console.log(k, b.km.toFixed(1), 'km', b.tour.map((i) => D.names[i]).join(' > '), '| better:', b.better.map((r) => D.names[D.roads[r][0]] + '-' + D.names[D.roads[r][1]]).join(', '), Math.round(performance.now() - t), 'ms'); return { km: +b.km.toFixed(1), tour: b.tour, better: b.better, by: b.by }; }); fs.writeFileSync(file, JSON.stringify(D));

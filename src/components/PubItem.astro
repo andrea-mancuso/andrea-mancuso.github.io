@@ -29,8 +29,8 @@ const dataUri = (mime: string, text: string) => `data:${mime};charset=utf-8,${en
         href={pub.quartile.url || 'https://www.scimagojr.com'}
         rel="noopener"
         title={`SCImago Journal Rank ${pub.quartile.year}: best quartile ${pub.quartile.q}`}
-        aria-label={`SCImago Journal Rank ${pub.quartile.year}: ${pub.quartile.q}`}
-      >{pub.quartile.q}<span class="q-src">SJR</span></a>
+        aria-label={`${pub.quartile.q} SJR ${pub.quartile.year}, SCImago Journal Rank`}
+      >{pub.quartile.q}{' '}<span class="q-src">SJR</span></a>
     )}
     <span class="badge neutral">{typeLabel}</span>
   </div>
@@ -77,7 +77,7 @@ const dataUri = (mime: string, text: string) => `data:${mime};charset=utf-8,${en
       <div class="cite-inner">
         <div class="cite-head">
           <h2 id={`${absId}-h`}>Abstract</h2>
-          <button type="button" class="cite-close" data-cite-close aria-label="Close">&times;</button>
+          <button type="button" class="cite-close" data-cite-close aria-label="Close"><span aria-hidden="true">&times;</span></button>
         </div>
         <p class="abs-title">{pub.title}</p>
         <p class="abs-meta">
@@ -106,7 +106,7 @@ const dataUri = (mime: string, text: string) => `data:${mime};charset=utf-8,${en
       <div class="cite-inner">
         <div class="cite-head">
           <h2 id={`${citeId}-h`}>Cite</h2>
-          <button type="button" class="cite-close" data-cite-close aria-label="Close">&times;</button>
+          <button type="button" class="cite-close" data-cite-close aria-label="Close"><span aria-hidden="true">&times;</span></button>
         </div>
         <p class="cite-paper">{pub.title}</p>
         <div class="cite-styles">
@@ -123,7 +123,7 @@ const dataUri = (mime: string, text: string) => `data:${mime};charset=utf-8,${en
             <span class="cite-name">BibTeX</span>
             <button type="button" class="btn-small" data-copy aria-label="Copy BibTeX">Copy</button>
           </div>
-          <pre data-copy-src><code>{pub.bibtex}</code></pre>
+          <pre data-copy-src tabindex="0" role="region" aria-label={`BibTeX entry: ${pub.title}`}><code>{pub.bibtex}</code></pre>
         </div>
         <div class="cite-foot">
           {cite.doi && (

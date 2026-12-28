@@ -22,7 +22,7 @@ const { title, description = profile.seo_description, jsonld, noindex = false } 
 const siteHost = Astro.site ? new URL(Astro.site).hostname : '';
 const fullTitle = title ? `${title} · ${profile.name}` : `${profile.name} · ${profile.role}, ${profile.university}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const ogImage = new URL(url('og.png'), Astro.site);
+const ogImage = new URL(url('og.jpg'), Astro.site);
 
 const nav = [
   { href: '', label: 'About' },
@@ -39,7 +39,7 @@ const isCurrent = (href: string) => here === url(href).replace(/\/?$/, '/');
 const year = new Date().getFullYear();
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -60,9 +60,9 @@ const year = new Date().getFullYear();
     )}
     <link rel="canonical" href={canonical} />
     <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title={`${profile.name} · News`} href={url('feed.xml')} />
     <link rel="sitemap" href={url('sitemap-index.xml')} />
-    <meta name="theme-color" content="#f7f8fb" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0c1121" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#0c1121" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={profile.name} />
@@ -72,7 +72,7 @@ const year = new Date().getFullYear();
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={`${profile.name} — ${profile.tagline}`} />
+    <meta property="og:image:alt" content={`${profile.name}, ${profile.role} at the ${profile.university}: a portrait over the streets of Naples`} />
     <meta property="og:locale" content="en_GB" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={fullTitle} />
@@ -82,14 +82,19 @@ const year = new Date().getFullYear();
     {jsonld && <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />}
 
     <script is:inline>
-      // Apply the saved theme before first paint to avoid a flash.
+      // The page is blue unless the visitor chose the light theme: applied before first paint to avoid a flash.
       (function () {
         var d = document.documentElement;
         d.classList.add('js');
-        try {
-          var t = localStorage.getItem('theme');
-          if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t);
-        } catch (e) {}
+        // A script of this site that does not arrive: the page as it is without scripts.
+        addEventListener('error', function (e) {
+          if (e.target.tagName === 'SCRIPT' && e.target.src.indexOf(location.origin) === 0) d.classList.remove('js');
+        }, true);
+        var t = null;
+        try { t = localStorage.getItem('theme'); } catch (e) {}
+        t = t === 'light' ? 'light' : 'dark';
+        d.setAttribute('data-theme', t);
+        document.querySelector('meta[name="theme-color"]').content = t === 'light' ? '#f7f8fb' : '#0c1121';
       })();
     </script>
   </head>
@@ -138,7 +143,9 @@ const year = new Date().getFullYear();
         </address>
         <p class="mono" style="font-size:0.8rem;margin:0">
           © {year} {profile.name}<br />
-          <a href={url('feed.xml')}>News feed</a>
+          <a href={url('feed.xml')}>News feed</a><br />
+          Maps: <a href="https://www.openstreetmap.org/copyright" rel="noopener">© OpenStreetMap contributors</a>, <a href="https://www.geonames.org/" rel="noopener">GeoNames</a> (CC BY), Natural Earth<br />
+          Terrain: <a href="https://registry.opendata.aws/terrain-tiles/" rel="noopener">Terrain Tiles</a>, with Copernicus EU-DEM data
           {profile.umami_website_id && <><br /><span class="muted">Anonymous visit counter, no cookies</span></>}
         </p>
       </div>
@@ -147,19 +154,10 @@ const year = new Date().getFullYear();
     <script>
       const root = document.documentElement;
       const themeBtn = document.querySelector<HTMLButtonElement>('.theme-btn');
-      const media = window.matchMedia('(prefers-color-scheme: dark)');
-      const effective = () => root.getAttribute('data-theme') || (media.matches ? 'dark' : 'light');
-      // Keep the toggle's icon in sync with the effective theme.
-      const sync = () => root.setAttribute('data-theme', effective());
-      sync();
-      media.addEventListener('change', () => {
-        let saved = null;
-        try { saved = localStorage.getItem('theme'); } catch {}
-        if (!saved) root.setAttribute('data-theme', media.matches ? 'dark' : 'light');
-      });
       themeBtn?.addEventListener('click', () => {
-        const next = effective() === 'dark' ? 'light' : 'dark';
+        const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
         root.setAttribute('data-theme', next);
+        document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')!.content = next === 'light' ? '#f7f8fb' : '#0c1121';
         try { localStorage.setItem('theme', next); } catch {}
       });
 
