@@ -154,17 +154,3 @@
       when: "2021"
       detail: 3rd place, Best Presentation Award
       event: ay-2021
-
-- group: PhD schools and courses
-  items:
-    - what: '*Modelling with Stochastic Programming*, NHH Norwegian School of Economics, Bergen, Norway'
-      when: "2022"
-      event: bergen-2022
-    - what: EURO Summer Institute on Location Science (ESI), International Centre for Mathematical Sciences, Edinburgh, UK
-      when: "2022"
-    - what: Copenhagen School of Stochastic Programming, University of Copenhagen, Denmark
-      when: "2022"
-      event: cssp-2022
-    - what: Combinatorial Optimization at Work (CO@Work), Technische Universität Berlin, Germany
-      when: "2020"
-      event: coatwork-2020

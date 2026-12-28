@@ -1,131 +1,41 @@
 ---
-import Base from '../layouts/Base.astro';
-import NewsList from '../components/NewsList.astro';
-import PubItem from '../components/PubItem.astro';
-import CiteDialog from '../components/CiteDialog.astro';
-import Hero from '../components/Hero.astro';
-import LineScene from '../components/LineScene.astro';
-import Places from '../components/Places.astro';
-import Route from '../components/Route.astro';
-import { profile, research, news, publications, publishedPapers, metrics, url, inlineMd, photoExists, formatDate } from '../lib/data';
-
-const hasPhoto = photoExists();
-const selected = publications.filter((p) => p.selected).slice(0, 5);
-const nameParts = profile.name.split(' ');
-const last = nameParts.pop();
-const first = nameParts.join(' ');
-const paperCount = publishedPapers.length;
-const journalCount = publishedPapers.filter((p) => p.type === 'journal').length;
-// Citations and h-index: the larger of the automatic number (OpenAlex) and the one copied from Google Scholar, with its source.
-const scholar = profile.scholar;
-const best = (k: 'citations' | 'h_index') => (scholar && (scholar[k] ?? 0) >= (metrics[k] ?? 0) ? { value: scholar[k], note: `Google Scholar, ${formatDate(scholar.updated)}` } : { value: metrics[k], note: `${metrics.source}, ${formatDate(metrics.updated.slice(0, 7))}` });
-const autoValues: Record<string, number | null> = {
-  auto: paperCount,
-  'auto:publications': paperCount,
-  'auto:journal': journalCount,
-  'auto:h_index': best('h_index').value,
-  'auto:citations': best('citations').value,
-};
-const stats = (profile.stats || [])
-  .map((st) => ({
-    ...st,
-    value: String(st.value in autoValues ? (autoValues[st.value] ?? '') : st.value),
-    note: st.note === 'auto' ? best(st.value === 'auto:citations' ? 'citations' : 'h_index').note : st.note,
-  }))
-  .filter((st) => st.value !== '');
-
-const sameAs = [profile.links.orcid, profile.links.scholar, profile.links.scopus, profile.links.university_page, profile.links.github, profile.links.linkedin, profile.links.dblp, profile.lab_url].filter(Boolean);
-// Structured data for Google and AI assistants: a profile page about one person, with the
-// links that identify him elsewhere (ORCID, Scholar, Scopus, ...).
-const siteUrl = Astro.site?.toString();
-const plain = (md: string) => md.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/[*_]/g, '').replace(/\s+/g, ' ').trim();
-const university = { '@type': 'CollegeOrUniversity', name: profile.university, url: 'https://www.unina.it' };
-const jsonld = {
-  '@context': 'https://schema.org',
-  '@type': 'ProfilePage',
-  url: siteUrl,
-  dateModified: new Date().toISOString(),
-  mainEntity: {
-    '@type': 'Person',
-    '@id': siteUrl ? `${siteUrl}#person` : undefined,
-    name: profile.name,
-    givenName: first,
-    familyName: last,
-    jobTitle: [profile.role, profile.secondary_role].filter(Boolean),
-    description: plain(profile.bio_short),
-    email: `mailto:${profile.links.email}`,
-    url: siteUrl,
-    image: hasPhoto ? new URL(url(profile.photo), Astro.site).toString() : undefined,
-    worksFor: { ...university, department: { '@type': 'Organization', name: profile.department } },
-    affiliation: { ...university, department: { '@type': 'Organization', name: profile.department } },
-    alumniOf: university,
-    identifier: { '@type': 'PropertyValue', propertyID: 'ORCID', value: profile.links.orcid?.replace(/^https?:\/\/orcid\.org\//, '') },
-    knowsAbout: ['Operations research', 'Mixed-integer linear programming', 'Branch-and-cut', 'Vehicle routing', 'Truck-and-drone delivery', 'Facility location', 'Covering problems', 'Operating room scheduling', 'Healthcare logistics', 'Machine learning for combinatorial optimization'],
-    sameAs,
-  },
-};
+// Private helper page (not linked, not in search engines): stop counting your own visits
+// in the visit counter on this browser. Open it once on each browser/phone you use.
+import Base from '../../layouts/Base.astro';
 ---
-<Base jsonld={jsonld}>
-  <Hero slot="hero" />
-
-  <section class="stats" aria-label="Key numbers">
-    {stats.map((st) => (
-      <div class="stat">
-        <span class="stat-value" data-count={/^\d+$/.test(st.value) ? st.value : undefined}>{st.value}</span>
-        <span class="stat-label">{st.label}</span>
-        {st.note && <span class="stat-note">{st.note}</span>}
-      </div>
-    ))}
-  </section>
-
-  <section class="section" aria-labelledby="h-about">
-    <div class="section-head"><h2 id="h-about">About</h2></div>
-    <div class="prose about">
-      {profile.bio_long.map((p) => <p set:html={inlineMd(p)} />)}
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="h-research">
-    <div class="section-head">
-      <h2 id="h-research">Research</h2>
-      <a class="more" href={url('research/')}>All research lines →</a>
-    </div>
-    <div class="grid-2">
-      {research.map((r, i) => (
-        <a class="card" href={url(`research/#${r.id}`)}>
-          <LineScene id={r.id} />
-          <p class="eyebrow" style="margin-bottom:0.3rem">{String(i + 1).padStart(2, '0')}</p>
-          <h3>{r.title}</h3>
-          <p>{r.short}</p>
-        </a>
-      ))}
-    </div>
-  </section>
-
-  <Places />
-
-  <section class="section" aria-labelledby="h-news">
-    <div class="section-head">
-      <h2 id="h-news">News</h2>
-      <a class="more" href={url('news/')}>All news →</a>
-    </div>
-    <NewsList items={news.slice(0, 5)} />
-  </section>
-
-  <section class="section" aria-labelledby="h-pubs">
-    <div class="section-head">
-      <h2 id="h-pubs">Selected publications</h2>
-      <a class="more" href={url('publications/')}>All publications →</a>
-    </div>
-    <ul class="pub-list">
-      {selected.map((p) => <PubItem pub={p} />)}
-    </ul>
-  </section>
-
-  <Route />
-  <CiteDialog />
+<Base title="Visit counter" description="Visit counter settings for this browser." noindex>
+  <header class="page-head">
+    <p class="eyebrow">Visit counter</p>
+    <h1>Your own visits</h1>
+    <p id="nt-status">Checking this browser…</p>
+  </header>
+  <p style="display:flex;gap:0.6rem;flex-wrap:wrap">
+    <button type="button" class="btn-small" id="nt-off">Don't count my visits here</button>
+    <button type="button" class="btn-small" id="nt-on">Count them again</button>
+  </p>
+  <p class="muted" style="font-size:0.9rem;margin-top:1.6rem;max-width:40rem">
+    The setting is saved in this browser only: open this page once on every computer and phone you use.
+    Statistics: <a href="https://cloud.umami.is" rel="noopener">cloud.umami.is</a>.
+  </p>
+  <script is:inline>
+    (function () {
+      var status = document.getElementById('nt-status');
+      function show() {
+        var off = false;
+        try { off = localStorage.getItem('umami.disabled') === '1'; } catch (e) {}
+        status.textContent = off
+          ? 'Your visits from this browser are not counted.'
+          : 'Your visits from this browser are counted like everyone else’s.';
+      }
+      document.getElementById('nt-off').addEventListener('click', function () {
+        try { localStorage.setItem('umami.disabled', '1'); } catch (e) {}
+        show();
+      });
+      document.getElementById('nt-on').addEventListener('click', function () {
+        try { localStorage.removeItem('umami.disabled'); } catch (e) {}
+        show();
+      });
+      show();
+    })();
+  </script>
 </Base>
-
-<script>
-  import '../scripts/problems/cards.js';
-</script>
