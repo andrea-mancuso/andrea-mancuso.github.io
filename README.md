@@ -28,6 +28,7 @@ Apri `publications.bib`, copia una voce esistente e modificala. Oltre ai campi B
 
 - `pubtype` – `journal`, `conference`, `chapter`, `submitted` (in revisione), `preprint`, `edited`, `thesis` (serve per i filtri).
   I lavori `submitted` compaiono nella pagina Publications con l'etichetta "Under review" ma non vengono contati in home.
+  Non scrivere la rivista: basta `note = {Under review}`.
 - `abbr` – sigla della rivista o della conferenza mostrata come etichetta (es. `TR-C`, `EJOR`)
 - `selected = {true}` – compare tra le "Selected publications" in home
 - `award = {...}` – etichetta evidenziata sotto il paper (es. `Top 10 most-cited of 2023`)
@@ -44,8 +45,8 @@ con titolo, autori e testo. L'abstract non compare nel BibTeX mostrato ai visita
 Cite apre una finestra come quella di Google Scholar: citazione in MLA, APA, Chicago, Harvard e Vancouver,
 BibTeX, DOI e download in BibTeX e RIS (EndNote, Zotero, Mendeley). Tutto viene generato dai campi della voce
 (`src/lib/cite.ts`): basta che `author`, `title`, `journal`/`booktitle`, `volume`, `pages`, `year` e `doi` siano completi.
-Quando un lavoro in revisione viene accettato, cambia `@unpublished` in `@article`, `pubtype` in `journal`
-e aggiungi `volume`, `pages`, `doi`.
+Quando un lavoro in revisione viene accettato, cambia `@unpublished` in `@article`, `pubtype` in `journal`, togli `note`
+e aggiungi `journal`, `volume`, `pages`, `doi`.
 
 ### Quartili delle riviste
 Accanto a ogni articolo su rivista compare il miglior quartile della rivista secondo lo
@@ -89,6 +90,7 @@ Rileggile e metti `draft: false` per pubblicarle.
 - **Animazioni in apertura** (dietro la foto): `src/components/Hero.astro` e `src/scripts/hero/`. Si alternano due problemi sulle strade
   vere di Napoli: `truck.js` (camion e drone, piano esatto; un clic aggiunge un pacco) e `cover.js` (localizzazione: il minor numero di
   servizi che copre tutti entro 15 minuti a piedi). I dati delle strade sono in `public/data/naples.json`.
+  I colori dei due temi, blu e chiaro, sono in `src/scripts/hero/pens.js` (la mappa) e all'inizio di `src/styles/hero.css` (testi e pulsanti).
 - **Esempi animati dei problemi** (pagina Research): ogni scheda apre una finestra con la scena, l'obiettivo e le regole. I testi sono in
   `src/data/problems.yaml` (il nome dell'esempio, la domanda, l'obiettivo, il paper collegato); le scene in `src/scripts/problems/`,
   una per file. Per togliere un esempio basta cancellare la sua voce nel file YAML. Ogni finestra ha un indirizzo proprio, per esempio
@@ -96,6 +98,9 @@ Rileggile e metti `draft: false` per pubblicarle.
 - **Camion e drone**: il piano e i movimenti stanno in `src/scripts/problems/deliver.js`, usato dall'apertura, dalla scheda e dalla finestra.
   I giri mostrati sono scelti prima (`node scripts/pick-rounds.mjs`), e `node scripts/test-truck-drone.mjs` controlla che il drone parta sempre
   dal camion, consegni e ci torni.
+- **Colori degli esempi**: seguono il tema della pagina. Le due tavolozze, notte per il tema blu e giorno per quello chiaro, sono in
+  `src/scripts/problems/ink.js`; quelli di testi e pulsanti sopra le scene sono le variabili `--s-*` di `src/styles/global.css`.
+  Le immagini ferme e i rilievi hanno due versioni: `nome.webp` (blu) e `nome-day.webp` (chiaro).
 - **Dati e immagini degli esempi**: gli edifici di Napoli (`scripts/build-buildings.py`), i rilievi e le strade di Campania e Sierra de
   Grazalema (`scripts/build-reliefs.py`, poi `node scripts/solve-tour.mjs`), il piccolo classificatore (`scripts/train-drone.mjs`) e le
   immagini ferme delle schede (`scripts/make-stills.cjs`). Servono solo se vuoi rifarli: le istruzioni sono all'inizio di ogni file.

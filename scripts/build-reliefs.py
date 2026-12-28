@@ -1,7 +1,9 @@
 """makes the two reliefs of the problem windows, and the data that go on them:
 
-    public/images/problems/sierra.webp, public/data/sierra.json       covering tour: Sierra de Grazalema
-    public/images/problems/campania.webp, public/data/campania.json   blood supply chain: Campania
+    public/images/problems/sierra.webp, sierra-day.webp, public/data/sierra.json         covering tour: Sierra de Grazalema
+    public/images/problems/campania.webp, campania-day.webp, public/data/campania.json   blood supply chain: Campania
+
+Each picture has two versions: night for the blue theme, day (-day) for the light one.
 
     python scripts/build-reliefs.py <folder with sierra.npy, camp.npy> <folder with the answers of Overpass>
 
@@ -28,15 +30,22 @@ def relief(name, H, s, w, n, e, K, high, sea=False, inside=None):
     if inside is not None: C = np.where(inside(j / H.shape[1], i / H.shape[0])[..., None], C, C * 0.42 + np.array([7, 11, 24]) * 0.5)
     if sea:
         near = np.clip(gaussian_filter((~water).astype(float), 9) * 2, 0, 1); C = np.where(water[..., None], np.array([9, 16, 40]) + near[..., None] * np.array([22, 38, 80]) * 0.8, C)
-    top = Z.max() / 1000 * high * COS; py = int((tall * SIN + top) * K) + 2; P = np.full((py + 4, W, 3), np.array([10., 16, 36])); hor = np.full(W, P.shape[0] - 1.0); cols = np.arange(W)
+    # by day: pale paper, the sun from the west and blue shadows
+    lo, hi = (np.array([199, 208, 229]), np.array([240, 242, 248])) if name == 'sierra' else (np.array([205, 213, 233]), np.array([247, 248, 251]))
+    lit = np.clip(a / 0.57, 0, 1.7)[..., None]; E = (lo * (1 - h) + hi * h) * (np.array([0.7, 0.75, 0.87] if name == 'sierra' else [0.58, 0.65, 0.81]) * (1 - np.minimum(lit, 1)) + np.minimum(lit, 1)) * (0.45 + 0.55 * np.clip(hollow, 0.6, 1.12))[..., None] + np.array([26, 21, 12]) * np.clip(lit - 1, 0, 1) * (0.5 if name == 'sierra' else 1)
+    if name == 'sierra': E = E * 0.62 + np.array([238, 241, 248]) * 0.38  # paler: the villages and the tour come first
+    if inside is not None: E = np.where(inside(j / H.shape[1], i / H.shape[0])[..., None], E, E * 0.35 + np.array([240, 243, 249]) * 0.65)
+    if sea: E = np.where(water[..., None], np.array([226, 232, 245]) - near[..., None] * np.array([34, 27, 12]), E)
+    top = Z.max() / 1000 * high * COS; py = int((tall * SIN + top) * K) + 2; P, Q = (np.full((py + 4, W, 3), np.array(c, float)) for c in ((10, 16, 36), (238, 241, 248))); hor = np.full(W, P.shape[0] - 1.0); cols = np.arange(W)
     for r in range(R - 1, -1, -1):  # from the nearest row to the farthest; what is behind a mountain stays hidden
         y = tall - (r + 0.5) * step; up = py - (y * SIN + Z[r] / 1000 * high * COS) * K
         if r == R - 1: hor = np.minimum(hor, up + 1); low = int(hor.min())
         for _ in range(12):
             m = hor > up
             if not m.any(): break
-            P[hor[m].astype(int), cols[m]] = C[r, m]; hor[m] -= 1
-    P = np.clip(P[:low - 2], 0, 255); im = Image.fromarray(P.astype('uint8')); im.save(os.path.join(ROOT, 'public/images/problems', name + '.webp'), quality=74, method=6); print(name, im.size, os.path.getsize(os.path.join(ROOT, 'public/images/problems', name + '.webp')) // 1024, 'KiB')
+            P[hor[m].astype(int), cols[m]] = C[r, m]; Q[hor[m].astype(int), cols[m]] = E[r, m]; hor[m] -= 1
+    for D, day in ((P, ''), (Q, '-day')):
+        file = os.path.join(ROOT, 'public/images/problems', name + day + '.webp'); im = Image.fromarray(np.clip(D[:low - 2], 0, 255).astype('uint8')); im.save(file, quality=62 if day else 74, method=6); print(name + day, im.size, os.path.getsize(file) // 1024, 'KiB')
 
     def at(lon, lat):
         z = float(map_coordinates(H, [[(n - lat) / (n - s) * (H.shape[0] - 1)], [(lon - w) / (e - w) * (H.shape[1] - 1)]], order=1, mode='nearest')[0]); return (lon - w) * LX, (lat - s) * LY, max(z, 0) / 1000

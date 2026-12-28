@@ -19,6 +19,8 @@
   --drone: #0b7774;
   --drone-soft: #def2f0;
   --focus: #1f2c86;
+  /* the animated examples (cards of the research lines, windows of the Research page): the ground and what is written on it */
+  --s-ground: #eef1f8; --s-ink: #141a2e; --s-ink-2: #3a4260; --s-ink-3: #565f80; --s-line: rgba(52, 68, 156, 0.36); --s-knob: rgba(255, 255, 255, 0.86); --s-fade: rgba(244, 246, 251, 0.94); --s-on: #1f2c86; --s-on-ink: #fff; --s-hover: rgba(52, 68, 156, 0.12); --s-alarm: #b3202e; --s-c: #1f2c86; --s-bar: rgba(52, 68, 156, 0.2); --s-top: rgba(244, 246, 251, 0.9);
 
   --font-serif: 'Source Serif 4 Variable', 'Source Serif 4', Georgia, 'Times New Roman', serif;
   --font-sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -48,8 +50,12 @@
   --drone: #63d6ca;
   --drone-soft: #11302f;
   --focus: #9fb2ff;
+  --s-ground: #0a1024; --s-ink: #ecf0fc; --s-ink-2: #cfd7ef; --s-ink-3: #aab6da; --s-line: rgba(190, 203, 255, 0.42); --s-knob: rgba(13, 20, 48, 0.75); --s-fade: rgba(7, 11, 24, 0.88); --s-on: #ecf0fc; --s-on-ink: #101943; --s-hover: rgba(190, 203, 255, 0.18); --s-alarm: #ffb3b3; --s-c: #9fb2ff; --s-bar: rgba(190, 203, 255, 0.22); --s-top: none;
   color-scheme: dark;
 }
+
+/* pictures made for one theme only: the other one is not even downloaded */
+html[data-theme='light'] .by-night, html:not([data-theme='light']) .by-day { display: none; }
 
 @media print {
   :root[data-theme='dark'] { /* on paper, always the light colours */
@@ -450,20 +456,17 @@ main:has(> .hero-x) {
   min-height: min(90vh, 820px);
   display: flex;
   align-items: center;
-  background: #070b18;
-  color: #f2f4fa;
+  background: rgb(var(--h-night));
+  color: var(--h-name);
   margin-bottom: 0;
 }
-/* Darken behind the text for legibility; the route stays bright on the right. */
+/* A veil behind the words, so that they stay easy to read over the streets: its colours are in hero.css. */
 .hero-x::before {
   content: '';
   position: absolute;
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background:
-    linear-gradient(90deg, rgba(7, 11, 24, 0.92) 0%, rgba(7, 11, 24, 0.7) 38%, rgba(7, 11, 24, 0) 70%),
-    linear-gradient(0deg, rgba(7, 11, 24, 0.85) 0%, rgba(7, 11, 24, 0) 22%);
 }
 .hero-x-inner {
   display: grid;
@@ -486,7 +489,7 @@ main:has(> .hero-x) {
   font-size: 0.78rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #ffb36f;
+  color: var(--h-eyebrow);
   margin-bottom: 1rem;
 }
 .hero-x h1 {
@@ -495,7 +498,7 @@ main:has(> .hero-x) {
   letter-spacing: -0.035em;
   font-weight: 500;
   margin: 0 0 1.25rem;
-  color: #f5f7fc;
+  color: var(--h-name);
 }
 .hero-x h1 span {
   display: block;
@@ -504,7 +507,7 @@ main:has(> .hero-x) {
   display: block;
   font-style: italic;
   font-weight: 420;
-  background: linear-gradient(95deg, #a9b8ff 0%, #79dccf 50%, #ffb36f 100%);
+  background: var(--h-name-2);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -512,38 +515,38 @@ main:has(> .hero-x) {
 }
 .hero-x-role {
   font-size: 1.15rem;
-  color: #cbd2e6;
+  color: var(--h-role);
   margin-bottom: 0.35rem;
 }
 .hero-x-role a {
-  color: #fff;
+  color: var(--h-strong);
 }
 .hero-x-tagline {
   font-family: var(--font-mono);
   font-size: 0.85rem;
-  color: #9fb2ff;
+  color: var(--h-tag);
   margin-bottom: 1.4rem;
 }
 .hero-x-bio {
   font-size: 1.08rem;
   line-height: 1.7;
-  color: #e0e5f2;
+  color: var(--h-text);
   margin-bottom: 1.75rem;
   max-width: 36rem;
 }
 .hero-x .quick-links a {
-  background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(255, 255, 255, 0.18);
-  color: #eaedf6;
+  background: var(--h-pill);
+  border-color: var(--h-pill-line);
+  color: var(--h-pill-text);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
 }
 .hero-x .quick-links a:hover {
-  border-color: #ffb36f;
-  color: #fff;
+  border-color: var(--h-hover);
+  color: var(--h-strong);
 }
 .hero-x .quick-links .primary a {
-  background: linear-gradient(95deg, #4f63e6, #d9782c);
+  background: var(--h-primary);
   border-color: transparent;
   color: #fff;
 }
@@ -553,8 +556,8 @@ main:has(> .hero-x) {
   aspect-ratio: 1;
   border-radius: 50%;
   padding: 5px;
-  background: conic-gradient(from 210deg, #5d72f0, #63d6ca, #ffb36f, #5d72f0);
-  box-shadow: 0 0 60px -10px rgba(255, 179, 111, 0.4), 0 0 90px -20px rgba(93, 114, 240, 0.6);
+  background: var(--h-ring);
+  box-shadow: var(--h-glow);
 }
 .hero-x-photo img,
 .hero-x-photo .portrait-fallback {
@@ -563,7 +566,7 @@ main:has(> .hero-x) {
   border-radius: 50%;
   object-fit: cover;
   object-position: 50% 28%;
-  border: 4px solid #070b18;
+  border: 4px solid rgb(var(--h-night));
   background: #141b30;
 }
 .portrait-fallback {

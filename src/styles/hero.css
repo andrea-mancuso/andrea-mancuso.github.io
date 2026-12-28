@@ -1,4 +1,17 @@
-/* The opening of the home page. It is dark in both themes; the words are in global.css (.hero-x-...), the scenes and their buttons here. */
+/* The opening of the home page: its colours in the two themes, the scenes and their buttons. The words are in global.css (.hero-x-...). */
+.hero-x {
+  /* the colours of the opening: these for the blue theme, those of the light one below (the scenes have theirs in scripts/hero/pens.js) */
+  --h-night: 7 11 24; --h-name: #f5f7fc; --h-name-2: linear-gradient(95deg, #a9b8ff 0%, #79dccf 50%, #ffb36f 100%); --h-eyebrow: #ffb36f; --h-role: #cbd2e6; --h-tag: #9fb2ff; --h-text: #e0e5f2; --h-strong: #fff; --h-quiet: #aeb8d6;
+  --h-pill: rgb(255 255 255 / 0.06); --h-pill-line: rgb(255 255 255 / 0.18); --h-pill-text: #eaedf6; --h-hover: #ffb36f; --h-primary: linear-gradient(95deg, #4f63e6, #d9782c);
+  --h-ring: conic-gradient(from 210deg, #5d72f0, #63d6ca, #ffb36f, #5d72f0); --h-glow: 0 0 60px -10px rgb(255 179 111 / 0.4), 0 0 90px -20px rgb(93 114 240 / 0.6);
+  --h-track: rgb(159 178 255 / 0.28); --h-bar: linear-gradient(90deg, #9fb2ff, #63d6ca, #ffb36f); --h-hold: rgb(13 19 40 / 0.75); --h-hold-line: rgb(159 178 255 / 0.4);
+}
+:root[data-theme='light'] .hero-x {
+  --h-night: 247 248 251; --h-name: #141a2e; --h-name-2: linear-gradient(95deg, #1f2c86 0%, #0b7774 55%, #b0500d 100%); --h-eyebrow: #b0500d; --h-role: #434a60; --h-tag: #1f2c86; --h-text: #2a3148; --h-strong: #141a2e; --h-quiet: #565e76;
+  --h-pill: rgb(255 255 255 / 0.8); --h-pill-line: #c6cddc; --h-pill-text: #2a3148; --h-hover: #1f2c86; --h-primary: linear-gradient(95deg, #1f2c86, #4b3a78 55%, #b0500d);
+  --h-ring: conic-gradient(from 210deg, #3f53cf, #17a199, #e58a3c, #3f53cf); --h-glow: 0 18px 50px -18px rgb(31 44 134 / 0.45);
+  --h-track: rgb(31 44 134 / 0.18); --h-bar: linear-gradient(90deg, #1f2c86, #0b7774, #b0500d); --h-hold: rgb(255 255 255 / 0.85); --h-hold-line: #c6cddc;
+}
 .hero-x { --phone: 0; min-height: clamp(40rem, 100svh - 8.2rem, 55rem); align-items: stretch; }
 .hero-x canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity 1.4s; }
 .hero-x.ready canvas { transition: none; }
@@ -7,26 +20,26 @@
 .hero-x.ready .hero-live { opacity: 1; animation: hero-in 1.4s; }
 @keyframes hero-in { from { opacity: 0; } }
 /* the words stay easy to read over the streets */
-.hero-x::before { z-index: -2; background: linear-gradient(90deg, rgb(7 11 24 / 0.95) 0%, rgb(7 11 24 / 0.86) 36%, rgb(7 11 24 / 0.45) 53%, rgb(7 11 24 / 0) 68%), linear-gradient(0deg, rgb(7 11 24 / 0.9) 0%, rgb(7 11 24 / 0) 24%); }
+.hero-x::before { z-index: -2; background: linear-gradient(90deg, rgb(var(--h-night) / 0.95) 0%, rgb(var(--h-night) / 0.86) 36%, rgb(var(--h-night) / 0.45) 53%, rgb(var(--h-night) / 0) 68%), linear-gradient(0deg, rgb(var(--h-night) / 0.9) 0%, rgb(var(--h-night) / 0) 24%); }
 .hero-x-inner { width: 100%; grid-template-columns: minmax(0, 38rem) minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: clamp(1.5rem, 3vw, 3rem); row-gap: 1rem; padding-top: clamp(1.6rem, 4.6vh, 3.4rem); padding-bottom: 4.7rem; }
 .hero-x-text { grid-row: 1 / 3; align-self: center; }
 .hero-x h1 { font-size: clamp(3rem, 7.4vw, 6rem); }
 .hero-x .quick-links { gap: 0.45rem; }
 .hero-x-photo { grid-column: 2; justify-self: end; z-index: 2; width: clamp(205px, 21.6vw, 330px); }
-.hero-switch { grid-column: 2; grid-row: 2; align-self: end; justify-self: end; z-index: 3; width: 100%; max-width: 26rem; text-shadow: 0 0 8px #070b18, 0 0 3px #070b18; }
+.hero-switch { grid-column: 2; grid-row: 2; align-self: end; justify-self: end; z-index: 3; width: 100%; max-width: 26rem; text-shadow: 0 0 8px rgb(var(--h-night)), 0 0 3px rgb(var(--h-night)); }
 .hero-switch p { margin: 0; }
-.hero-cap { min-height: 1.45em; display: flex; align-items: flex-end; font-size: 1.02rem; line-height: 1.42; font-weight: 500; color: #f2f4fa; text-wrap: balance; }
-.hero-hint { min-height: 1.45em; font-size: 0.86rem; color: #aeb8d6; }
+.hero-cap { min-height: 1.45em; display: flex; align-items: flex-end; font-size: 1.02rem; line-height: 1.42; font-weight: 500; color: var(--h-name); text-wrap: balance; }
+.hero-hint { min-height: 1.45em; font-size: 0.86rem; color: var(--h-quiet); }
 .hero-tabs { display: flex; align-items: flex-end; gap: 0.9rem; margin-top: 0.5rem; }
-.hero-tabs [data-scene] { position: relative; flex: 1 1 auto; padding: 0.35rem 0 0.6rem; border: 0; background: none; color: #aeb8d6; font: 500 0.88rem/1.3 var(--font-sans); text-align: left; white-space: nowrap; cursor: pointer; transition: color 0.2s; }
-.hero-tabs [data-scene]:hover, .hero-tabs [aria-pressed='true'] { color: #fff; }
+.hero-tabs [data-scene] { position: relative; flex: 1 1 auto; padding: 0.35rem 0 0.6rem; border: 0; background: none; color: var(--h-quiet); font: 500 0.88rem/1.3 var(--font-sans); text-align: left; white-space: nowrap; cursor: pointer; transition: color 0.2s; }
+.hero-tabs [data-scene]:hover, .hero-tabs [aria-pressed='true'] { color: var(--h-strong); }
 .hero-tabs [data-scene][hidden] { display: none; }
-.hero-tabs i { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 2px; background: rgb(159 178 255 / 0.28); overflow: hidden; }
-.hero-tabs i::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #9fb2ff, #63d6ca, #ffb36f); transform: scaleX(var(--p, 0)); transform-origin: left; }
+.hero-tabs i { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 2px; background: var(--h-track); overflow: hidden; }
+.hero-tabs i::after { content: ''; position: absolute; inset: 0; background: var(--h-bar); transform: scaleX(var(--p, 0)); transform-origin: left; }
 .held .hero-tabs [aria-pressed='true'] i::after { transform: none; }
-.hero-x .hold { flex: none; display: grid; width: 2.1rem; height: 2.1rem; border-color: rgb(159 178 255 / 0.4); background: rgb(13 19 40 / 0.75); color: #dfe5f8; }
-.hero-x .hold:hover { border-color: #fff; color: #fff; }
-.hero-x :is(button, a):focus-visible { outline: 2px solid #ffb36f; outline-offset: 3px; }
+.hero-x .hold { flex: none; display: grid; width: 2.1rem; height: 2.1rem; border-color: var(--h-hold-line); background: var(--h-hold); color: var(--h-pill-text); }
+.hero-x .hold:hover { border-color: var(--h-hover); color: var(--h-strong); }
+.hero-x :is(button, a):focus-visible { outline: 2px solid var(--h-eyebrow); outline-offset: 3px; }
 
 @media (max-width: 1240px) { .hero-cap { min-height: 2.9em; } }
 
@@ -35,7 +48,7 @@
 /* ---------------------------------------------------------------- on a phone: photo and scene first, then the words */
 @media (max-width: 860px) {
   .hero-x { --phone: 1; min-height: 0; }
-  .hero-x::before { background: linear-gradient(180deg, rgb(7 11 24 / 0) 0%, rgb(7 11 24 / 0) 18rem, rgb(7 11 24 / 0.93) 27rem, rgb(7 11 24 / 0.95) 100%); }
+  .hero-x::before { background: linear-gradient(180deg, rgb(var(--h-night) / 0) 0%, rgb(var(--h-night) / 0) 18rem, rgb(var(--h-night) / 0.93) 27rem, rgb(var(--h-night) / 0.95) 100%); }
   .hero-x-inner { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto; gap: 0; padding-top: 1.6rem; padding-bottom: 4rem; }
   .hero-x-photo { order: 0; grid-column: 1; grid-row: 1; justify-self: center; width: 158px; margin-bottom: 11.4rem; }
   .hero-switch { grid-column: 1; grid-row: 2; justify-self: stretch; max-width: none; }
@@ -43,4 +56,10 @@
   .hero-cap { font-size: 0.95rem; min-height: 2.84em; }
   .hero-tabs { gap: 0.7rem; } .hero-tabs [data-scene] { font-size: 0.82rem; padding-top: 0.6rem; } .hero-x .hold { width: 2.6rem; height: 2.6rem; }
 }
-@media print { .hero-x canvas, .hero-switch { display: none; } .hero-x { min-height: 0; } }
+@media print { .hero-x, :root[data-theme='dark'] .hero-x {
+  --h-night: 247 248 251; --h-name: #141a2e; --h-name-2: linear-gradient(95deg, #1f2c86 0%, #0b7774 55%, #b0500d 100%); --h-eyebrow: #b0500d; --h-role: #434a60; --h-tag: #1f2c86; --h-text: #2a3148; --h-strong: #141a2e; --h-quiet: #565e76;
+  --h-pill: rgb(255 255 255 / 0.8); --h-pill-line: #c6cddc; --h-pill-text: #2a3148; --h-hover: #1f2c86; --h-primary: linear-gradient(95deg, #1f2c86, #4b3a78 55%, #b0500d);
+  --h-ring: conic-gradient(from 210deg, #3f53cf, #17a199, #e58a3c, #3f53cf); --h-glow: 0 18px 50px -18px rgb(31 44 134 / 0.45);
+  --h-track: rgb(31 44 134 / 0.18); --h-bar: linear-gradient(90deg, #1f2c86, #0b7774, #b0500d); --h-hold: rgb(255 255 255 / 0.85); --h-hold-line: #c6cddc;
+}
+  .hero-x canvas, .hero-switch { display: none; } .hero-x { min-height: 0; } }

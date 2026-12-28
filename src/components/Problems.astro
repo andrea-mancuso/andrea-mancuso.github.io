@@ -9,7 +9,7 @@ const mine = problems.filter((p) => p.line === line), title = research.find((r) 
   {mine.map((p) => (
     <li>
       <a class="pb-card" href={`#${p.id}`} data-problem={p.id} aria-haspopup="dialog">
-        <img src={url(`images/problems/${p.id}.webp`)} alt="" width="640" height="360" loading="lazy" decoding="async" />
+        {['', '-day'].map((d) => <img class={d ? 'by-day' : 'by-night'} src={url(`images/problems/${p.id}${d}.webp`)} alt="" width="640" height="360" loading="lazy" decoding="async" />)}
         <span class="pb-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M8 5.5v13l11-6.5z" /></svg></span>
         <span class="pb-name">{p.name}</span>
         <span class="pb-q">{p.question}</span>
@@ -25,7 +25,7 @@ const mine = problems.filter((p) => p.line === line), title = research.find((r) 
       <div class="pb-in">
         <button class="pb-x" type="button" data-do="close" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
         <div class="pb-stage">
-          <img class="pb-still" src={url(`images/problems/${p.id}.webp`)} alt="" loading="lazy" decoding="async" />
+          {['', '-day'].map((d) => <img class={`pb-still ${d ? 'by-day' : 'by-night'}`} src={url(`images/problems/${p.id}${d}.webp`)} alt="" loading="lazy" decoding="async" />)}
           <canvas aria-hidden="true"></canvas>
           <div class="pb-extra"></div>
           <div class="pb-board"></div>

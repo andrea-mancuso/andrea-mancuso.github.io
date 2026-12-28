@@ -12,7 +12,7 @@
 #           Keep the final slash of the ODS addresses, and link the page of each edition, not the home page of airoconference.it.
 #   kind:   conference (when nothing is written), school or visit (a seminar, a course, a period abroad): the colour of the dot
 #   did:    what I did there, when it is not already in service.yaml
-# A place without dates yet: only id, name and place, for instance  { id: madrid, kind: visit, name: Visit, place: Madrid }
+# A place without dates yet: only id, name and place, for instance  { id: lisbon, kind: visit, name: Research visit, place: Lisbon }
 # ------------------------------------------------------------------
 
 # ---- AIRO: Optimization and Decision Science (ODS)
@@ -63,5 +63,6 @@
 - { id: cadiz-2024, kind: visit, name: Visiting researcher, place: Cádiz, when: April – June 2024, venue: University of Cádiz, year: 2024, url: "https://d146.uca.es/", link: Open the department's site }
 - { id: celje-2025, kind: visit, name: Short course, full: International School for Social and Business Studies, place: Celje, when: October 2025, year: 2025, url: "https://mfdps.si/en/", link: Open the site of the school, did: ["Course: *Mathematical Modeling for Decision Support*, 1.5 ECTS"] }
 - { id: cardarelli-2025, kind: visit, name: Seminar at the Cardarelli hospital, full: "Workshop *Innovazione tecnologica e Intelligenza Artificiale*", place: Naples, when: "2025", venue: "A.O.R.N. “A. Cardarelli”" }
-- { id: seville, kind: visit, name: Visit, place: Seville }
-- { id: madrid, kind: visit, name: Visit, place: Madrid }
+- { id: seville, kind: visit, name: Research visit, place: Seville }
+# Madrid: only the month is shown. The day in start is the end of the month: until then the dot is hollow (still to come).
+- { id: madrid, kind: visit, name: Seminar at CUNEF Universidad, place: Madrid, start: 2027-01-31, when: January 2027, url: "https://www.cunef.edu/en/", link: Open the site of the university }

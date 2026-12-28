@@ -5,4 +5,4 @@ import { url } from '../lib/data';
 const { id } = Astro.props as { id: string };
 const still = { 'last-mile': 'truck-and-drone', healthcare: 'operating-rooms', covering: 'fifteen-minute-city', methods: 'cutting-planes' }[id];
 ---
-<span class="live" data-scene={id} data-base={url('')} aria-hidden="true">{still && <img src={url(`images/problems/${still}.webp`)} alt="" width="960" height="540" loading="lazy" decoding="async" />}<canvas></canvas></span>
+<span class="live" data-scene={id} data-base={url('')} aria-hidden="true">{still && ['', '-day'].map((d) => <img class={d ? 'by-day' : 'by-night'} src={url(`images/problems/${still}${d}.webp`)} alt="" width="960" height="540" loading="lazy" decoding="async" />)}<canvas></canvas></span>

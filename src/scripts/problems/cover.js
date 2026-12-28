@@ -3,12 +3,12 @@
 import { reach, locate } from '../city/engine.js';
 import { fewest } from '../hero/cover.js';
 import { loadCity, inView, paintCity, house } from './city.js';
-import { camera, clamp, mix, ease, out, dice, INK, HUES, dot, ring, prism, pool, sheet, vignette, word } from './kit.js';
+import { camera, clamp, mix, ease, out, dice, INK, dot, ring, prism, pool, sheet, vignette, word } from './kit.js';
 
 const SPREAD = 1.7, STAY = 5; // seconds for the colour to spread, and for the finished picture
 
 export async function coverScene({ base, mini, calm }) {
-  const { g, B } = await loadCity(base); let W, H, v, dpr, cam, ground, lit, shown, list = [], minutes = 15, open = [], t = 0, time = 0, proven = true, mine = null, sites = [], done = 0;
+  const { g, B } = await loadCity(base); let W, H, v, dpr, cam, ground, lit, shown, list = [], minutes = 15, open = [], t = 0, time = 0, proven = true, mine = null, sites = [], whole, done = 0;
   const at = (i) => { const e = g.eid[g.off[i]]; return { e, s: g.U[e] === i ? 0 : g.L[e], x: g.X[i], y: g.Y[i], d: 0 }; }, mean = (s, b) => s.T.to(b.at);
   /** Places where a service could open: street corners far enough from each other. */
   function corners() {
@@ -27,10 +27,11 @@ export async function coverScene({ base, mini, calm }) {
   function place(l, keep) {
     const N = list.filter((o) => !o.out).length; open = l.map((s) => ({ ...s, T: s.T || reach(g, s.at, minutes) })); list.forEach((o) => { o.k = -1; o.d = Infinity; open.forEach((s, k) => { const d = mean(s, o); if (d <= minutes && d < o.d) { o.d = d; o.k = k; } }); });
     if (!keep) { const n = open.map((_, k) => list.filter((o) => o.k === k).length), order = open.map((_, k) => k).sort((a, b) => n[b] - n[a]), to = []; order.forEach((k, i) => { to[k] = i; }); open = order.map((k) => open[k]); list.forEach((o) => { if (o.k >= 0) o.k = to[o.k]; }); }
-    let sum = 0; open.forEach((s, k) => { s.rgb = HUES[k % HUES.length]; s.n = list.filter((o) => o.k === k && !o.out).length; sum += s.n; s.upto = sum / N; });
-    lit ||= sheet(W, H, dpr); lit.x.clearRect(0, 0, W, H); lit.x.drawImage(ground.raw, 0, 0, W, H); for (const { b, k, y, k0 } of list) house(lit.x, cam, b, k0, k < 0 ? { far: clamp(1 - y / H) } : { body: open[k].rgb.split(',').map((c) => Math.round(c * 0.62)).join(), far: clamp(1 - y / H) * 0.6 }); vignette(lit.x, W, H, 0.55);
+    let sum = 0; open.forEach((s, k) => { s.rgb = INK.hues[k % 10]; s.n = list.filter((o) => o.k === k && !o.out).length; sum += s.n; s.upto = sum / N; });
+    lit ||= sheet(W, H, dpr); lit.x.clearRect(0, 0, W, H); lit.x.drawImage(ground.raw, 0, 0, W, H); for (const { b, k, y, k0 } of list) house(lit.x, cam, b, k0, k < 0 ? { far: clamp(1 - y / H) } : { body: open[k].rgb.split(',').map((c) => Math.round(INK.day ? mix(+c, 255, 0.4) : c * 0.62)).join(), far: clamp(1 - y / H) * 0.6 }); vignette(lit.x, W, H, 0.55);
     lit.fill = null; if (!keep) wipe();
   }
+  const paint = () => { paintCity(ground.x, g, [], cam, W, H); const raw = sheet(W, H, dpr); raw.x.drawImage(ground.c, 0, 0, W, H); ground.raw = raw.c; paintCity(ground.x, g, whole, cam, W, H); vignette(ground.x, W, H, 0.55); };
   function wipe() { shown ||= sheet(W, H, dpr); shown.x.clearRect(0, 0, W, H); done = 0; for (const o of list) o.on = false; t = 0; }
   const each = () => Math.min(1.2, 10 / open.length), start = (k) => 0.7 + each() * k, last = () => start(open.length - 1) + SPREAD;
   /** Lights up the buildings that the walkers have reached: their piece of the lit picture is copied, so that what is in front stays in front. */
@@ -43,10 +44,11 @@ export async function coverScene({ base, mini, calm }) {
   const pick = (m) => ({ label: String(m), on: () => minutes === m, do() { minutes = m; mine = null; solve(); if (calm) t = 99; } });
 
   return {
+    ink() { const T = t; paint(); lit = null; place(open, true); wipe(); t = T; return true; }, // the theme has changed: the same services, in the other colours
     layout(w, h, view, d) {
       W = w; H = h; v = view; dpr = d; const s = mini ? 0.42 : clamp(Math.min((v.r - v.l) / 2300, (v.b - v.t) / 1250), 0.26, 0.6); cam = camera({ cx: (v.l + v.r) / 2, cy: mix(v.t, v.b, 0.55), tx: mini ? 420 : 640, ty: mini ? 150 : 260, scale: s, bearing: -18, pitch: 48 });
-      ground = sheet(W, H, dpr); const l = inView(B, cam, W, H); paintCity(ground.x, g, [], cam, W, H); const raw = sheet(W, H, dpr); raw.x.drawImage(ground.c, 0, 0, W, H); ground.raw = raw.c; paintCity(ground.x, g, l, cam, W, H); vignette(ground.x, W, H, 0.55);
-      list = l.map(({ b, y, k }) => ({ b, y, k0: k, at: locate(g, b.x, b.y, 160) })).filter((o) => o.at); lit = shown = null; const own = mine; mine = null; solve(); if (own) { mine = own; place(own, true); wipe(); t = 99; } if (calm) t = 99;
+      ground = sheet(W, H, dpr); whole = inView(B, cam, W, H); paint();
+      list = whole.map(({ b, y, k }) => ({ b, y, k0: k, at: locate(g, b.x, b.y, 160) })).filter((o) => o.at); lit = shown = null; const own = mine; mine = null; solve(); if (own) { mine = own; place(own, true); wipe(); t = 99; } if (calm) t = 99;
     },
     start(still) { if (!mine) wipe(); if (still) t = 99; }, step(dt) { time += dt; t += dt; if (!mine && t > last() + STAY && t < 90) wipe(); },
     say() {

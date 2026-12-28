@@ -1,10 +1,10 @@
 /* The problems of the Research page: the cards that open them (.pb-cards) and the windows (dialog.pb).
-   The picture is always night, like the opening of the home page; the words beside it follow the theme. */
+   The pictures follow the theme: night in the blue one, a paper model in the light one (src/scripts/problems/ink.js; the colours --s-* are in global.css). */
 .research-line > div { max-width: none; & > :not(.pb-cards, dialog) { max-width: 52rem; } } /* the cards take the whole width, the text does not */
 .pb-head { margin: 1.75rem 0 0.7rem; }
 .pb-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr)); gap: 1.1rem; list-style: none; margin: 0 0 1.75rem; padding: 0; }
 .pb-card { position: relative; display: block; height: 100%; padding: 0 0 1rem; border: 1px solid var(--rule); border-radius: 10px; background: var(--surface); color: var(--ink); text-decoration: none; overflow: hidden; transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
-  & img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: #0a1024; transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  & img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; background: var(--s-ground); transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1); }
   & .pb-name { display: block; margin: 0.9rem 1.1rem 0.15rem; font: 560 1.16rem/1.25 var(--font-serif); }
   & .pb-q { display: block; margin: 0 1.1rem; font-size: 0.94rem; line-height: 1.45; color: var(--ink-2); }
   &:hover { border-color: var(--accent); box-shadow: 0 14px 34px -18px rgba(12, 18, 50, 0.55); transform: translateY(-2px); & img { transform: scale(1.035); } & .pb-name { color: var(--accent); } & .pb-play { background: #fff; color: #16205f; } }
@@ -17,34 +17,36 @@
 .pb[open] { position: fixed; inset: 0; margin: auto; width: min(84rem, 100vw - 3rem); height: min(48rem, 100dvh - 3rem); max-width: none; max-height: none; padding: 0; border: 1px solid var(--rule-strong); border-radius: 14px; background: var(--surface); overflow: hidden; box-shadow: 0 40px 120px -30px rgba(4, 7, 24, 0.75); }
 .pb::backdrop { background: rgba(6, 9, 24, 0.72); backdrop-filter: blur(5px); }
 .pb-in { display: grid; grid-template-columns: minmax(0, 1fr) 24rem; height: 100%; }
-.pb-stage { position: relative; min-width: 0; background: #0a1024; color: #ecf0fc; overflow: hidden; --c: #9fb2ff;
+.pb-stage { position: relative; min-width: 0; background: var(--s-ground); color: var(--s-ink); overflow: hidden; --c: var(--s-c);
   & canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; }
   & .pb-still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 }
 .pb.ready .pb-still { visibility: hidden; }
+.pb-board::before { content: ''; position: absolute; z-index: -1; inset: -1.2rem -1.6rem -0.5rem -1.6rem; background: var(--s-top); filter: blur(12px); } /* by day the numbers need a paler ground */
+.pb-board, .pb-extra, .pb-bar { z-index: 1; }
 .pb-extra { position: absolute; inset: 0; pointer-events: none; & > * { pointer-events: auto; } }
-.pb-board { position: absolute; left: 1.25rem; top: 1rem; display: flex; gap: 1.6rem; pointer-events: none; text-shadow: 0 1px 6px #070b18, 0 0 2px #070b18;
-  & p { margin: 0; display: grid; } & b { font: 560 1.75rem/1.1 var(--font-serif); color: var(--c, #fff); } & span { font-size: 0.82rem; line-height: 1.35; color: #cfd7ef; }
+.pb-board { position: absolute; left: 1.25rem; top: 1rem; display: flex; gap: 1.6rem; pointer-events: none; text-shadow: 0 1px 6px var(--s-ground), 0 0 2px var(--s-ground);
+  & p { margin: 0; display: grid; } & b { font: 560 1.75rem/1.1 var(--font-serif); color: var(--c, #fff); } & span { font-size: 0.82rem; line-height: 1.35; color: var(--s-ink-2); }
 }
-.pb-bar { position: absolute; inset: auto 0 0; padding: 2.4rem 1.25rem 1rem; background: linear-gradient(transparent, rgba(7, 11, 24, 0.88) 38%); pointer-events: none; & > * { pointer-events: auto; } }
-.pb-words { margin-bottom: 0.7rem; pointer-events: none; & p { margin: 0; } & .pb-say { font-size: 1.02rem; line-height: 1.45; min-height: 1.45em; text-wrap: pretty; } & .pb-hint { font-size: 0.86rem; color: #aab6da; min-height: 1.4em; } }
+.pb-bar { position: absolute; inset: auto 0 0; padding: 2.4rem 1.25rem 1rem; background: linear-gradient(transparent, var(--s-fade) 38%); pointer-events: none; & > * { pointer-events: auto; } }
+.pb-words { margin-bottom: 0.7rem; pointer-events: none; & p { margin: 0; } & .pb-say { font-size: 1.02rem; line-height: 1.45; min-height: 1.45em; text-wrap: pretty; } & .pb-hint { font-size: 0.86rem; color: var(--s-ink-3); min-height: 1.4em; } }
 .pb-tools { display: flex; align-items: center; gap: 0.6rem; }
 .pb-acts { display: flex; flex-wrap: wrap; gap: 0.5rem; flex: 1; }
-.pb-act, .pb-group { border: 1px solid rgba(190, 203, 255, 0.42); border-radius: 999px; background: rgba(13, 20, 48, 0.75); }
-.pb-act, .pb-group button { min-height: 2.5rem; padding: 0 1.05rem; font: 500 0.92rem/1 var(--font-sans); color: #ecf0fc; cursor: pointer; transition: background 0.15s, color 0.15s, border-color 0.15s; }
-.pb-act:hover { background: #ecf0fc; color: #101943; border-color: #ecf0fc; }
-.pb-act:disabled { opacity: 0.45; cursor: default; background: rgba(13, 20, 48, 0.75); color: #ecf0fc; }
-.pb-act.alarm { border-color: #ff8a8a; color: #ffb3b3; &:hover { background: #ff8a8a; color: #2a0608; } }
-.pb-group { display: inline-flex; padding: 2px; & button { min-height: calc(2.5rem - 6px); border: 0; border-radius: 999px; background: none; &:hover { background: rgba(190, 203, 255, 0.18); } &[aria-pressed='true'] { background: #ecf0fc; color: #101943; } } }
-.pb-named { display: flex; align-items: center; gap: 0.6rem; & > span { font-size: 0.9rem; color: #cfd7ef; } }
-.pb-hold { flex: none; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; padding: 0; border-radius: 50%; border: 1px solid rgba(190, 203, 255, 0.42); background: rgba(13, 20, 48, 0.75); color: #ecf0fc; cursor: pointer; & path { fill: none; stroke: currentColor; stroke-width: 2.4; } & .i-play { display: none; fill: currentColor; } &:hover { background: #ecf0fc; color: #101943; } }
+.pb-act, .pb-group { border: 1px solid var(--s-line); border-radius: 999px; background: var(--s-knob); }
+.pb-act, .pb-group button { min-height: 2.5rem; padding: 0 1.05rem; font: 500 0.92rem/1 var(--font-sans); color: var(--s-ink); cursor: pointer; transition: background 0.15s, color 0.15s, border-color 0.15s; }
+.pb-act:hover { background: var(--s-on); color: var(--s-on-ink); border-color: var(--s-on); }
+.pb-act:disabled { opacity: 0.45; cursor: default; background: var(--s-knob); color: var(--s-ink); }
+.pb-act.alarm { border-color: color-mix(in srgb, var(--s-alarm) 75%, transparent); color: var(--s-alarm); &:hover { background: var(--s-alarm); color: var(--s-on-ink); } }
+.pb-group { display: inline-flex; padding: 2px; & button { min-height: calc(2.5rem - 6px); border: 0; border-radius: 999px; background: none; &:hover { background: var(--s-hover); } &[aria-pressed='true'] { background: var(--s-on); color: var(--s-on-ink); } } }
+.pb-named { display: flex; align-items: center; gap: 0.6rem; & > span { font-size: 0.9rem; color: var(--s-ink-2); } }
+.pb-hold { flex: none; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; padding: 0; border-radius: 50%; border: 1px solid var(--s-line); background: var(--s-knob); color: var(--s-ink); cursor: pointer; & path { fill: none; stroke: currentColor; stroke-width: 2.4; } & .i-play { display: none; fill: currentColor; } &:hover { background: var(--s-on); color: var(--s-on-ink); } }
 .pb.held .pb-hold { & .i-play { display: block; } & .i-pause { display: none; } }
-.pb-stage :focus-visible { outline: 2px solid #fff; outline-offset: 2px; border-radius: 999px; }
+.pb-stage :focus-visible { outline: 2px solid var(--s-ink); outline-offset: 2px; border-radius: 999px; }
 /* two rounds on the same clock */
 .pb-lanes { margin-bottom: 0.7rem; pointer-events: none; }
-.pb-lane { display: grid; grid-template-columns: 7.6rem minmax(0, 1fr) 3.8rem; align-items: center; gap: 0.6rem; height: 1.75rem; font-size: 0.86rem; color: #dbe2f7;
-  & .track { display: block; } & .bar { position: relative; display: block; height: 4px; border-radius: 2px; background: rgba(190, 203, 255, 0.22); } & i { position: absolute; left: 0; top: 0; height: 100%; border-radius: 2px; background: var(--c); box-shadow: 0 0 10px var(--c); }
-  & em { position: absolute; top: 50%; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; border: 1.5px solid var(--c); background: #0a1024; } & em.on { background: var(--c); } & .end { font: 0.86rem/1 var(--font-mono); text-align: right; color: var(--c); }
+.pb-lane { display: grid; grid-template-columns: 7.6rem minmax(0, 1fr) 3.8rem; align-items: center; gap: 0.6rem; height: 1.75rem; font-size: 0.86rem; color: var(--s-ink-2);
+  & .track { display: block; } & .bar { position: relative; display: block; height: 4px; border-radius: 2px; background: var(--s-bar); } & i { position: absolute; left: 0; top: 0; height: 100%; border-radius: 2px; background: var(--c); box-shadow: 0 0 10px var(--c); }
+  & em { position: absolute; top: 50%; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; border: 1.5px solid var(--c); background: var(--s-ground); } & em.on { background: var(--c); } & .end { font: 0.86rem/1 var(--font-mono); text-align: right; color: var(--c); }
 }
 
 /* the words */
@@ -71,7 +73,7 @@ html.pb-open { overflow: hidden; }
   .pb-in { display: block; overflow-y: auto; overscroll-behavior: contain; }
   .pb-stage { height: max(29rem, min(74dvh, 46rem)); }
   .pb-text { overflow: visible; padding: 1.4rem clamp(1rem, 5vw, 2.5rem) 2rem; & .eyebrow { margin-right: 0; } }
-  .pb-x { position: fixed; right: 0.7rem; top: 0.7rem; background: rgba(13, 20, 48, 0.85); color: #fff; border-color: rgba(190, 203, 255, 0.5); &:hover { color: #fff; border-color: #fff; } }
+  .pb-x { position: fixed; right: 0.7rem; top: 0.7rem; background: var(--s-knob); color: var(--s-ink); border-color: var(--s-line); &:hover { color: var(--s-ink); border-color: var(--s-ink); } }
   .pb-board { right: 4rem; }
 }
 @media (max-width: 22rem) { .pb-stage { height: max(34rem, 74dvh); } }
