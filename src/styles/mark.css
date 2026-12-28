@@ -1,0 +1,19 @@
+/* The logo: a graph with the initials A and M (RouteMark.astro, scripts/mark.js) */
+.mark { width: 47px; height: 38px; flex: none; overflow: visible; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.mark { --a: #a9bbff; --m: #5478ff; --neon: #3fe0ff; --hot: #f0fdff; --node: #e8ecf6; --lamp: #f0fdff; --halo-w: 65%; }
+[data-theme='light'] .mark { --a: #1f2c86; --m: #4a6cf0; --neon: #00a6ff; --hot: #d8f6ff; --node: #141a2e; --lamp: #0068d6; --halo-w: 42%; }
+.mark .a { stroke: var(--a); stroke-width: 3; }
+.mark .m { stroke: var(--m); stroke-width: 2.2; }
+.mark :is(.lit, .hot) path { stroke-dasharray: 1 3; opacity: 0; }
+.mark .lit { stroke: var(--neon); stroke-width: 2.8; filter: drop-shadow(0 0 1px var(--neon)) drop-shadow(0 0 3.5px color-mix(in srgb, var(--neon) var(--halo-w), transparent)); }
+.mark .hot { stroke: var(--hot); stroke-width: 1.8; }
+.mark .dot { --on: 0%; fill: color-mix(in srgb, var(--lamp) var(--on), var(--node)); }
+.mark.big { width: 100%; height: auto; display: block; }
+.mark.big .a { stroke-width: 1.5; } .mark.big .m { stroke-width: 1.15; } .mark.big .lit { stroke-width: 1.5; } .mark.big .hot { stroke-width: 0.9; }
+.site-header .wrap { position: relative; }
+.mark-tile { position: absolute; top: 100%; left: max(0.3rem, calc(var(--gutter) - 1.2rem)); width: 17rem; padding-top: 0.5rem; visibility: hidden; opacity: 0; transform: translateY(-10px) scale(0.6); transform-origin: 3rem 0; transition: opacity 0.2s, transform 0.4s cubic-bezier(0.2, 0.9, 0.25, 1.12), visibility 0s 0.4s; touch-action: none; user-select: none; -webkit-user-select: none; }
+.mark-tile.open { visibility: visible; opacity: 1; transform: none; transition: opacity 0.2s, transform 0.4s cubic-bezier(0.2, 0.9, 0.25, 1.12), visibility 0s; }
+.mark-tile > div { padding: 1.5rem 1.7rem 0.8rem; border: 1px solid var(--rule); border-radius: 16px; background: var(--paper); box-shadow: 0 22px 50px -18px rgba(0, 0, 0, 0.5); cursor: grab; } .mark-tile.held > div { cursor: grabbing; }
+.mark-tile p { margin: 0.9rem 0 0; font: 400 0.74rem/1.5 var(--font-mono); color: var(--ink-3); text-align: center; }
+@media (max-width: 22.5rem) { .mark { width: 37px; height: 30px; } }
+@media print { .mark-tile { display: none; } }
