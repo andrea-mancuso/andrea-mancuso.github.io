@@ -249,8 +249,8 @@ main {
 }
 .brand {
   display: flex;
-  align-items: center;
-  gap: 0.7rem;
+  align-items: baseline;
+  gap: 0.5rem;
   font-family: var(--font-serif);
   font-weight: 600;
   font-size: 1.12rem;
@@ -260,7 +260,7 @@ main {
   white-space: nowrap;
 }
 @media (max-width: 22.5rem) {
-  .brand { gap: 0.5rem; font-size: 1.04rem; }
+  .brand { font-size: 1.04rem; }
   .site-header .wrap { gap: 0.6rem; }
 }
 .nav ul {

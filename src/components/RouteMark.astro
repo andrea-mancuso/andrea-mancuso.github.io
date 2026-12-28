@@ -6,14 +6,12 @@ import '../styles/mark.css';
 interface Props {
   /** The larger copy, with finer lines. */
   big?: boolean;
-  /** Let the light run once when the page opens. */
-  intro?: boolean;
 }
-const { big, intro } = Astro.props, light = [...STROKES.a, ...STROKES.m];
+const { big } = Astro.props, light = [...STROKES.a, ...STROKES.m];
 ---
-<svg class:list={['mark', { big }]} data-intro={intro ? '' : undefined} viewBox={`0 0 ${BOX.join(' ')}`} aria-hidden="true">
+<svg class:list={['mark', { big }]} viewBox={`0 0 ${BOX.join(' ')}`} aria-hidden="true">
   <g class="net">{NET.map((l, i) => <path class={i < 2 ? 'm' : 'a'} d={curve(l)} />)}</g>
   <g class="lit">{light.map((l) => <path d={curve(l)} pathLength="1" />)}</g>
   <g class="hot">{light.map((l) => <path d={curve(l)} pathLength="1" />)}</g>
-  {NODES.map(([x, y]) => <circle class="dot" cx={x} cy={y} r={big ? 1.35 : 2} />)}
+  {NODES.map(([x, y]) => <circle class="dot" cx={x} cy={y} r={big ? 1.35 : 2.5} />)}
 </svg>

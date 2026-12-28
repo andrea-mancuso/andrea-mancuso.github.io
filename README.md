@@ -113,7 +113,7 @@ Rileggile e metti `draft: false` per pubblicarle.
   voce nuova: il drone parte da Napoli, ci vola e torna, nell'ordine dell'elenco, e sotto il globo compaiono gli articoli scritti insieme. Il globo è in `src/components/Together.astro` e
   `src/scripts/map/together.js`; coste e luci delle città in `public/data/atlantic.json` (`scripts/build-globe.py`).
 - **Logo**: le iniziali A e M sovrapposte come un grafo (`src/components/RouteMark.astro`, movimento in `src/scripts/mark.js`, colori in `src/styles/mark.css`).
-  Passandoci sopra si apre un riquadro con i nodi da trascinare. L'icona del browser è `public/favicon.svg`, quella per i telefoni `public/apple-touch-icon.png`.
+  Una luce lo percorre da sola ogni dieci secondi circa (`EVERY` in `mark.js`); passandoci sopra si apre un riquadro con i nodi da trascinare. L'icona del browser è `public/favicon.svg`, quella per i telefoni `public/apple-touch-icon.png`.
 - **Anteprima social** (`public/og.jpg`): se cambi nome o ruolo, rigenerala con `node scripts/make-og.cjs` (le istruzioni sono all'inizio del file).
 
 ## Aggiornamenti automatici (ogni lunedì)

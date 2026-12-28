@@ -2,6 +2,7 @@
 // are the nodes; the two small arcs that hang between the crossings belong to both letters: the bar of the A and the valley of the M.
 // With the pointer on it the net gives way like elastic, and a light flows down the A from its top to its feet, and from there up into the M
 // and back to the middle; after that the letter nearest to the pointer stays bright. Resting on it opens a larger copy, whose nodes can be dragged.
+// By itself the light runs every ten seconds or so, unless the animations are paused or the reader asked for less motion.
 // The drawing at rest is RouteMark.astro, the style is in mark.css.
 
 export const BOX = [48, 39], NODES = [[24, 3], [10.5, 36], [37.5, 36], [3, 10], [45, 10], [24, 30.4], [16.05, 22.43], [31.95, 22.43]]; // top of the A, two feet, two peaks of the M, its valley, two crossings
@@ -13,7 +14,7 @@ const pairs = (ids) => ids.slice(1).map((b, k) => [ids[k], b]), LETTERS = { a: S
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), flow = (t) => t * t * t * (t * (6 * t - 15) + 10), far = (a, b) => Math.hypot(NODES[a][0] - NODES[b][0], NODES[a][1] - NODES[b][1]);
 /** The light goes at the same pace along all the strokes of a letter: how far from its start each of them begins and ends, and when it passes every node. */
 const PATHS = Object.entries(STROKES).flatMap(([k, l]) => l.map((ids) => { const from = k === 'a' && ids[0] > 5 ? far(0, 6) : 0; let s = from; const pass = ids.map((i, n) => { if (n) s += far(ids[n - 1], i); return [i, s]; }); return { k, ids, from, len: s - from, pass }; }));
-const LONG = { a: far(0, 6) + far(6, 1), m: far(1, 3) + far(3, 6) + far(6, 5) }, SHOW = { a: [0, 2.1], m: [1.75, 4.6] }, END = 5.4; // seconds
+const LONG = { a: far(0, 6) + far(6, 1), m: far(1, 3) + far(3, 6) + far(6, 5) }, SHOW = { a: [0, 2.1], m: [1.75, 4.6] }, END = 5.4, EVERY = 10.5; // seconds
 const away = (p, a, b) => { const x = b[0] - a[0], y = b[1] - a[1], q = clamp(((p[0] - a[0]) * x + (p[1] - a[1]) * y) / (x * x + y * y)); return Math.hypot(p[0] - a[0] - x * q, p[1] - a[1] - y * q); };
 
 /** Brings one drawing to life. reach: how far the pointer pulls, in units of the drawing. */
@@ -50,13 +51,14 @@ export function graph(svg, { reach = 16, pull = 150 } = {}) {
     dots.forEach((o, i) => { o.setAttribute('cx', at[i][0].toFixed(2)); o.setAttribute('cy', at[i][1].toFixed(2)); o.setAttribute('r', (r0 * (1 + 0.45 * beat[i] + (i === held ? 0.5 : 0))).toFixed(2)); o.style.setProperty('--on', `${Math.round(on[i] * 100)}%`); });
   }
   const rest = () => t < 0 && !p && !stay && glow.a < 0.01 && glow.m < 0.01 && d.every((q, i) => Math.hypot(...q) < 0.02 && Math.hypot(...v[i]) < 0.05);
-  function tick(dt) { for (let k = 0; k < 3; k++) step(dt / 3); light(dt); if (rest()) { d.forEach((q, i) => { q[0] = q[1] = v[i][0] = v[i][1] = 0; at[i] = [...NODES[i]]; }); on = zero(); beat = zero(); glow = { a: 0, m: 0 }; } draw(); }
-  function frame(now) { tick(clamp((now - last) / 1000, 0, 0.04)); last = now; raf = rest() ? 0 : requestAnimationFrame(frame); }
+  function tick(dt) { for (let k = 0; k < 3; k++) step(Math.min(dt, 0.04) / 3); light(dt); if (rest()) { d.forEach((q, i) => { q[0] = q[1] = v[i][0] = v[i][1] = 0; at[i] = [...NODES[i]]; }); on = zero(); beat = zero(); glow = { a: 0, m: 0 }; } draw(); }
+  function frame(now) { tick(clamp((now - last) / 1000, 0, 0.25)); /* on a slow device the light keeps its pace */ last = now; raf = rest() ? 0 : requestAnimationFrame(frame); }
   const wake = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }, begin = () => { t = 0; idle = 0; glow = { a: 0, m: 0 }; };
   const place = (e) => { const m = svg.getScreenCTM(); return [(e.clientX - m.e) / m.a, (e.clientY - m.f) / m.d]; };
   return {
     play() { if (t < 0 || t > END) begin(); wake(); }, over(e) { p = place(e); idle = 0; if (t < 0) begin(); wake(); }, out() { if (held >= 0) return; p = null; wake(); },
     hold(e) { p = place(e); const q = at.map((o) => Math.hypot(o[0] - p[0], o[1] - p[1])), i = q.indexOf(Math.min(...q)); if (q[i] < 6) held = i; wake(); return held >= 0; }, drop() { held = -1; wake(); }, get held() { return held; },
+    stop() { t = -1; wake(); }, // the light goes out
     keep(v) { stay = v; wake(); }, // stay lit without the pointer
     /** For the tests. */
     seek(dt) { cancelAnimationFrame(raf); raf = 0; for (let k = 0; k < dt; k += 1 / 60) tick(1 / 60); return { t, held, glow: { ...glow }, front: { a: front('a'), m: front('m') }, at: at.map((o) => [...o]), rest: rest() }; },
@@ -75,5 +77,6 @@ export function start() {
   tile.addEventListener('pointermove', mouse((e) => G.over(e))); tile.addEventListener('pointerdown', mouse((e) => { if (G.hold(e)) { tile.setPointerCapture(e.pointerId); tile.classList.add('held'); e.preventDefault(); } }));
   for (const k of ['pointerup', 'pointercancel']) tile.addEventListener(k, (e) => { if (G.held < 0) return; G.drop(); tile.classList.remove('held'); if (!tile.contains(document.elementFromPoint(e.clientX, e.clientY))) { G.out(); later(false, 700); } });
   addEventListener('keydown', (e) => { if (e.key === 'Escape') show(false); }); brand.addEventListener('focus', () => { if (brand.matches(':focus-visible')) g.play(); });
-  if (small.dataset.intro !== undefined && !document.documentElement.hasAttribute('data-still')) setTimeout(() => g.play(), 500);
+  let off = false; const still = () => off || document.documentElement.hasAttribute('data-still'), run = () => { if (!still() && !document.hidden && !open && !brand.matches(':hover')) g.play(); };
+  setTimeout(() => { run(); setInterval(run, EVERY * 1000); }, 700); addEventListener('still', () => { if (still()) g.stop(); }); addEventListener('keydown', (e) => { if (e.key === 'Escape') { off = true; g.stop(); } });
 }
